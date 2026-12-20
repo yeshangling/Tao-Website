@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1c2b">
+<title>文字分镜 · 一日金陵</title>
+<meta name="description" content="《一日金陵》最终分镜台本。对照全片，按镜号查看画面内容、拍摄角度、运镜、声音与可复制的完整提示词。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="文字分镜 · 一日金陵">
+<meta property="og:description" content="沿着 7 场戏、78 个时间节点，读懂一朵绒花和一张合影。">
+<meta property="og:image" content="https://yeshangling.github.io/Tao-Website/yiri-jinling/cover/share.jpg">
+<meta property="og:url" content="https://yeshangling.github.io/Tao-Website/yiri-jinling/script.html">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="plum.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="art/D07.webp" fetchpriority="high">
+<link rel="preload" as="font" href="lib/serif.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="main.css">
+<script src="core.js" defer></script>
+<script src="archive.js" defer></script>
+<link rel="stylesheet" href="script.css">
+<script src="camera.js" defer></script>
+<script src="script.js" defer></script>
+</head>
+<body class="manuscript">
+<a class="skip" href="#reading">直接阅读台本</a>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden"><defs>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" stroke-width="4"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M9 18h12"/></symbol>
+<symbol id="i-slides" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="1.5"/><path d="M2 9h20M2 15h20M7 4v5m5-5v5m5-5v5M7 15v5m5-5v5m5-5v5"/></symbol>
+<symbol id="i-all" viewBox="0 0 24 24"><path d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6h1M4 12h1M4 18h1M9 6h12M9 12h12M9 18h12"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M5 5v14M19 5 9 12l10 7Z" fill="currentColor"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7Z" fill="currentColor"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17V5l12-2v13M9 8l12-2"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/><ellipse cx="18" cy="16" rx="3" ry="2.5"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+<symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+<symbol id="i-mouse" viewBox="0 0 24 32"><rect x="4" y="1" width="16" height="27" rx="8"/><path d="M12 7v5" stroke-width="2"/></symbol>
+<symbol id="i-page" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zm9 0v5h5M8 11h7m-7 4h7"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H3V8h18v9h-4m-10-4h10v8H7zM17 11h1"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 13l5 5 11-12"/></symbol>
+</defs></svg>
+<header id="topbar">
+ <div class="navwrap">
+  <a href="index.html#home" class="brand" aria-label="一日金陵首页"><img src="plum.svg" width="39" height="39" alt=""><span>一日金陵</span></a>
+  <nav id="nav" aria-label="主导航">
+   <a href="index.html#home">首页</a><a href="index.html#boards">分镜手记</a><a href="script.html" aria-current="page" class="current" id="navscript">文字分镜</a><a href="index.html#art">美术设定</a><a href="index.html#sound">电影原声</a><a href="index.html#album">时光相册</a>
+  </nav>
+  <div class="tools">
+   <a class="script-film" href="index.html#film" aria-label="观看正片"><svg class="icon"><use href="#i-play"/></svg><span>看正片</span></a>
+   <span class="rule"></span>
+   <button id="share" class="bare" aria-label="复制本页链接" title="复制本页链接"><svg class="icon"><use href="#i-share"/></svg></button>
+   <button id="menu" class="bare" aria-label="打开目录" aria-controls="nav" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
+  </div>
+ </div>
+</header>
+<main>
+<section class="script-hero">
+ <div class="wrapper">
+  <div class="script-kicker">一日金陵 <i></i> 最终台本</div>
+  <h1>文字分镜<span lang="en">SHOT BY SHOT</span></h1>
+  <div class="sc-meta"><span>7 场</span><b></b><span>78 个分镜节点</span><b></b><span>03:15.637</span></div>
+  <div class="export"><button id="download"><svg class="icon"><use href="#i-page"/></svg>下载完整台本</button><button id="print"><svg class="icon"><use href="#i-print"/></svg>打印 / PDF</button></div>
+ </div>
+</section>
+<section class="reading wrapper" id="reading">
+ <aside class="directory">
+  <div class="directory-title"><span>场次目录</span><button id="all">通读全片</button></div>
+  <div id="parts" aria-label="选择场次"></div>
+  <div class="guide"><strong>台本说明</strong><p>时间取自最终成片，精确到毫秒。画面按动作节点拆分，同一机位可以连续跨镜。拍摄说明与提示词按成片整理。</p></div>
+ </aside>
+ <div class="sheets">
+  <div class="script-tools">
+   <div class="view-options" aria-label="切换阅读方式"><button aria-pressed="true" id="view-notes"><svg class="icon"><use href="#i-list"/></svg>拍摄台本</button><button aria-pressed="false" id="view-prompts"><svg class="icon"><use href="#i-page"/></svg>完整提示词</button></div>
+   <label class="finder"><svg class="icon"><use href="#i-search"/></svg><input id="find" type="search" placeholder="搜索镜号、内容、时间" aria-label="搜索镜号、内容、时间"></label>
+  </div>
+  <div class="scenetitle">
+   <div><p id="scene-context"></p><h2 id="scene-label" aria-live="polite"></h2></div>
+   <button class="copygroup" id="copy-group"><svg class="icon"><use href="#i-copy"/></svg><span>复制本场提示词</span></button>
+  </div>
+  <div id="scene-line"></div>
+  <div id="rows"></div>
+  <div id="pager"><button id="prev" class="edge"></button><button id="next" class="edge"></button></div>
+  <div class="printing-note">《一日金陵》· 按最终成片的时间线整理</div>
+ </div>
+</section>
+</main>
+<footer><div class="wrapper"><a class="brand" href="index.html#home"><img src="plum.svg" alt="" width="36" height="36">一日金陵</a><a href="index.html#boards">画面分镜</a><a href="index.html#film">观看正片</a><a href="#reading" id="return">回到目录</a></div></footer>
+<div id="notice" role="status"></div>
+<dialog id="clip"><div class="topline"><h3>复制文本</h3><button class="bare close" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button></div><textarea id="copy-text" readonly aria-label="可复制的文字"></textarea></dialog>
+<noscript>请启用 JavaScript 以阅读文字分镜。</noscript>
+</body></html>
