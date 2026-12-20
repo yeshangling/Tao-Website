@@ -24,6 +24,30 @@ globalThis.Atlas=(()=>{
   const present=(run,f)=>Number.isInteger(f)&&f>0&&f<=run.high&&!!run.rooms?.[f]
   const valid=i=>(typeof i==='number'||typeof i==='string'&&/^\d+$/.test(i))&&Number.isSafeInteger(+i)&&inside(cell(+i))
   const has=(run,n)=>run.treasures?.includes(n)
+  // Only the viewport is changed here. Picking a cell still goes through
+  // atlas-F-I in game.js so inspecting/zooming can never move the knight.
+  globalThis.document?.addEventListener?.('click',e=>{
+    const b=e.target.closest?.('[data-at-view]'),sheet=b?.closest('.atlasDialog')
+    if(!sheet)return
+    const view=b.dataset.atView,content=sheet.querySelector('.content')
+    if(view==='zoom'){
+      const paper=sheet.querySelector('.at-paper')
+      const zoom=paper.classList.toggle('at-zoom')
+      b.setAttribute('aria-pressed',String(zoom))
+      b.textContent=zoom?'还原':'放大'
+      if(zoom){
+        const target=paper.querySelector('.at-tile[aria-pressed=true]')||paper.querySelector('.at-hero,.at-entry')
+        if(!target)return
+        const c=target.getBoundingClientRect(),r=paper.getBoundingClientRect()
+        paper.scrollLeft+=c.left-r.left+(c.width-r.width)/2
+        paper.scrollTop+=c.top-r.top+(c.height-r.height)/2
+      }
+    }else{
+      const target=sheet.querySelector(view==='floor'?'.at-floors':'.at-goals')
+      if(view==='map')content.scrollTop=0
+      else content.scrollTop+=target.getBoundingClientRect().top-content.getBoundingClientRect().top-6
+    }
+  })
   const pinned=(run,f,i)=>run.pins?.some(p=>p.f===+f&&id(p)===+i)
   function validPins(run){
     if(run.pins===undefined)return true
@@ -175,25 +199,31 @@ globalThis.Atlas=(()=>{
     const pinButton=!map.has(chosen)?'':`<button class="at-pin" data-go="pin-${f}-${chosen}" aria-label="${saved?'取消收藏':'收藏目标'}" aria-pressed="${!!saved}" title="${saved?'取消收藏':'收藏后，打开飞羽就能找到这里'}"${full?' disabled':''}>${saved?'★':'☆'}<small>${saved?'已收藏':full?'已满':'收藏'}</small></button>`
     const favorites=active.map(p=>{
       const o=get(run.rooms[p.f],id(p)),who=foe(o)?Forge.enemy(run.p,p.f,o.id,o.kind,o.invader,o.mimic).name:
-       o.kind==='delve'?Depths.delve(o.id).name:Explore.walls[o.kind]?.name||names[o.kind]
+       o.kind==='delve'?Depths.delve(o.id).name:o.kind==='treasure'?Explore.treasures[o.id].name:Explore.walls[o.kind]?.name||names[o.kind]
       return `<button class="at-bookmark" data-go="atlas-${p.f}-${id(p)}" aria-pressed="${p.f===f&&id(p)===chosen}"><b>★ ${num(p.f)}</b>${image(o,p.f)}${esc(who)}</button>`
     }).join('')
     const list=options.map(o=>`<button data-go="atlas-${f}-${id(o)}" aria-pressed="${chosen===id(o)}" class="at-opt at-${type(o)}">${image(o,f)}<span>${name(o)}</span><em>${address(o)}</em></button>`).join('')
     const shortcuts=[['G / Tab','地图'],['F','飞羽'],['J','珍宝'],['M','魔物志'],['R','试走'],['Esc','关闭']]
     return `<div class="atlas z${zone}${run.abyss?' at-abyss':''}">
+      <div class="at-jump" role="group" aria-label="快速查看">
+        <button type="button" data-at-view="map">地图</button>
+        <button type="button" data-at-view="targets">目标</button>
+        <button type="button" data-at-view="floor">楼层</button>
+      </div>
       <div class="at-ribbon">
        <div class="at-place"><b>${num(f)}</b><div><span>${here?'所在楼层':'回访预览'} · ${r.rung?'钟已鸣':'钟未鸣'}</span><strong>${heading}</strong></div></div>
        <div class="at-stats"><span>探索 <b>${run.high}/${run.abyss?50:30}</b></span><span>钟声 <b>${run.bells}</b></span><span>回想 <b>${run.memories}</b></span><span>珍宝 <b>${run.treasures.length}/6</b></span></div>
+       <button type="button" class="at-magnify" data-at-view="zoom" title="放大地图，可拖动查看" aria-pressed="false">放大</button>
       </div>
       <div class="at-view">
         <div class="at-map">
           ${deep?`<div class="at-rule"><b>${deep.rule}</b>${deep.desc}</div>`:''}
-          <div class="at-grid">${cells.join('')}${trace}</div>
+          <div class="at-paper"><div class="at-grid">${cells.join('')}${trace}</div></div>
           <div class="at-legend"><span>${pic('mobs',8)}你</span><span>${pic('loot',9)}钟</span><span>${pic('loot',12)}回想</span><span>${pic('extras',11)}密藏</span><span>${pic('extras',2)}${has(run,2)?r.axe?'斧已用':'斧可用':'需斧'}</span><span><i>!</i>乱入</span></div>
         </div>
         <div class="at-info">
          <div class="at-detail">
-           <div class="at-focus">${image(goal,f)}<div><b>${name(goal)}</b><span>${address(goal)}${routeHint?'　·　'+routeHint:''}</span></div>
+           <div class="at-focus">${image(goal,f)}<div><b>${name(goal)}</b><span>${address(goal)}${routeHint?' · '+routeHint:''}</span></div>
             ${pinButton}<button class="at-go"${locked?' disabled':''} data-go="${travel}">${action}</button></div>
            <div class="at-text">${esc(describe(run,f,goal,mob.get(goal)))}</div>
            ${favorites?'<div class="at-favorites">'+favorites+'</div>':''}
@@ -203,6 +233,7 @@ globalThis.Atlas=(()=>{
            <div class="at-locks">${locks}</div>
          </div>
          ${floors(run,f)}
+         <p class="at-touchhelp">点格子查看路线。想看清细节，点「放大」再拖动地图。</p>
         </div>
       </div>
       <div class="at-keys">${shortcuts.map(([k,v])=>`<span><kbd>${k}</kbd>${v}</span>`).join('')}</div>

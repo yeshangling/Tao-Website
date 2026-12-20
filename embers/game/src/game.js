@@ -3,6 +3,7 @@
 const $=id=>document.getElementById(id),F=Forge,A=Art,L=Lore,S=Sound
 const clone=o=>JSON.parse(JSON.stringify(o)),num=n=>String(n).padStart(2,'0'),now=()=>performance.now(),wait=n=>new Promise(r=>setTimeout(r,n))
 const ic=Crest.icon
+const touchUI=()=>matchMedia('(pointer:coarse), (max-width:700px)').matches
 function pic(set,id,cls=''){return '<i class="pic '+set+' '+cls+'" style="background-position:'+((id%4)*100/3)+'% '+(Math.floor(id/4)*100/3)+'%"></i>'}
 function itemPic(o,cls=''){return pic(...A.spriteInfo(o,run.f),cls+(o.invader?' invaderPic':''))}
 const gearPic=(id,cls='')=>pic('gear',Math.floor(id/4)*4+[1,2,0,3][id%4],cls)
@@ -100,8 +101,8 @@ function read(){
 function volume(){S.volume(opts.mute?0:opts.music,opts.mute?0:opts.sfx)}
 function ambient(){S.scene(run.result||inTown?'camp':['forest','forge','sky','forest','forge','sky','forge'][region()])}
 function log(s){run.messages.unshift([run.f,s]);run.messages.length=Math.min(60,run.messages.length)}
-function toast(s){clearTimeout(toastId);$('toast').innerHTML=s;$('toast').classList.add('show');toastId=setTimeout(()=>$('toast').classList.remove('show'),2200)}
-function say(s){clearTimeout(notice);$('notice').innerHTML=s;$('notice').classList.add('show');notice=setTimeout(()=>$('notice').classList.remove('show'),1800)}
+function toast(s){clearTimeout(toastId);$('toast').innerHTML=s;$('toast').classList.add('show');toastId=setTimeout(()=>$('toast').classList.remove('show'),Math.min(4400,Math.max(2200,600+$('toast').textContent.length*85)))}
+function say(s){clearTimeout(notice);$('notice').innerHTML=s;$('notice').classList.add('show');notice=setTimeout(()=>$('notice').classList.remove('show'),Math.min(4200,Math.max(1800,650+$('notice').textContent.length*80)))}
 function pop(s,o=run,c='#ffe398'){
  if(opts.animate)Flare.burst(o,c)
  const el=document.createElement('b');el.textContent=s;el.style.cssText='left:'+Math.max(16,Math.min(84,(o.x+.5)*100/13))+'%;top:'+((o.y+.5)*100/13)+'%;color:'+c
@@ -335,7 +336,7 @@ function next(){
      if(meta.lensKnown&&!trial)return
      if(!trial){meta.lensKnown=true;save()}
    }
-   show('treasure','寻获珍宝',treasureRow(t,true)+hint(t.id===1?'打开「飞羽」选楼层，或按 F。想找回想或宝龛，直接点「飞羽引路」里的目标就好。':t.id===2?'第 4、7、8 层都有密藏。用飞羽（F）回去，打开地图（G）找入口。每层只能劈一面墙。':'捡起来就能用，直到这趟远征结束。按 J 翻看珍宝册。')+group(button('收好','close','primary')+([1,2].includes(t.id)?button('飞羽引路','floors'):'')))
+   show('treasure','寻获珍宝',treasureRow(t,true)+hint(t.id===1?'点「飞羽」选楼层。想找回想或宝龛，直接点「飞羽引路」里的目标就好。':t.id===2?'第 4、7、8 层都有密藏。用飞羽回去，打开地图找入口。每层只能劈一面墙。':'这趟远征里一直有效。点「珍宝」可随时查看。')+group(button('收好','close','primary')+([1,2].includes(t.id)?button('飞羽引路','floors'):'')))
  }else if(k==='stash'){
    const reward=Explore.stash(run.f)
    erase(o);moveTo(o);F.grant(P(),reward);log('密藏 · '+giftText(reward));sync()
@@ -384,7 +385,7 @@ function ascend(f){
  }else if(first){
    const visitor=r.objects.find(o=>o.invader)
    if(visitor)say('异焰乱入 · '+visitor.invader+' 层的守卫　可绕行')
-   else if(r.objects.some(o=>o.kind==='stash'))say('发现密藏　·　'+(has(2)?'按 G 寻找可劈开的入口':'拿到九层的开墙斧再回来'))
+   else if(r.objects.some(o=>o.kind==='stash'))say('发现密藏　·　'+(has(2)?'打开地图找可劈开的墙':'拿到九层的开墙斧再回来'))
  }
  if(opts.animate&&!reduced.matches){$('board').animate([{opacity:.25,transform:'scale(.98)'},{opacity:1,transform:'none'}],{duration:380})}
 }
@@ -406,7 +407,7 @@ function desc(o){
  if(o.kind==='delve'){const t=Depths.delve(o.id);return '<b>'+t.name+'</b><div>'+t.desc+'</div>'}
  if(o.kind==='treasure'){const t=Explore.treasures[o.id];return '<b>珍宝 · '+t.name+'</b><div>'+t.desc+'</div>'}
  if(o.guarded)return '<b>异焰宝石 · '+names[o.kind]+'</b><div>'+F.pickupText(P(),o.kind,run.f)+'　'+(Explore.guard(R(),o)?'击败紫焰守卫后领取':'封印已解')+'</div>'
- if(o.kind==='stash')return '<b>密藏宝石</b><div>第 9 层能拿到开墙斧。按 G 查看密藏入口。</div>'+giftText(Explore.stash(run.f))
+ if(o.kind==='stash')return '<b>密藏宝石</b><div>第 9 层能拿到开墙斧。点地图查看入口。</div>'+giftText(Explore.stash(run.f))
  return '<b>'+names[o.kind]+'</b><div>'+(F.pickupText(P(),o.kind,run.f)||({
     up:stairs()?'上楼':!R().rung?'需先敲响镇魂钟':'需先击败首领',down:'下楼',shop:'货卖不完。买哪样，哪样就涨价',chest:'免费锻造一次，或折成 15 金',oracle:'花金币选一道星兆，持续 5 战',smith:'花金币升级或进化装备',bell:'训练点 +1。上一层若有宝龛，敲钟后解锁'+(has(4)?'，回满能量':run.f%5===0?'，回复 2 能量':''),door:'消耗一把黄钥匙',bluedoor:'消耗一把蓝钥匙',event:'读完选一项，训练点 +1',vault:run.rooms[run.f+1]?.rung?'已解锁 · 领取一件遗物':'敲响第 '+(run.f+1)+' 层镇魂钟后回访'
  })[o.kind])+'</div>'
@@ -420,8 +421,11 @@ function tooltip(e,a){
  tip.hidden=!(o||wall&&(wall.kind!=='wall'||has(2)))
  if(tip.hidden)return
  tip.innerHTML=o?desc(o):'<b>'+wall.name+'</b><div>'+wall.desc+'</div>'
- tip.style.left=Math.max(8,Math.min(e.clientX+16,innerWidth-tip.offsetWidth-10))+'px'
- tip.style.top=Math.max(5,e.clientY+tip.offsetHeight+24<innerHeight?e.clientY+19:e.clientY-tip.offsetHeight-15)+'px'
+ const finger=e.pointerType!=='mouse',height=tip.offsetHeight
+ const top=finger?(e.clientY-height>=44?e.clientY-height-36:e.clientY+42):
+   e.clientY+height+24<innerHeight?e.clientY+19:e.clientY-height-15
+ tip.style.left=Math.max(8,Math.min(e.clientX+(finger?-tip.offsetWidth/2:16),innerWidth-tip.offsetWidth-10))+'px'
+ tip.style.top=Math.max(5,Math.min(top,innerHeight-height-8))+'px'
 }
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 let lastArt=-1
@@ -513,7 +517,7 @@ function battle(o,sel,awaken=false){
  '</div><div class="moveBrief"><div class="chooseMove"><b>选择战技</b><button id="howFight" type="button" data-go="howfight" aria-controls="battleGuide" aria-expanded="'+!!guide+'">如何战斗</button><span>'+ic('bolt')+' 能量 '+gold(p.energy+' / '+p.maxEnergy)+'</span></div>'+
  guideText+'<div class="casts">'+cards+'</div><div class="moveDesc">'+F.skills[sel].desc+'</div>'+mentor.battleTip(end?.defeat&&!safer,moves,sel,scan,o.invader)+'</div>'+armory.actives(p,activeMask)+supplyLink(p,r)+
  (scan?penalty+recap:hint('一层入口附近有面镜子。捡起战力检测仪，就能提前看战损。'))+boonPanel()+
- group(button('暂避','close')+(safer?button('换用'+safer.sk.name,'recommend-'+safer.sk.id,'primary'):end?.defeat?trial?button('结束试走','trial'):button('死战并回营','lose','danger'):end?.stalemate?button('僵局 · 返回地图','close'):button('出战　↵','fight','primary',!r.ok))),'wide battlePanel')
+ group(button('暂避','close')+(safer?button('换用'+safer.sk.name,'recommend-'+safer.sk.id,'primary'):end?.defeat?trial?button('结束试走','trial'):button('死战并回营','lose','danger'):end?.stalemate?button('僵局 · 返回地图','close'):button(touchUI()?'出战':'出战　↵','fight','primary',!r.ok))),'wide battlePanel')
  const dlg=$('dialog'),body=dlg.querySelector('.content'),actions=body.lastElementChild
  const foot=document.createElement('div')
  foot.className='content combatFoot'
@@ -542,7 +546,7 @@ async function playDuel(o,e,r,life,max,sel,lethal=false){
  try{
    const sprite=A.spriteInfo(o,run.f)
    const body=Duel.stage({life,max,sel,foe:e,zone:region(),hero:Pact.origins[run.path||0].name,sprite,pic,bar,lethal})
-   show('duel',pic('skills',sel)+F.skills[sel].name+(lethal?'　·　死战':''),body+group('<button type="button" id="duelRate" aria-label="切换战斗速度">×1 倍速</button>'+button('跳过演出　↵','skip','primary')),'duelWindow',true)
+   show('duel',pic('skills',sel)+F.skills[sel].name+(lethal?'　·　死战':''),body+group('<button type="button" id="duelRate" aria-label="切换战斗速度">×1 倍速</button>'+button(touchUI()?'跳过演出':'跳过演出　↵','skip','primary')),'duelWindow',true)
    return await Duel.run({result:r,life,max,foe:e,sprite,lethal,repeat:lethal&&meta.rebuild?.deaths>1,fast:opts.fast,skip:()=>skip,cue:duelCue,lord:(index,beat)=>S.lord?.(index,beat)})
  }catch(err){console.error('战斗演出未完成',err)}
  finally{ani=false}
@@ -620,7 +624,7 @@ function imprintView(){
   if(chosen)previews.push({name:t.name,q})
   const rows=path.bonds.map(b=>'<small class="'+(n>=b.n?'done':n===b.n-1?'almost':'')+'">'+(b.n<=n?'✓ ':b.n===n+1?'✦ ':'◇ ')+b.n+' 枚　'+b.desc+'</small>').join('')
   const slot='<span class="beads">'+[0,1,2,3].map(k=>'<i class="'+(k<n?'on':k===n?'plus':'')+'"></i>').join('')+'</span>'
-  return '<button class="imprint" style="--tint:'+path.color+'" data-go="imprint-'+t.id+'" '+(!chosen?'disabled':'')+'><span>'+path.name+'　'+(n+1)+' 枚</span>'+pic('sigils',t.icon)+'<b>'+t.name+'</b><span>'+t.desc+'</span>'+slot+'<span class="bonuses">'+rows+'</span><strong>'+(chosen?(chosen.bond?'激活共鸣':'刻入命印')+'　['+(i+1)+']':'能量上限不足')+'</strong></button>'
+  return '<button class="imprint" style="--tint:'+path.color+'" data-go="imprint-'+t.id+'" '+(!chosen?'disabled':'')+'><span>'+path.name+'　'+(n+1)+' 枚</span>'+pic('sigils',t.icon)+'<b>'+t.name+'</b><span>'+t.desc+'</span>'+slot+'<span class="bonuses">'+rows+'</span><strong>'+(chosen?(chosen.bond?'激活共鸣':'刻入命印')+(touchUI()?'':'　['+(i+1)+']'):'能量上限不足')+'</strong></button>'
  }).join('')
  const text=source!==run?'这座钟还有一枚命印没选。':run.f===1&&P().base.rank===1?'挑一枚命印，这趟远征都能用。刚拿到的训练点，战死也能带回去。':run.f===1&&P().base.rank===3?'上二层前留 3 点能量。用落雷，守门人前两轮都没法还手。':'同系命印凑到 2 枚、4 枚，各共鸣一次。'
  show('imprint',Dawn.header('vow','钟鸣授印','第 '+num(source.f)+' 层'+(source===run?'　·　训练点 +1':'')),hint(text)+'<div class="imprintList">'+cards+'</div>'+compare(previews),'broad covenant',true)
@@ -848,7 +852,7 @@ function story(history=false){
 }
 function trialMode(){
  if(!trial){
-  trial=run;run=clone(run);jump();hud();S.play('warp');say('试走中。再按 R 选回溯，或保留这段路。');return
+  trial=run;run=clone(run);jump();hud();S.play('warp');say(touchUI()?'再点「结束」，可回溯或保留路线。':'试走中。再按 R 选回溯，或保留这段路。');return
  }
  show('trial','试走结果',hint('第 '+trial.f+' 层 → 第 '+run.f+' 层　·　行走 '+(run.walked-trial.walked)+' 步　·　击败 '+(P().kills-trial.p.kills)+' 名敌人')+pane(['hp','atk','def','gold','key','bluekey','energy'].map(k=>giftLabels[k]+' '+gold(diff(k))).join('　'))+hint('「回溯」会退回试走前，刚才花的钱也会还给你。「保留路线」会把这段进度存下来。')+group(button('回溯','rewind')+button('保留路线','commit','primary')))
 }
@@ -956,7 +960,7 @@ function settings(){
  const sliders=[['music','音乐'],['sfx','音效']].map(([k,n])=>'<label class="slider">'+ic(k==='music'?'music':'sound')+n+'<input type="range" value="'+Math.round(opts[k]*100)+'" data-vol="'+k+'"><output>'+Math.round(opts[k]*100)+'</output></label>').join('')
  show('settings',ic('settings')+' 设置与存档',sliders+[['mute','静音'],['animate','动态效果'],['loss','地图战损','获得战力检测仪后生效'],['fast','加快行走与战斗'],['quick','无伤快战','当前战技可以无伤获胜时，直接结算']].map(([k,n,note])=>row('',n,note||'','<button role="switch" aria-label="'+n+'" aria-checked="'+opts[k]+'" data-go="toggle-'+k+'"><i></i></button>')).join('')+hint(conflict?'另一窗口已有更新，本窗口的存档写入已暂停。请先导出备份，再刷新载入最新进度。':saved?'进度自动保存在当前浏览器。换设备或更新前请导出备份。':'自动存档不可用，请手动导出。')+
  group(button('导出存档','export','',!!trial)+button('导入存档','import','',!!trial||conflict)+button('全屏','full'))+(cinema.active()?group(button(ic('back')+'返回标题','close','primary')):group(button('玩法说明','help')+button('营地','camp')+button('新远征','new','primary',!!trial)+button('返回标题','title','',!!trial)))+
- '<div class="resetLine"><span>'+(trial?'请先结束试走':conflict?'请刷新后再操作':'清空所有进度，恢复默认设置')+'</span>'+button('重置游戏','reset','resetButton',!!trial||conflict)+'</div>'+hint('烬塔 · 长夜余火　4.0.5　深渊回响'),'soundPanel')
+ '<div class="resetLine"><span>'+(trial?'请先结束试走':conflict?'请刷新后再操作':'清空所有进度，恢复默认设置')+'</span>'+button('重置游戏','reset','resetButton',!!trial||conflict)+'</div>'+hint('烬塔 · 长夜余火　4.0.6　深渊回响'),'soundPanel')
 }
 function resetGame(confirm){
  if(trial||resetting||modal!==(confirm?'reset':'settings'))return
@@ -988,8 +992,8 @@ function resetGame(confirm){
 }
 function help(){
  const keys=[['Q','清理无伤敌人'],['G / Tab','战术地图'],['F','层间飞渡'],['M','魔物志'],['B','装备行囊'],['T','天赋战报'],['J','珍宝册'],['R','试走回溯'],['C','回营'],['1–4','切换战技'],['空格','交互'],['回车','确认出战'],['Esc','返回']]
- const sheet='<div class="keySheet">'+keys.map(([k,n])=>'<span><kbd>'+k+'</kbd>'+n+'</span>').join('')+'</div>'
- show('help','旅人指南',banner(0)+group(button(ic('feather')+'新手图解 · 营地与第一层','handbook','primary'))+sheet+line('先找到这一层的钟')+'<p>点一块地砖就会走过去。也能在地图上滑动，或用方向键、WASD 移动。把鼠标停在格子上，或用手指长按，就能看详情。开门、开箱和会掉血的战斗都会先问你。找不到路就点目标。</p>'+
+ const sheet=touchUI()?'<p class="touchGuide"><b>轻点</b>走到目标　<b>滑动</b>走一格<br><b>长按</b>查看详情，拖动换格，松开不走。</p>':'<div class="keySheet">'+keys.map(([k,n])=>'<span><kbd>'+k+'</kbd>'+n+'</span>').join('')+'</div>'
+ show('help','旅人指南',banner(0)+group(button(ic('feather')+'新手图解 · 营地与第一层','handbook','primary'))+sheet+line('先找到这一层的钟')+(touchUI()?'<p>点目标可自动寻路。开门、开箱和有战损的战斗会先问你。地图太小时，点底部「地图」放大查看。</p>':'<p>点一块地砖就会走过去。也能在地图上滑动，或用方向键、WASD 移动。把鼠标停在格子上，或用手指长按，就能看详情。开门、开箱和会掉血的战斗都会先问你。找不到路就点目标。</p>')+
  row(pic('loot',9),'镇魂钟与楼梯','每层敲钟后，走金色楼梯上楼。想回去，走蓝色楼梯。每 5 层有首领守门，这一层敲钟能回 2 点能量，还得打赢首领才能上楼。第 5 层捡到飞羽后，可以按 F 传送。')+
  row(ic('atlas'),'战术地图 · G / Tab','点目标看路线。从第 3 层起，偶尔有高层魔物带着紫焰来守宝石。可以先绕开，拿到飞羽再回来。')+
  row(pic('loot',13),'回声宝龛','记下紫色宝龛的位置，敲响下一层的钟，再回来取遗物。用飞羽能直接找到已解锁的宝龛。')+
@@ -1015,8 +1019,8 @@ function help(){
  row(pic('sigils',7),'深渊商人 · 换铭','进入深渊后，到任一商店可花金币替换神装套系。每次只换一件，技能、属性和冷却保留。也能出钱给全套装备缩短冷却。')+
  line('想试试别的走法？')+
  row(pic('skills',0),'无伤快战','用当前这招能无伤打赢，就会跳过普通战斗的预演，能量照扣。想自己选招，按住 Shift 点敌人，或从魔物志前往。首领战仍有预演。快战可在设置里关闭。')+
- row(ic('undo'),'试走 · R','按 R 试走，买东西、开门、打怪都可以试。再按 R 选择保留或回溯。试走期间不存档，退出重进会回到试走前。')+
- row(ic('camp'),'余火长街 · C','点路面或按左右键走动，点店主或按空格交谈。数字 1 至 6 直达各店。天赋页和营地里都能看战报，点左上角的烬塔可打开远征菜单。')+group(button('明白了','close','primary')),'wide')
+ row(ic('undo'),'试走 · R',touchUI()?'点底部「试走」，再点「结束」选择保留或回溯。试走期间不存档。':'按 R 试走，买东西、开门、打怪都可以试。再按 R 选择保留或回溯。试走期间不存档，退出重进会回到试走前。')+
+ row(ic('camp'),'余火长街 · C','点路面走动，点店主交谈。也可以直接点店名。天赋页和营地里都能看战报，点左上角的烬塔可打开远征菜单。')+group(button('明白了','close','primary')),'wide')
 }
 let pendingImport
 function exportSave(){
@@ -1473,7 +1477,7 @@ function action(code){
   }break
  case 'fight':fight();break
  case 'lose':
-   if(trial){toast('试走不结算，按 R 回溯或保留路线。');break}
+   if(trial){toast(touchUI()?'先结束试走，选择回溯或保留路线。':'试走不结算，按 R 回溯或保留路线。');break}
    fallInBattle(o)
    break
  case 'swear':{
@@ -1604,13 +1608,21 @@ document.addEventListener('input',e=>{
 })
 const map=$('map')
 let tap=null,hold=0
+function inspectCell(e,a){
+ if(a.x<0||a.x>=13||a.y<0||a.y>=13){noTip();return}
+ if(!hover||!same(a,hover)){trace=plan(a.x,a.y);hover=a;dirty=true}
+ tooltip(e,a)
+}
 map.addEventListener('pointerdown',e=>{
- if(e.button!==0||modal)return
+ if(e.button!==0||modal||!e.isPrimary||tap)return
  map.setPointerCapture(e.pointerId)
- tap={x:e.clientX,y:e.clientY,cell:screenCell(e)}
- if(e.pointerType!=='mouse')hold=setTimeout(()=>{if(tap){tap.held=true;tooltip(e,tap.cell)}},390)
+ tap={id:e.pointerId,x:e.clientX,y:e.clientY,cell:screenCell(e)}
+ if(e.pointerType!=='mouse')hold=setTimeout(()=>{if(tap&&!modal){tap.held=true;inspectCell(e,tap.cell)}},340)
 })
+map.addEventListener('contextmenu',e=>{if(touchUI())e.preventDefault()})
 map.addEventListener('pointermove',e=>{
+ if(tap&&e.pointerId!==tap.id)return
+ if(tap?.held&&!modal){inspectCell(e,screenCell(e));return}
  if(tap&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>12)clearTimeout(hold)
  if(modal||e.pointerType!=='mouse')return
  const a=screenCell(e)
@@ -1620,8 +1632,9 @@ map.addEventListener('pointermove',e=>{
 })
 function noTip(){trace=hover=null;dirty=true;$('tip').hidden=true}
 map.onpointerleave=noTip
-map.onpointercancel=()=>{clearTimeout(hold);tap=null;noTip()}
+map.onpointercancel=map.onlostpointercapture=e=>{if(tap?.id===e.pointerId){clearTimeout(hold);tap=null;noTip()}}
 map.onpointerup=e=>{
+ if(tap?.id!==e.pointerId)return
  clearTimeout(hold);noTip()
  boardTap={t:now(),x:e.clientX,y:e.clientY}
  const a=tap;tap=null;if(!a||a.held||modal)return

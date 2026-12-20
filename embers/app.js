@@ -38,33 +38,106 @@ function notify(str){
  $('#notice').textContent=str;$('#notice').classList.add('show')
  clearTimeout(notify.t);notify.t=setTimeout(()=>$('#notice').classList.remove('show'),2800)
 }
-function menu(open){
- $('#topbar').classList.toggle('open',open)
- $('#menu').setAttribute('aria-expanded',String(open))
- $('#menu').setAttribute('aria-label',open?'关闭目录':'打开目录')
- $('#menu').innerHTML=icon(open?'close':'menu')
-}
-on('#menu',e=>{e.stopPropagation();menu(!$('#topbar').classList.contains('open'))})
-document.addEventListener('click',ev=>{
- if($('#topbar').classList.contains('open')&&!ev.target.closest('#menu'))menu(false)
-})
-let chapter='home'
-const sections=$$('main>section')
-function spy(){
- $('#topbar').classList.toggle('solid',scrollY>38)
- const recent=sections.filter(s=>s.getBoundingClientRect().top<innerHeight*.35)
- chapter=(recent.pop()||sections[0]).id
- if(Math.ceil(scrollY+innerHeight)>=document.body.offsetHeight-2)chapter='album'
- for(const a of $$('#nav a')){
-  const yes=a.hash==='#'+chapter
-  a.classList.toggle('current',yes)
-  if(yes)a.setAttribute('aria-current','location')
-  else a.removeAttribute('aria-current')
+
+let chapter='home',outpost,echoTime=0,strikes=0,context
+for(const slot of $$('[data-crest]'))slot.innerHTML=Crest.icon(slot.dataset.crest)
+function openRoom(){
+ for(const dialog of $$('dialog[open]'))dialog.close()
+ const hash=location.hash.slice(1),m=/^note-(\d+)$/.exec(hash)
+ const page=m?'boards':hash
+ const room=$$('main>section').find(s=>s.id===page)||$('#home')
+ if(chapter==='outpost')outpost?.pause()
+ chapter=room.id;document.body.dataset.room=chapter
+ for(const node of $$('main>section'))node.hidden=node!==room
+ $('#back').hidden=chapter==='home';$('#journey').hidden=chapter!=='home'
+ if(chapter==='outpost'){
+  if(!outpost&&window.mountOutpost)outpost=window.mountOutpost(room)
+  outpost?.resume()
  }
+ if(m&&notes[+m[1]-1])note(+m[1]-1)
+ if(chapter==='home')journey()
+ scrollTo({top:0,behavior:'instant'})
+ if(chapter==='boards'&&m)requestAnimationFrame(()=>$('#board').scrollIntoView({block:'center',behavior:'instant'}))
 }
-addEventListener('scroll',spy,{passive:true})
-addEventListener('resize',spy)
+function journey(){
+ let save
+ try{save=JSON.parse(localStorage.getItem('embers.longnight.v2'))}catch{}
+ const run=save?.run,meta=save?.meta
+ const active=run?.p&&Number.isFinite(run.f)&&!run.result&&!run.fresh
+ const fresh=!run||(!active&&!save.opts?.prologue&&!meta?.trips)
+ $('#play b').textContent=fresh?'开始远征':active?'继续远征':'返回营地'
+ $('#journey-name').textContent=fresh?'长夜第七年':active?'第 '+pad(Number(run.f))+' 层':'余火营地'
+ $('#record').textContent=fresh?'初次登塔':(active?'生命 '+Number(run.p.hp)+'  ·  ':'')+'训练 '+(Number(meta?.legacy?.rank)||1)+' 阶'
+}
+addEventListener('hashchange',openRoom)
+addEventListener('pageshow',journey)
+addEventListener('storage',journey)
+const full=$('#fullscreen')
+if(!document.fullscreenEnabled)full.hidden=true
+on('#fullscreen',async()=>{
+ try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
+ catch{notify('浏览器当前不支持全屏。')}
+})
+document.addEventListener('fullscreenchange',()=>{
+ full.title=document.fullscreenElement?'退出全屏':'全屏'
+ full.setAttribute('aria-label',full.title);full.setAttribute('aria-pressed',!!document.fullscreenElement)
+})
+function bell(){
+ if(!window.AudioContext&&!window.webkitAudioContext)return
+ try{
+  context??=new (window.AudioContext||window.webkitAudioContext)()
+  if(context.state==='suspended')context.resume().catch(()=>{})
+  const t=context.currentTime
+  for(const [f,v,end] of [[196,.12,3],[392.9,.08,2.6],[532,.034,1.7],[784,.022,1.1],[1178,.013,.72]]){
+   const o=context.createOscillator(),g=context.createGain()
+   o.frequency.value=f;g.gain.setValueAtTime(.00001,t)
+   g.gain.exponentialRampToValueAtTime(v,t+.014)
+   g.gain.exponentialRampToValueAtTime(.00001,t+end)
+   o.connect(g);g.connect(context.destination);o.start(t);o.stop(t+end)
+  }
+ }catch{}
+}
+on('#chime',()=>{
+ const n=performance.now()
+ if(echoTime&&n-echoTime<650)return
+ echoTime=n;bell()
+ const messages=['“哥，是你吗？”','“我在塔顶。”','“上楼前别忘了敲钟。我数着呢。”']
+ $('.echo span').textContent=messages[strikes++%3]
+ $('.echo').classList.add('heard')
+ clearTimeout(bell.hold);bell.hold=setTimeout(()=>$('.echo').classList.remove('heard'),3400)
+ if(!motion.matches){
+  $('#chime span').animate([{opacity:.9,transform:'scale(.7)'},{opacity:0,transform:'scale(4.8)'}],{duration:1220,easing:'ease-out'})
+  $('.halo').animate([{opacity:.6},{opacity:1,offset:.16},{opacity:.58}],{duration:1050})
+ }
+})
+// Refresh the existing game cache from the gate, without pre-installing the
+// entire game for visitors who have never launched it.
+if(location.protocol!=='file:'&&navigator.serviceWorker){
+ const scope=new URL('game/',location.href).href
+ navigator.serviceWorker.getRegistration(scope).then(reg=>{
+  if(reg?.scope===scope)return reg.update()
+ }).catch(()=>{})
+}
+document.addEventListener('click',e=>{
+  if(!e.target.closest('a[href*="game/index.html"]')||e.defaultPrevented)return
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+  document.body.classList.add('leaving')
+  music.pause();movie.pause()
+  setTimeout(()=>document.body.classList.remove('leaving'),7000)
+})
+addEventListener('pageshow',()=>document.body.classList.remove('leaving'))
+
+// Back dismisses the topmost lightbox, leaving the current page in place.
+function present(d){
+ d.showModal()
+ try{history.pushState({overlay:d.id},'')}catch{}
+}
+addEventListener('popstate',()=>{
+ const open=$('dialog[open]')
+ if(open&&history.state?.overlay!==open.id)open.close()
+})
 for(const d of $$('dialog')){
+ d.addEventListener('close',()=>{if(history.state?.overlay===d.id)history.back()})
  d.querySelector('.close').onclick=()=>d.close()
  d.addEventListener('click',e=>{
   if(e.target!==d)return
@@ -72,32 +145,12 @@ for(const d of $$('dialog')){
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()
  })
 }
-let scene=0,request=0
-function changeScene(n){
- scene=ring(n,themes)
- const layer=$$('.backdrop')[scene],token=++request
- let img=layer.querySelector('img')
- if(!img){
-   img=new Image();img.alt='';img.className='scape';img.src=imgPath(themes[scene][0]);layer.append(img)
- }
- const show=()=>{
-  if(token!==request)return
-  $$('.backdrop').forEach(c=>c.classList.toggle('active',layer===c))
-  $('#where span').textContent=themes[scene][1]
-  mark('#scenes',scene)
- }
- if(img.complete)show()
- else img.onload=show
-}
-fill('#scenes',themes,([key,name])=>'<button class="scene" aria-label="'+name+'" title="'+name+'"><img src="'+thumb(key)+'" alt=""></button>',changeScene)
-mark('#scenes',0)
-swipe($('#home'),d=>changeScene(scene+d))
 function sparks(){
  const c=$('#air'),ctx=c.getContext('2d')
  const dots=Array.from({length:36},()=>[Math.random(),Math.random(),Math.random()*1.6+.6,Math.random()*8])
  let start=0,frame=0,inView=true
  function run(t){
-  if(!inView||document.hidden||motion.matches||$('dialog[open]')){frame=0;return}
+  if(chapter!=='home'||!inView||document.hidden||motion.matches||$('dialog[open]')){frame=0;return}
   frame=requestAnimationFrame(run)
   if(t-start<40)return
   start=t
@@ -113,7 +166,7 @@ function sparks(){
  }
  function resume(){if(!frame)frame=requestAnimationFrame(run)}
  if('IntersectionObserver'in window)new IntersectionObserver(a=>{inView=a[0].isIntersecting;resume()}).observe(c)
- document.addEventListener('visibilitychange',resume)
+ document.addEventListener('visibilitychange',resume);addEventListener('hashchange',resume)
  motion.addEventListener?.('change',resume)
  $$('dialog').forEach(d=>d.addEventListener('close',resume))
  resume()
@@ -127,6 +180,9 @@ fill('#chapters',chapters,n=>'<button>'+n+'</button>',i=>note(notes.findIndex(a=
 fill('#strip',notes,(n,i)=>'<button><img loading="lazy" src="'+n.thumb+'" alt=""><span class="time">'+pad(i+1)+'</span><b>'+n.title+'</b></button>',note)
 function note(n){
  step=ring(n,notes)
+ if(chapter==='boards'){
+  try{history.replaceState(history.state,'','#note-'+pad(step+1))}catch{}
+ }
  const a=notes[step]
  $('#shot-img').src=a.src;$('#shot-img').alt=a.title
  $('#shotname').textContent=a.title;$('#shotnote').textContent=a.body
@@ -139,14 +195,7 @@ function note(n){
 on('#sprev',()=>note(step-1));on('#snext',()=>note(step+1))
 on('#stillpic',()=>magnify(notes,step))
 swipe($('.still'),d=>note(step+d))
-function linkNote(){
- const m=/^#note-(\d+)$/.exec(location.hash)
- if(m&&notes[Number(m[1])-1]){
-  note(Number(m[1])-1);$('#boards').scrollIntoView({behavior:'instant'})
- }
-}
 note(0)
-addEventListener('hashchange',linkNote);addEventListener('load',linkNote)
 const catalog=$('#indexdlg')
 function findNotes(){
  const term=$('#search').value.trim().toLowerCase()
@@ -156,7 +205,7 @@ function findNotes(){
  })
  if(!list.length)$('#matches').textContent='没找到这一篇。试试「战损」或「营地」。'
 }
-on('#allshots',()=>{$('#search').value='';findNotes();catalog.showModal();$('#search').focus()})
+on('#allshots',()=>{$('#search').value='';findNotes();present(catalog);$('#search').focus()})
 $('#search').oninput=findNotes
 
 // 原画与实机共用同一个看图窗口
@@ -168,7 +217,7 @@ function gallery(n){
  const entries=art[n].items
  fill('#gallery',entries,a=>'<button class="plate '+a.kind+'"><span class="tile"><img loading="lazy" src="'+a.thumb+'" alt=""><span>'+icon('expand')+'</span></span><strong>'+a.title+'</strong></button>',i=>magnify(entries,i))
 }
-gallery(0)
+gallery(1)
 const box=$('#lightbox'),viewer=$('#viewer')
 function zoom(yes){
  viewer.classList.toggle('zoomed',yes)
@@ -186,7 +235,7 @@ function magnify(arr,i){
  $('#saveart').href=a.src;$('#saveart').download='烬塔_'+a.title+'.webp'
  $('#arttitle').textContent=a.title;$('#artnote').textContent=a.body||''
  $('#lbnum').textContent=(arr===notes?'登塔手记':art[collection].name)+'　'+pad(pos+1)+' / '+pad(arr.length)
- if(!box.open)box.showModal()
+ if(!box.open)present(box)
 }
 for(const id of ['#zoom','#fullimg'])on(id,()=>zoom(!viewer.classList.contains('zoomed')))
 on('#aprev',()=>magnify(images,pos-1));on('#anext',()=>magnify(images,pos+1))
@@ -207,7 +256,7 @@ function memory(n){
   fill('#choices',['重新选','翻到下一页'],s=>'<button>'+s+'</button>',j=>memory(leaf+j))
  })
  mark('#albumtabs',leaf)
- if(!motion.matches)$('#leaf').animate?.([{transform:'perspective(1200px) rotateY(-13deg)',opacity:.5},{transform:'none',opacity:1}],{duration:450,easing:'ease-out'})
+ if(!motion.matches)$('#snapshot').animate?.([{opacity:.55},{opacity:1}],{duration:470})
 }
 on('#leaf',()=>memory(leaf+1));swipe($('.book'),d=>memory(leaf+d))
 memory(0)
@@ -218,7 +267,7 @@ let tune=0,bars=[],resumeMusic=false
 function audioUI(){
  const active=!music.paused&&!music.ended
  bg.setAttribute('aria-pressed',String(active))
- bg.title=active?'暂停原声':'播放原声';bg.setAttribute('aria-label',bg.title)
+ bg.title=active?'暂停原声':'播放原声';bg.innerHTML=Crest.icon(active?'pause':'music');bg.setAttribute('aria-label',bg.title)
  playBtn.setAttribute('aria-label',bg.title)
  $('.score').classList.toggle('playing',active)
  playBtn.innerHTML=icon(active?'pause':'play')
@@ -235,7 +284,7 @@ function progress(){
  bars.forEach((b,i)=>b.classList.toggle('listen',i<frac*bars.length))
 }
 function setTrack(i){
- tune=ring(i,tracks)
+ tune=ring(i,tracks);$('.recordCover').style.backgroundImage='url("'+imgPath(['pilgrim','hart','colossus','seraph','wyrm','streetSky'][tune])+'")'
  const a=tracks[tune];music.src=a.src
  $('#trackname').textContent=a.name;$('#tracklen').textContent=duration(Math.round(a.seconds))
  $('#bars').innerHTML=a.wave.map(n=>'<i style="height:'+n+'%"></i>').join('')
@@ -261,16 +310,17 @@ setTrack(0)
 
 let cut=-1
 const jump=i=>{
+ cinema.scrollTop=0
  $('#touchplay').hidden=true
  if(i!==undefined)movie.currentTime=film.chapters[i].time
  movie.play().catch(e=>{if(e.name==='NotAllowedError')$('#touchplay').hidden=false})
 }
 fill('#chapternav',film.chapters,a=>'<button>'+a.name+'</button>',jump)
-$('#filmver').textContent='实机录制 4.0.4 · 当前版本 4.0.5'
+$('#filmver').textContent='实机录制 4.0.4 · 当前版本 4.0.6'
 on('#film',e=>{
  e.preventDefault()
  resumeMusic=!music.paused;music.pause()
- cinema.showModal();jump(0)
+ present(cinema);jump(0)
 })
 movie.ontimeupdate=()=>{
  const i=Math.max(0,lastMatching(film.chapters,a=>movie.currentTime+.01>=a.time))
@@ -302,9 +352,9 @@ function share(){
    $('#shareqr').innerHTML=qr.createSvgTag(4,16,'游戏网址二维码')
   }
  }
- $('#sharing').showModal()
+ present($('#sharing'))
 }
-on('#share',share);on('#footer-share',share)
+on('#share',share)
 on('#copy',async()=>{
  const link=$('#shareurl')
  try{
@@ -323,17 +373,17 @@ on('#native',async()=>{
 on('#saveposter',()=>{$('#poster-actions').hidden=true;$('#posterbox').hidden=false;$('#sharing').scrollTop=0})
 on('#poster-back',()=>{$('#poster-actions').hidden=false;$('#posterbox').hidden=true})
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&$('#topbar').classList.contains('open')){menu(false);$('#menu').focus()}
+ if(e.key==='Escape'&&!$('dialog[open]')&&chapter!=='home'){location.hash='home';return}
  if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,video,textarea,select'))return
  const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0
  if(!d)return
  if(box.open)magnify(images,pos+d)
  else if($('dialog[open]'))return
- else if(chapter==='home')changeScene(scene+d)
+ else if(chapter==='home'){const links=[$('#play'),...$$('.route')],i=links.indexOf(document.activeElement);links[ring((i<0&&d<0?0:i)+d,links)].focus()}
  else if(chapter==='boards')note(step+d)
  else if(chapter==='album')memory(leaf+d)
  else if(chapter==='art')gallery(ring(collection+d,art))
  else if(chapter==='sound'){const play=!music.paused;setTrack(tune+d);if(play)startAudio()}
  e.preventDefault()
 })
-spy()
+openRoom()

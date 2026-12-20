@@ -81,3 +81,46 @@
  #fallScene .fallWords .fatalLine{margin:-.32em 0 .34em}
  #fallScene button{bottom:max(2dvh,env(safe-area-inset-bottom))}
 }
+/* On a phone, preserve the source of the killing blow through the last
+   readable frame. The blink uses its own dark mask, not a live full-page blur. */
+@media (max-width:600px),(max-height:520px) and (pointer:coarse){
+ #fallScene .fallLids{backdrop-filter:none}
+ #fallScene:not(.moving) .fallLids{display:none}
+ #fallScene .fallWords{
+  padding-inline:12px;font-size:clamp(16px,4.45vw,19px);
+  line-height:1.48;text-wrap:balance
+ }
+ #fallScene .fallWords p{margin:.68em auto .62em;letter-spacing:.05em}
+ #fallScene .fallWords .fatalLine{
+  margin:-.18em 0 .75em;color:#f1bfae;font-size:clamp(14px,3.85vw,17px);
+  font-family:system-ui,sans-serif;font-variant-numeric:tabular-nums;line-height:1.5
+ }
+ #fallScene .fallWords div{
+  display:inline-flex;align-items:center;white-space:nowrap;
+  padding:.5em .12em;border-block:1px solid #c4805340;
+  background:linear-gradient(90deg,transparent,#4c241e47,transparent)
+ }
+ #fallScene .fallWords span{font:600 .92em/1.35 system-ui,sans-serif;color:#ffcf8a}
+ #fallScene .fallWords span+span{color:#b2e5ea}
+ #fallScene button{
+  min-width:100px;min-height:46px;gap:.44em;
+  color:#ffe5c3;border-color:#d4ae8185;font-size:15px;letter-spacing:.1em
+ }
+}
+@media (orientation:landscape) and (max-height:520px) and (pointer:coarse){
+ #fallScene .fallWords{font-size:15px;top:52%;line-height:1.4}
+ #fallScene .fallWords p{margin:.32em auto}
+ #fallScene .fallWords .fatalLine{font-size:14px;margin:0 0 .42em}
+ #fallScene .fallWords div{padding-block:.3em}
+ #fallScene button{right:max(3vw,env(safe-area-inset-right));bottom:max(3dvh,env(safe-area-inset-bottom))}
+}
+@media (orientation:portrait) and (max-height:640px){
+ #fallScene .fallWords{top:50%}
+ #fallScene .fallWords .fatalLine{margin-bottom:.32em}
+ #fallScene .fallWords p{margin:.3em auto}
+ #fallScene button{bottom:max(3dvh,env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){
+ #fallScene.moving *{animation:none!important}
+ #fallScene .fallLids,#fallScene .ashes,#fallScene.moving .lastLight:before{display:none}
+}

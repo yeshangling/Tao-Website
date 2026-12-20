@@ -279,3 +279,92 @@
  .lordLine{max-width:10em}
  #dialog .lordCard .foeStats{gap:.13em .45em;font-size:.8em}
 }
+/* A glance at one side gives both the name and the remaining life.
+   Keep the middle clear for the turn number, including during recoil. */
+@media (max-width:600px),(max-height:520px) and (pointer:coarse){
+ #dialog.duelWindow{
+  font-size:clamp(14px,3.85vw,16px);
+  -webkit-text-size-adjust:100%;text-size-adjust:100%
+ }
+ #dialog.duelWindow .modalHead{padding:.8em 1.2em .56em}
+ #dialog.duelWindow .content{padding:0 6px .72em}
+ .duelWindow .duelHP,.duelWindow .duelBars{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5em}
+ .duelWindow .duelHP{margin:.42em 0 0;padding:0 0 .28em;align-items:end}
+ .duelWindow .duelHP span{gap:.5em;align-items:baseline;justify-content:flex-start;line-height:1.25}
+ .duelWindow .duelHP b{
+  flex:none;color:#ffe09b;white-space:nowrap;font:bold 1.2em/1.2 system-ui,sans-serif;
+  font-variant-numeric:tabular-nums
+ }
+ .duelWindow .duelHP #rivalHp{color:#ffab9a}
+ .duelWindow .duelBars .bar{position:relative;height:10px;border-radius:2px}
+ .duelWindow .duelBars .bar::before{
+  content:"";position:absolute;inset:0;background:#ffe4a3;
+  transform:scaleX(var(--leftHp,0));transform-origin:left;
+  transition:transform .25s ease-out .105s
+ }
+ .duelWindow .duelBars .bar:last-child:before{transform-origin:right;background:#ffceb2}
+ .duelWindow .duelBars .bar i{position:relative;transition-duration:.065s}
+ #duelStage{margin:.66em auto 0;contain:paint}
+ #duelStage #turnCount{top:.42em;font-size:13px;line-height:1.4;letter-spacing:.04em;padding-inline:.85em;color:#fff0ba}
+ #duelStage #duelHit,#duelStage #duelTaken{top:17%;font-size:clamp(19px,5.45vw,24px)}
+ #duelStage #duelTaken{paint-order:stroke fill;-webkit-text-stroke:2px #341015}
+ #duelStage #duelHit.longHit,#duelStage #duelTaken.longHit{top:23%;font-size:16px;letter-spacing:-.02em}
+ #duelStage:is([data-phase=fatalHit],[data-phase=fatalFall],[data-phase=rewindHit]) #duelTaken:not(.longHit){
+  font-size:clamp(22px,6.5vw,29px)
+ }
+ #dialog.duelWindow #strikeNote,#dialog.duelWindow #duelStage[data-lethal]+#strikeNote{
+  min-height:3.5em;display:grid;place-items:center;
+  font-size:1em;line-height:1.4;padding:.35em .15em;text-wrap:balance;
+  font-variant-numeric:tabular-nums
+ }
+ #dialog.duelWindow .actions{
+  display:grid;justify-content:stretch;grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:center;gap:8px 12px;margin:0 2px
+ }
+ .duelWindow .duelGuide{grid-column:1/-1;margin:0;font-size:13px;line-height:1.44;color:#c6d6eb}
+ #dialog.duelWindow .actions button{
+  min-height:46px;font-size:1em;min-width:0;white-space:nowrap;padding:0 8px;
+  font-weight:600
+ }
+ #dialog.duelWindow .content .actions button[data-go=skip]{color:#ffe2ab;border-color:#a28b62}
+ #dialog.duelWindow .actions button:active{filter:brightness(1.3)}
+ #duelStage .lordMark,#duelStage .lordLine{font-size:13px}
+ #duelStage .lordOpening h3{font-size:clamp(20px,5.6vw,25px)}
+ #float b.quickResult{
+  font-size:clamp(14px,3.9vw,17px);font-weight:700;
+  color:#fff1b3;-webkit-text-stroke:2px #130e20;paint-order:stroke fill
+ }
+}
+@media (orientation:landscape) and (max-height:520px) and (pointer:coarse){
+ #dialog.duelWindow{
+  font-size:14px;width:min(96%,724px);
+  max-height:calc(100dvh - 18px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+ }
+ #dialog.duelWindow .modalHead{padding:.44em 1em .36em}
+ #dialog.duelWindow .content{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,26%);
+  column-gap:16px;grid-template-rows:auto auto auto auto;align-content:center;
+  padding:0 11px 7px
+ }
+ .duelWindow .duelHP,.duelWindow .duelBars,#dialog.duelWindow #duelStage{
+  grid-column:1;width:min(100%,max(185px,calc(204dvh - 270px)));margin-inline:auto
+ }
+ .duelWindow .duelHP{margin-top:.16em}
+ #dialog.duelWindow #duelStage{
+  max-width:none;grid-row:3/5;align-self:center;margin-block:.42em 0
+ }
+ #dialog.duelWindow .content #strikeNote{
+  grid-column:2;grid-row:1/4;align-self:center;
+  min-height:0;padding:.1em 0 .6em;
+ }
+ #dialog.duelWindow .actions{
+  grid-column:2;grid-row:4;grid-template-columns:1fr;
+  gap:8px;margin:0;align-self:end
+ }
+ #dialog.duelWindow .actions button{min-height:42px}
+ #dialog.duelWindow .duelGuide{grid-column:1;line-height:1.42;text-align:center;text-wrap:balance}
+}
+@media (prefers-reduced-motion:reduce){
+ .duelWindow .duelBars .bar::before{display:none}
+ #float b.quickResult{animation:none;transform:translate(-50%,-155%)}
+}

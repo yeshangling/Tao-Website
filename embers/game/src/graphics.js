@@ -470,13 +470,16 @@ function actor(o,f,t,label,above){
    ctx.fillStyle='#dd90ff';ctx.fillRect(-3,-3,6,6);ctx.restore()
  }
  if(label){
-  ctx.textAlign='center';ctx.font='bold 19px Arial, sans-serif';ctx.lineWidth=4;ctx.lineJoin='round'
+  const compact=innerWidth<=640||innerHeight<=540
+  ctx.textAlign='center';ctx.font=compact?'bold 24px Arial, sans-serif':'bold 19px Arial, sans-serif';ctx.lineWidth=3;ctx.lineJoin='round'
   const wid=Math.min(63,ctx.measureText(label[0]).width+10)
   ctx.fillStyle='#060a18e8';ctx.beginPath()
-  ctx.moveTo(x-wid/2+3,y+11);ctx.lineTo(x+wid/2-3,y+11);ctx.lineTo(x+wid/2,y+14)
+  const top=compact?7:11
+  ctx.moveTo(x-wid/2+3,y+top);ctx.lineTo(x+wid/2-3,y+top);ctx.lineTo(x+wid/2,y+top+3)
   ctx.lineTo(x+wid/2,y+29);ctx.lineTo(x+wid/2-3,y+32);ctx.lineTo(x-wid/2+3,y+32)
-  ctx.lineTo(x-wid/2,y+29);ctx.lineTo(x-wid/2,y+14);ctx.closePath();ctx.fill()
-  ctx.fillStyle=label[1];ctx.strokeStyle='#090b14';ctx.strokeText(label[0],x,y+29,57);ctx.fillText(label[0],x,y+29,57)
+  ctx.lineTo(x-wid/2,y+29);ctx.lineTo(x-wid/2,y+top+3);ctx.closePath();ctx.fill()
+  const baseline=compact?27:29
+  ctx.fillStyle=label[1];ctx.strokeStyle='#090b14';ctx.strokeText(label[0],x,y+baseline,59);ctx.fillText(label[0],x,y+baseline,59)
  }
 }
 function radiance(x,y,aura,t,front){

@@ -10,12 +10,42 @@ const warm=['#ffebac','#ff6c2f','#89e6ff','#ffda56']
 const ink=['#739bdf','#b71b2e','#287dd8','#a363ff']
 const id=k=>document.getElementById(k)
 const PI=Math.PI
+const compact=matchMedia('(max-width:600px), (max-height:520px) and (pointer:coarse)')
+// A browser can snap a touch in the gutter to the nearest button and
+// report the adjusted point on click. Test the original finger position
+// before sending an irreversible command. Mouse and keyboard are unchanged.
+let missed=null
+function checkTouch(e){
+ if(!e.isPrimary)return
+ if(e.type==='pointerdown')missed=null
+ if(e.pointerType!=='touch')return
+ const button=e.target.closest?.('#dialog .combatFoot button,#dialog.duelWindow .actions button')
+ if(!button)return
+ const b=button.getBoundingClientRect()
+ if(e.clientX<b.left||e.clientX>=b.right||e.clientY<b.top||e.clientY>=b.bottom){
+  missed={button,at:e.timeStamp}
+ }
+}
+document.addEventListener('pointerdown',checkTouch,{capture:true,passive:true})
+document.addEventListener('pointerup',checkTouch,{capture:true,passive:true})
+document.addEventListener('click',e=>{
+ const gap=missed
+ missed=null
+ if(gap&&e.detail&&gap.button.contains(e.target)&&e.timeStamp-gap.at<800){
+  e.preventDefault()
+  e.stopImmediatePropagation()
+ }
+},true)
+// Strike geometry is fixed. Keep one parsed path per shape instead of
+// parsing the same curves for each splinter on every frame.
+const brush=new Map()
 function clearQuick(){
  document.querySelectorAll('#float .duelQuick,#float .quickResult').forEach(el=>el.remove())
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clearQuick()})
 function paint(c,path,color,stroke=0){
- const p=new Path2D(path)
+ let p=brush.get(path)
+ if(!p){p=new Path2D(path);brush.set(path,p)}
  if(stroke){c.lineWidth=stroke;c.strokeStyle=color;c.stroke(p)}
  else{c.fillStyle=color;c.fill(p)}
 }
@@ -182,7 +212,7 @@ function retreat(c,t,k){
  wash(c,0,0,62,'#e33b38',a*.45);c.restore()
 }
 function setup(el,w,h){
- const d=Math.min(2,Math.max(1,(window.devicePixelRatio||1)*el.clientWidth/w))
+ const d=Math.min(compact.matches?1.35:2,Math.max(1,(window.devicePixelRatio||1)*el.clientWidth/w))
  el.width=Math.round(w*d);el.height=Math.round(h*d)
  const c=el.getContext('2d')
  c.setTransform(el.width/w,0,0,el.height/h,0,0)
@@ -323,6 +353,7 @@ function run({result:r,life,max,foe,sprite,fast,skip,cue,lord=()=>{},lethal=fals
  const c=setup(id('duelPaint'),640,314)
  const rate=id('duelRate'),heroHp=id('vital'),foeHp=id('rivalHp')
  const count=id('turnCount'),note=id('strikeNote')
+ const touch=compact.matches
  const dragonSignal=scene.querySelector('.dragonSignal')
  const [bar,enemyBar]=id('dialog').querySelectorAll('.duelBars i')
  const guide=document.createElement('small'),jump=rate.parentElement.querySelector('[data-go="skip"]')
@@ -331,14 +362,19 @@ function run({result:r,life,max,foe,sprite,fast,skip,cue,lord=()=>{},lethal=fals
  rate.before(guide)
  rate.setAttribute('aria-describedby',guide.id)
  if(jump){
-  jump.textContent='跳过演出 ↵'
+  jump.textContent=touch?'跳过演出':'跳过演出 ↵'
   jump.title='只跳过演出，战果不变'
   jump.setAttribute('aria-describedby',guide.id)
  }
  let speed=fast?2:1
  function toggle(){
-  guide.innerHTML='自动交锋 · '+(speed===2?'再点恢复常速':'点倍速加快')+' <span>跳过不影响战果</span>'
-  rate.textContent='×'+speed+' 倍速'
+  if(touch){
+   guide.textContent='自动战斗中，跳过演出不影响结果。'
+   rate.textContent=speed===2?'恢复 1×':'加速至 2×'
+  }else{
+   guide.innerHTML='自动交锋 · '+(speed===2?'再点恢复常速':'点倍速加快')+' <span>跳过不影响战果</span>'
+   rate.textContent='×'+speed+' 倍速'
+  }
   rate.title=speed===2?'切回常速':'切换到两倍速'
   rate.setAttribute('aria-label','当前'+(speed===2?'两倍速':'常速')+'，'+rate.title)
   rate.setAttribute('aria-pressed',String(speed===2))
@@ -354,8 +390,20 @@ function run({result:r,life,max,foe,sprite,fast,skip,cue,lord=()=>{},lethal=fals
   veil.id='fatalVeil';veil.setAttribute('aria-hidden','true')
   id('modal').appendChild(veil)
  }
- const setHero=n=>{heroHp.textContent=n;bar.style.width=(100*n/max)+'%'}
- const setFoe=n=>{foeHp.textContent=n;enemyBar.style.width=(100*n/foe.hp)+'%'}
+ // The player can read the new value immediately. The pale trailing
+ // segment shows how much changed, even when the next attack is fast.
+ function meter(label,fill,amount,capacity){
+  const ratio=clamp(amount/capacity)
+  label.textContent=amount
+  if(touch)fill.parentElement.style.setProperty('--leftHp',ratio)
+  fill.style.width=100*ratio+'%'
+ }
+ const setHero=n=>meter(heroHp,bar,n,max)
+ const setFoe=n=>meter(foeHp,enemyBar,n,foe.hp)
+ if(touch){
+  bar.parentElement.style.setProperty('--leftHp',clamp(life/max))
+  enemyBar.parentElement.style.setProperty('--leftHp',1)
+ }
  function blacken(){
   bar.style.transitionDuration='0s'
   setHero(0);setFoe(finalResult.fatal.enemyHp)
@@ -370,12 +418,15 @@ function run({result:r,life,max,foe,sprite,fast,skip,cue,lord=()=>{},lethal=fals
  }
  function float(el,text,t,at){
   const k=step(t,at,1)
-  if(el.textContent!==text)el.textContent=text
+  if(el.textContent!==text){
+   el.textContent=text
+   if(touch)el.classList.toggle('longHit',text.length>=5)
+  }
   el.style.opacity=t<at?0:1-step(k,.82,1)
   el.style.transform='translate(-50%,'+(-out(k)*54)+'%) scale('+(1+.23*Math.sin(PI*step(k,0,.35)))+')'
  }
  let phase=0,last=0,clock=0,wound=false,hit=false,release=false,wind=false,reply=false,ambushed=false,second=false
- const stay=boss?500:270
+ const stay=boss?500:touch?395:270
  let entering=!!opening
  function intro(){
   const u=step(clock,0,Lords.openingMs[k]),inset=smooth(step(u,.82,1))
@@ -444,6 +495,7 @@ function run({result:r,life,max,foe,sprite,fast,skip,cue,lord=()=>{},lethal=fals
    cue(retry?'hurt':'fatalHit',sel)
    heroNum.classList.remove('duelBlock')
    heroNum.textContent='−'+fatal.damage
+   if(touch)heroNum.classList.toggle('longHit',heroNum.textContent.length>=5)
    const result=fatal.enemyHp===0?'同归于尽':'致命一击'
    note.textContent=foe.name+' · '+fatal.source+'　'+result+' · 生命 −'+fatal.damage
    count.textContent='第 '+fatal.round+' 回合'
@@ -480,7 +532,7 @@ function run({result:r,life,max,foe,sprite,fast,skip,cue,lord=()=>{},lethal=fals
   target.style.transform='translate('+ex/size+'%,'+ey/size+'%) rotate('+deg+'deg)'
   target.style.opacity='1'
   lens.style.transform='translate3d('+(shiver*2.4).toFixed(2)+'px,'+(shiver*-1.5).toFixed(2)+'px,0) scale('+camera.toFixed(4)+')'
-  lens.style.filter=collapse?'saturate('+(1-collapse*.81)+') blur('+(collapse*2.3)+'px)':''
+  if(!touch)lens.style.filter=collapse?'saturate('+(1-collapse*.81)+') blur('+(collapse*2.3)+'px)':''
   floor.style.transform='none'
   floor.style.setProperty('--castX',(27+hx/6.4)+'%')
   floor.style.setProperty('--targetX',(73+ex/6.4)+'%')
@@ -595,14 +647,15 @@ function run({result:r,life,max,foe,sprite,fast,skip,cue,lord=()=>{},lethal=fals
   const preempt=openingHit?{...spell,twice:false,heavy:false,enraged:false,blocked:spell.earlyGuard}:spell
   if(!openingHit&&!wind&&!ambushKo){
    wind=true;scene.dataset.phase='wind'
-   note.textContent=first?[(r.rewound?'沙漏逆转':''),...r.active].filter(Boolean).join(' · '):''
+   if(first&&(!early||!touch))note.textContent=[(r.rewound?'沙漏逆转':''),...r.active].filter(Boolean).join(' · ')
+   else if(!touch)note.textContent=''
    if(first)cue('wind',sel)
   }
   if(!openingHit&&!reply&&t>=.49&&spell.counter&&!finalTurn){
    reply=true;scene.dataset.phase='cast'
    if(boss)lord(k,'cast')
    const what=boss?spell.title:spell.twice?'连击':foe.tag
-   note.textContent=what
+   if(!touch||boss||dual)note.textContent=what
   }
   const thrust=[156,132,32,42][sel]
   const prep=ambushKo?0:step(t,0,.16),lunge=ambushKo?0:out(step(t,.16,.342)),recover=smooth(step(t,.42,.71))
@@ -628,7 +681,7 @@ function run({result:r,life,max,foe,sprite,fast,skip,cue,lord=()=>{},lethal=fals
   const size=boss?1.92:1.56
   target.style.transform='translate('+(move/size)+'%,'+(dy-5*knock-fade*16)/size+'%) rotate('+(deg+knock*9+fade*13)+'deg)'
   target.style.opacity=(1-fade)*(!boss&&k===4?1-.38*Math.sin(PI*enemyTime):1)
-  const shock=Math.sin(step(t,.33,.55)*PI*3)*(1-step(t,.33,.55))
+  const shock=touch?Math.sin(step(t,.33,.54)*PI)*.55:Math.sin(step(t,.33,.55)*PI*3)*(1-step(t,.33,.55))
   floor.style.setProperty('--castX',(27+x/6.4)+'%')
   floor.style.setProperty('--targetX',(73+move/6.4)+'%')
   floor.style.transform=boss?'none':'translateX('+(shock*3+recoil*1.5)+'px) scale('+(1+.024*lunge*(1-recover))+')'
@@ -667,7 +720,7 @@ function run({result:r,life,max,foe,sprite,fast,skip,cue,lord=()=>{},lethal=fals
    if(!reply){
     scene.dataset.phase='impact'
     const key=(finalTurn?s.note.replace(/(?: · )?致命 · .+$/,''):s.note).split(' · ').filter(v=>v!=='先攻').slice(0,2).join(' · ')
-    note.textContent=(key?key+'　':'')+'造成 '+direct+' 点伤害'
+    note.textContent=touch&&!direct?'未破防':(key?key+'　':'')+'造成 '+direct+' 点伤害'
    }
   }
   if(s.blade&&t>=.43){
@@ -694,7 +747,10 @@ function run({result:r,life,max,foe,sprite,fast,skip,cue,lord=()=>{},lethal=fals
    if(taken)cue('hurt',sel)
    setHero(s.hp)
    if(deferred)setFoe(s.enemyHp)
-   if(reply)note.textContent+=(taken?(dual?'　共承伤 ':'　承伤 ')+taken:block?'　格挡':'　无伤')+(deferred?'　反伤 '+deferred:'')
+   if(reply){
+    if(touch&&!boss&&!dual)note.textContent=direct?'造成 '+direct:'未破防'
+    note.textContent+=(taken?(dual?'　共承伤 ':'　承伤 ')+taken:block?'　格挡':'　无伤')+(deferred?'　反伤 '+deferred:'')
+   }
   }
   if(openingHit){
    float(foeNum,s.earlyReflect?'−'+s.earlyReflect:'',enemyTime,.51)
@@ -710,7 +766,7 @@ function run({result:r,life,max,foe,sprite,fast,skip,cue,lord=()=>{},lethal=fals
   if(t>(spell.counter?.9:.68)&&!release)scene.dataset.phase='recover'
   if(!lethal&&end&&t>=(spell.counter?.98:.84)&&!release){
    release=true;cue('finish',sel);scene.dataset.phase='finish'
-   heroHp.textContent=r.after;bar.style.width=100*r.after/r.maxHp+'%'
+   meter(heroHp,bar,r.after,r.maxHp)
    note.textContent=(r.loss?'承伤 '+r.loss:'无伤')+(r.heal?'　回血 '+r.heal:'')+'　战后生命 '+r.after
   }
   if(clock>=lead+span+(end?stay:0)){
@@ -734,7 +790,7 @@ function run({result:r,life,max,foe,sprite,fast,skip,cue,lord=()=>{},lethal=fals
    }
   }
   if(dragonSignal)dragonSignal.hidden=true
-  if(s.blood){heroHp.textContent=life-s.blood;bar.style.width=(100*(life-s.blood)/max)+'%'}
+  if(s.blood)setHero(life-s.blood)
   count.textContent='第 '+s.round+' 回合'
   if(s.spell.early){
    scene.dataset.phase='ambush'

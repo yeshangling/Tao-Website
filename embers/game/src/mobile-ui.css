@@ -1,0 +1,94 @@
+/* Keep the tutorial in its own row, in place of the floor header. */
+#mentor .touchCopy{display:none}
+@media(max-width:960px){
+ body:has(#mentor .touchCue) #shell{--mast:52px}
+ body:has(#mentor .touchCue) #shell>header{visibility:hidden}
+ #mentor.lessonNote .touchCue{display:flex;align-items:center;gap:5px;padding:2px 4px 2px 8px;border-color:#d3ab65ba;box-shadow:none}
+ #mentor .touchCue::after,#mentor .touchCue>p,#mentor .touchCue header>*:not(button){display:none}
+ #mentor .touchCue .touchCopy{order:1;display:block;flex:1;font:500 clamp(13px,3.65vw,15px)/1.48 system-ui,sans-serif;color:#ffe5aa;text-wrap:balance}
+ #mentor .touchCue .lessonButtons{order:2;margin:0;gap:2px}
+ #mentor .touchCue header{order:3;gap:0}
+ #mentor.lessonNote .touchCue .lessonButtons button,#mentor.lessonNote .touchCue header button{min-height:42px;min-width:39px;padding:0 4px;letter-spacing:0;font-size:13px}
+ #mentor.lessonNote .touchCue button[data-short],#mentor.lessonNote .touchCue header button,
+ #mentor.lessonNote .touchCue .lessonButtons:has([data-short]) [data-lesson=hide]{font-size:0}
+ #mentor.lessonNote .touchCue [data-short]:before{content:attr(data-short);padding-inline:4px;font-size:14px}
+ #mentor.lessonNote .touchCue .lessonButtons:has([data-short]) [data-lesson=hide]:before{content:'收起';font-size:13px}
+ #mentor.lessonNote .touchCue header button:before{content:'跳过';font-size:13px}
+ #mentor.lessonNote .touchCue [data-lesson=hide]{background:none;border:0}
+ #mentor.lessonNote .cueBand .lessonButtons button{min-height:38px;font-size:14px}
+ #mentor.lessonNote .cueBand .bandClose{width:40px;height:40px}
+ #mentor.lessonNote .cueBand .cueCopy{font-size:13px;letter-spacing:0}
+ #mentor .routeBook{font-size:15px;max-height:calc(100dvh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow-y:auto}
+ #mentor .routeBook .lessonButtons{position:sticky;bottom:-1.2em;background:#0e1929;padding:6px 0}
+ #mentor .routeBook button{min-height:42px;min-width:60px}
+ #cinema .filmTools button,#cinema .transport button,#cinema .filmTools [data-film=clean]{min-height:44px;min-width:44px}
+ #cinema .filmWords p{letter-spacing:.04em;line-height:1.84}
+ #cinema .filmWords b{font-size:max(14px,.94em)}
+ #modal{padding:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+ #dialog:not(:is(.town,.npcWindow,.battlePanel,.duelWindow,.atlasDialog)){
+  font-size:clamp(14px,3.85vw,16px);max-height:calc(100dvh - 15px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overscroll-behavior:contain
+ }
+ #dialog .modalHead .dismiss{width:44px;height:44px;top:calc(50% - 22px);right:0}
+ #dialog:not(:is(.town,.npcWindow,.battlePanel,.duelWindow,.atlasDialog)) .content{line-height:1.6;padding:10px 9px 13px;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+ #dialog:not(:is(.town,.npcWindow,.battlePanel,.duelWindow,.atlasDialog)) .content :is(.actions button,summary,.row button){min-height:44px;padding-inline:.72em;font-size:max(14px,.95em);white-space:normal}
+ #dialog .content :is(input,select){font-size:16px}
+ #dialog .content #seed{height:46px;font-size:16px}
+ #dialog .content .touchGuide{font-size:14px;line-height:2;background:#172538;padding:9px 12px;border-left:2px solid #eba85a}
+ .touchGuide b{color:#ffdb97}
+ #toast{bottom:max(calc(env(safe-area-inset-bottom) + 110px),20dvh);max-width:92vw;font-size:14px;line-height:1.5;white-space:normal}
+ #modal:not([hidden]):has(.npcWindow,.town)~#toast{bottom:calc(113px + env(safe-area-inset-bottom));width:max-content}
+ #dialog .content .hint{font-size:max(13px,.94em);line-height:1.63}
+ #dialog .content .row small{font-size:max(13px,.92em);line-height:1.55}
+ #dialog .content .compare summary{align-content:center}
+}
+@media(max-width:650px){
+ #dialog:has(#seed) .content .vista{height:clamp(50px,8dvh,84px)}
+ #dialog:has(#seed) .content>.actions:last-child{position:sticky;bottom:-14px;padding:9px 0;background:#0c1423;gap:6px;z-index:2}
+ #dialog:has(#seed) .content>.actions:last-child button{flex:1;min-width:0;padding:0;font-size:14px}
+ #dialog:has(#seed) .origins label{padding:.55em}
+ #dialog:has(#seed) label small{font-size:13px;line-height:1.47}
+ #dialog.covenant .content>.hint:first-child{margin:0 0 10px;font-size:14px}
+ #dialog.covenant .imprintList{display:flex;flex-direction:column;gap:8px}
+ #dialog.covenant .content button.imprint{
+  display:grid;grid-template-columns:44px 1fr auto;grid-template-rows:auto auto auto;
+  grid-template-areas:"pic name school" "pic desc desc" "dot bonus bonus";
+  padding:10px;gap:5px 9px;align-items:center;white-space:normal;text-align:left;
+  border-left:3px solid var(--tint);line-height:1.45
+ }
+ #dialog.covenant .imprint span:first-child{grid-area:school;justify-self:end;font-size:13px;letter-spacing:0}
+ #dialog.covenant .imprint .pic{grid-area:pic;width:44px}
+ #dialog.covenant .imprint b{grid-area:name;font-size:17px}
+ #dialog.covenant .imprint b+span{grid-area:desc;font-size:14px;line-height:1.5;margin:0}
+ #dialog.covenant .imprint .beads{grid-area:dot;align-self:start;margin:7px auto 0;font-size:11px}
+ #dialog.covenant .imprint .bonuses{grid-area:bonus;margin:0;font-size:13px;line-height:1.5}
+ #dialog.covenant .imprint .bonuses small{font-size:13px;white-space:normal;color:#c2cfe0}
+ #dialog.covenant .imprint .bonuses .almost{color:#ffe0a7}
+ #dialog.covenant .imprint strong{display:none}
+ #dialog.covenant .imprint:disabled strong{display:block;grid-column:2/-1;font-size:13px}
+ #dialog.covenant .imprint:active{filter:brightness(1.23)}
+ #dialog.covenant .imprint:has(.almost) strong{display:block;grid-column:2/-1;font-size:14px}
+ #dialog .giftPick .giftLearn{font-size:13px}
+ #dialog .giftEffect{font-size:14px;line-height:1.5}
+}
+@media(max-width:355px){
+ #mentor .touchCue .touchCopy{font-size:12.5px}
+ #mentor.lessonNote .touchCue .lessonButtons button,#mentor.lessonNote .touchCue header button{min-width:35px}
+ #mentor.lessonNote .touchCue [data-short]:before{padding-inline:0}
+ #dialog.covenant .content button.imprint{grid-template-columns:37px 1fr auto;padding:7px;gap:3px 7px}
+ #dialog.covenant .imprint .pic{width:37px}
+ #dialog.covenant .imprint .beads{font-size:9px}
+ #cinema .frontFoot{font-size:11px}
+}
+@media(orientation:landscape) and (max-width:960px){
+ body:has(#mentor .touchCue) #shell{--mast:44px}
+ #mentor .touchCue .touchCopy{font-size:13px}
+ #mentor.lessonNote .touchCue header button{min-height:38px}
+ #toast{bottom:25dvh}
+}#kindle{position:fixed;z-index:10000;inset:0;display:grid;align-content:center;justify-items:center;background:radial-gradient(ellipse at 50% 35%,#172333,#060c17 64%);font:16px var(--serif);color:#ffda98;letter-spacing:.2em}
+#kindle img{width:min(42vw,270px);aspect-ratio:2;object-fit:contain}
+#kindle progress{width:min(54vw,280px);height:5px;appearance:none;border:none;background:#35291f;accent-color:#eec379}
+#kindle progress::-webkit-progress-bar{background:#473421}
+#kindle progress::-webkit-progress-value{background:#f5c06e;transition:width .2s}
+@media(max-width:960px){
+ #modal:not([hidden]):has(.town)~#toast{top:calc(env(safe-area-inset-top) + 27dvh);bottom:auto}
+}

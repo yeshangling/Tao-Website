@@ -1,0 +1,168 @@
+/* The forecast scrolls separately from the decision. Reserve thumb space
+   for retreat even when a lethal encounter replaces the attack button. */
+@media (max-width:600px),(max-height:520px) and (pointer:coarse){
+ #dialog.battlePanel{
+  --report:clamp(13px,3.52vw,15px);
+  font-size:clamp(14px,3.82vw,16px);
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+ }
+ #dialog.battlePanel .modalHead{padding:10px 44px;min-height:46px}
+ #dialog.battlePanel .dismiss{width:44px;height:44px;right:0;top:calc(50% - 22px)}
+ #dialog.battlePanel .content:not(.combatFoot){padding:0 8px 6px;line-height:1.46;scroll-padding:10px 0 24px}
+ #dialog.battlePanel .encounter{gap:.7em;padding:.28em .55em;min-height:6.45em}
+ #dialog.battlePanel .encounter .pic.large{width:24%;max-width:6.4em}
+ #dialog.battlePanel .encounter h3{margin:0 0 .18em;font-size:1.34em;letter-spacing:.04em}
+ #dialog.battlePanel :is(.tag,.tag+span,.foeStats,.rewards,.lordMark,.lordTactic,.lordCard .foeStats){
+  font-size:var(--report)
+ }
+ #dialog.battlePanel .foeStats{margin-top:.38em;gap:.1em .72em}
+ #dialog.battlePanel .foeMove{font-size:1em;margin:.45em .05em .24em;color:#e5ebf3}
+ #dialog.battlePanel .rewards{margin:.22em 0 .44em;color:#d3deed;opacity:1}
+ #dialog.battlePanel .chooseMove{gap:4px;padding:4px 0 6px}
+ #dialog.battlePanel .chooseMove b{letter-spacing:.04em}
+ #dialog.battlePanel .chooseMove span{font-size:var(--report);white-space:nowrap;color:#e5ebf3}
+ #dialog.battlePanel #howFight{
+  min-height:40px;padding:0 .8em;border-radius:4px;font-size:var(--report);
+  border-color:#4b627b;color:#d6e6f6;background:#17293c
+ }
+ #dialog.battlePanel #howFight[aria-expanded=true]{border-color:#dec38d;color:#ffe2a9}
+ #dialog.battlePanel #battleGuide{font-size:1em;margin-bottom:.42em;padding:.62em .78em}
+ #dialog.battlePanel #battleGuide p{line-height:1.55;letter-spacing:0}
+ #dialog.battlePanel .casts{gap:5px}
+ #dialog.battlePanel .casts button{
+  position:relative;font-size:1em;line-height:1.25;padding:6px 1px 7px;gap:3px;
+  border-color:#516680;background:#0b1729;font-variant-numeric:tabular-nums;
+  touch-action:manipulation
+ }
+ #dialog.battlePanel .casts .pic{width:2.6em}
+ #dialog.battlePanel .casts button>span{white-space:nowrap}
+ #dialog.battlePanel .casts button small{font-size:var(--report);color:#ffda93;line-height:1.2}
+ #dialog.battlePanel .casts b{font-size:1em;line-height:1.28;min-height:1.28em}
+ #dialog.battlePanel .casts .mint{color:#9ff3d5}
+ #dialog.battlePanel .casts .red{color:#ffab96}
+ #dialog.battlePanel .casts button:disabled{opacity:1;color:#a2b0c1;border-color:#324359;background:#0a1422}
+ #dialog.battlePanel .casts button:disabled .pic{opacity:.54;filter:saturate(.45)}
+ #dialog.battlePanel .casts button:disabled :is(b,small){color:#a9b8ca}
+ #dialog.battlePanel .casts button.active{box-shadow:inset 0 -3px #efc27e,inset 0 0 0 1px #efc27e}
+ #dialog.battlePanel .casts .suggestCast{border-color:#81d6be}
+ #dialog.battlePanel .casts .suggestCast:before{
+  right:0;top:0;font:600 12px/1.22 system-ui,sans-serif;letter-spacing:0;
+  border-radius:0 4px 0 4px;color:#c3ffec;background:#185447
+ }
+ #dialog.battlePanel .casts .suggestCast .pic{transform:translateX(-5px)}
+ #dialog.battlePanel .moveDesc{
+  font-size:1em;line-height:1.45;margin:.45em 0;color:#dee8f5;
+  min-height:2.9em
+ }
+ #dialog.battlePanel .lessonCombat{
+  font-size:var(--report);color:#dceafa;gap:.54em;padding:.32em .1em .32em .56em;
+  margin:.38em 0 .48em;line-height:1.48
+ }
+ #dialog.battlePanel .lessonCombat span{text-wrap:balance}
+ #dialog.battlePanel .lessonCombat button{min-height:44px;min-width:40px}
+ #dialog.battlePanel .hint{font-size:1em;line-height:1.53;margin:.5em 0}
+ #dialog.battlePanel .forecast{font-size:1em;padding:.52em .05em;color:#d3dfef;gap:.22em .8em}
+ #dialog.battlePanel .forecast>span{white-space:nowrap}
+ #dialog.battlePanel .duelDetail{padding:0;color:#d3dfef}
+ #dialog.battlePanel .duelDetail summary{
+  min-height:44px;padding:10px 1px;font-size:1em;line-height:24px;color:#f5d7a3;
+  touch-action:manipulation
+ }
+ #dialog.battlePanel .duelDetail .turn{
+  grid-template-columns:8% 26% 26% 40%;font-variant-numeric:tabular-nums;
+  padding:8px 2px;line-height:1.45;font-size:var(--report);
+  border-top:1px solid #3b506555;color:#d9e4f2
+ }
+ #dialog.battlePanel .turn span{overflow-wrap:anywhere}
+ #dialog.battlePanel .turn span:first-child{color:#c6ab80}
+ #dialog.battlePanel .turn span:last-child{color:#b3c7db}
+ #dialog.battlePanel .meterKey{font-size:var(--report)}
+ #dialog.battlePanel .combatFoot{
+  flex:none;gap:6px;padding:8px;align-items:center;
+  background:linear-gradient(110deg,#16283b,#101b2b);border-color:#90754c;
+ }
+ #dialog.battlePanel .combatFoot .costNote{
+  display:flex;flex-wrap:wrap;gap:1px .65em;font-size:var(--report);line-height:1.42;
+  font-variant-numeric:tabular-nums;color:#d4deed;min-width:6.3em;
+ }
+ #dialog.battlePanel .costNote em{color:#ffe3a4}
+ #dialog.battlePanel .costNote .red{color:#ffab98;white-space:normal}
+ #dialog.battlePanel .combatFoot .actions{display:flex;flex-wrap:nowrap;gap:10px}
+ #dialog.battlePanel .combatFoot .actions button{
+  font-size:1em;padding:0 .72em;min-width:5.25em;min-height:46px;
+  font-weight:600;letter-spacing:.025em;
+ }
+ #dialog.battlePanel .combatFoot .actions button.primary{min-width:6.5em}
+ #dialog.battlePanel .combatFoot .actions:has(.danger){gap:14px}
+ #dialog.battlePanel .combatFoot .actions:has(.danger) [data-go=close]{
+  border-color:#ffde9b;background:linear-gradient(#f8dfa5,#dfb770);color:#291d12
+ }
+ #dialog.battlePanel .combatFoot .actions .danger{
+  color:#ffb4a3;background:#331d26;border-color:#a35b51;letter-spacing:0
+ }
+ #dialog.battlePanel :is(button,summary):active{filter:brightness(1.27)}
+ #dialog.battlePanel .combatFoot .actions button:focus-visible,
+ #dialog.battlePanel .casts button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+}
+@media (max-width:345px){
+ #dialog.battlePanel .casts{gap:4px}
+ #dialog.battlePanel .casts :is(button,b){font-size:13px}
+ #dialog.battlePanel .casts button small{font-size:12px}
+ #dialog.battlePanel .chooseMove b{font-size:14px;letter-spacing:0}
+ #dialog.battlePanel #howFight{padding:0 6px}
+ #dialog.battlePanel .combatFoot{gap:3px;padding:6px}
+ #dialog.battlePanel .combatFoot .actions{gap:8px}
+ #dialog.battlePanel .combatFoot .actions button{min-width:4.8em;padding-inline:.58em}
+ #dialog.battlePanel .combatFoot .actions button.primary{min-width:5.8em}
+ #dialog.battlePanel .combatFoot .costNote{min-width:5.95em}
+}
+@media (max-height:685px) and (max-width:600px),(max-width:335px),(max-height:520px) and (pointer:coarse){
+ #dialog.battlePanel .moveDesc{min-height:0}
+ #dialog.battlePanel .encounter .pic.large{max-width:5em}
+}
+@media (hover:none) and (pointer:coarse){
+ /* Don't let the tap that opened a popover keep a stale hover highlight. */
+ #dialog.battlePanel #howFight[aria-expanded=false]:hover{
+  color:#d6e6f6!important;border-color:#4b627b!important;background:#17293c!important
+ }
+ #dialog.battlePanel .combatFoot .actions .danger:hover:not(:active){
+  color:#ffb4a3!important;background:#331d26!important;border-color:#a35b51!important
+ }
+}
+@media (orientation:landscape) and (max-height:520px) and (pointer:coarse){
+ #dialog.battlePanel{--report:13px;font-size:14px}
+ #dialog.battlePanel .modalHead{min-height:40px;padding-block:7px}
+ #dialog.battlePanel .combatFoot{padding:5px 9px}
+ #dialog.battlePanel .combatFoot .actions button{min-height:42px;min-width:7em}
+ #dialog.battlePanel .chooseMove{padding:0 0 4px}
+ #dialog.battlePanel #howFight{min-height:36px}
+ #dialog.battlePanel .casts .pic{width:2.26em}
+ #dialog.battlePanel .casts button{padding-block:4px}
+ #dialog.battlePanel .moveDesc{margin:.35em 0}
+ #dialog.battlePanel .lessonCombat{margin:.35em 0}
+}
+/* In the shortest landscape view, keep all four attacks above the fold. */
+@media (orientation:landscape) and (pointer:coarse) and (min-width:540px) and (max-width:659px) and (max-height:520px){
+ #dialog.battlePanel .content:not(.combatFoot){
+  display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);
+  column-gap:10px;align-items:start
+ }
+ #dialog.battlePanel .content:not(.combatFoot)>:not(.foeBrief,.moveBrief){grid-column:1/-1}
+ #dialog.battlePanel .chooseMove{border-top:0}
+ #dialog.battlePanel .encounter{padding:4px;gap:5px}
+ #dialog.battlePanel .encounter .pic.large{width:22%}
+ #dialog.battlePanel .foeStats{gap:.1em .44em}
+ #dialog.battlePanel .rewards{gap:2px;font-size:12px}
+ #dialog.battlePanel .casts{gap:4px}
+ #dialog.battlePanel .casts button{font-size:13px}
+ #dialog.battlePanel .lessonCombat{padding:.3em}
+}
+@media (prefers-contrast:more){
+ #dialog.battlePanel .casts button{border-color:#a3b2c6}
+ #dialog.battlePanel .casts button.active{outline:2px solid #ffe2a3;outline-offset:1px}
+ #dialog.battlePanel .casts button:disabled :is(b,small){color:#d6deeb}
+ #dialog.battlePanel .encounter>div{background:#081220de}
+ #dialog.battlePanel :is(.hint,.moveDesc,.rewards,.turn,.lessonCombat,.costNote),
+ #dialog.duelWindow .duelGuide{color:#f8fbff}
+ #dialog.battlePanel .red{color:#ffb9a8}
+}

@@ -84,17 +84,19 @@ globalThis.FallScene=(()=>{
  <path d="M-200 401L104 368L143 386L199 372L324 394L369 382L452 398L542 379L549 389L637 375L793 402L980 370V490H-200Z" fill="#09080e"/>
  <path d="M452 398L527 382L463 399ZM189 372L237 375L223 378L261 392ZM574 386L654 371L612 382Z" fill="#712621"/>
  </svg>`
- const sparks=Array.from({length:26},(_,i)=>'<i style="--x:'+(i*37%98)+'%;--y:'+(i*19%52)+'%;--d:-'+(i%17)*.18+'s"></i>').join('')
+ const sparks=Array.from({length:26},(_,i)=>'<i style="--x:'+(i*37%98)+'%;--y:'+(i*19%52)+'%;--d:-'+(i%17)*.18+'s"></i>')
+ const still=matchMedia('(prefers-reduced-motion: reduce)')
  function play({enemy,floor,region,points,embers,fatal,opts,wake,done,repeat=false}){
   if(finish)return
-  const motion=opts.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches
+  const touch=matchMedia('(max-width:600px), (max-height:520px) and (pointer:coarse)').matches
+  const motion=opts.animate&&!still.matches
   // Keep the cause and rewards still long enough to read, even in fast
   // mode. The blink is shorter on later returns, never omitted.
-  const readMs=opts.fast?1150:repeat?1370:1630
+  const readMs=(opts.fast?1150:repeat?1370:1630)+(touch?420:0)
   const closeMs=opts.fast?240:repeat?300:380
   const blinkMs=opts.fast?700:repeat?850:1050
-  const total=motion?readMs+closeMs+blinkMs:1750
-  let frame=0,awoke=false
+  const total=motion?readMs+closeMs+blinkMs:touch?2300:1750
+  let frame=0,timer=0,awoke=false
   const reveal=()=>{
    if(awoke)return
    awoke=true
@@ -104,11 +106,11 @@ globalThis.FallScene=(()=>{
   stage.className='z'+[0,1,2,0,1,2,1][region]+(motion?' moving':'')
   stage.style.setProperty('--duration',total+'ms')
   stage.innerHTML='<div class="lastLight"><div class="fallSky"></div>'+knight+
-   '<div class="ashes">'+(motion?sparks:'')+'</div><div class="fallWords"><h2 id="fallTitle">战死</h2>'+
+   '<div class="ashes">'+(motion?sparks.slice(0,touch?12:26).join(''):'')+'</div><div class="fallWords"><h2 id="fallTitle">战死</h2>'+
    '<p>第 '+floor+' 层　·　败于'+enemy+'</p>'+
    (fatal?'<small class="fatalLine">第 '+fatal.round+' 回合　'+fatal.source+'　生命 '+fatal.hpBefore+' → 0</small>':'')+
    '<div><span>余烬 +'+embers+'</span><span>训练点 +'+points+'</span></div></div></div>'+
-   '<div class="fallLids"></div><button type="button" data-go="skipfall" aria-label="跳过战死演出">跳过 '+Crest.icon('arrow')+'</button>'
+   '<div class="fallLids"></div><button type="button" data-go="skipfall" '+(touch&&!motion?'aria-label="返回营地">回营 ':'aria-label="跳过战死演出">跳过 ')+Crest.icon('arrow')+'</button>'
   const lids=stage.querySelector('.fallLids')
   const picture=stage.querySelector('.lastLight')
   dialog.inert=true
@@ -118,6 +120,7 @@ globalThis.FallScene=(()=>{
   function end(){
    if(finish!==end)return
    cancelAnimationFrame(frame)
+   clearTimeout(timer)
    try{reveal()}finally{
     dialog.inert=false
     stage.hidden=true
@@ -135,7 +138,7 @@ globalThis.FallScene=(()=>{
   function tick(t){
    if(finish!==end)return
    const elapsed=t-start
-   if(elapsed>=total){end();return}
+   if(elapsed>=total||motion&&still.matches){end();return}
    if(motion&&elapsed>readMs){
     const after=elapsed-readMs-closeMs
     if(after>=0&&!awoke){
@@ -149,7 +152,8 @@ globalThis.FallScene=(()=>{
    }
    frame=requestAnimationFrame(tick)
   }
-  frame=requestAnimationFrame(tick)
+  if(!motion)timer=setTimeout(end,total)
+  else frame=requestAnimationFrame(tick)
  }
  return {play,active:()=>!!finish,skip:()=>finish?.()}
 })()

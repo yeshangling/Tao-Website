@@ -1,0 +1,133 @@
+/* The playfield, the controls and their touch areas share one size budget.
+   It is scoped to the tower so dialogs and the street keep their own metrics. */
+@media (max-width:960px){
+ #shell{
+  --safe-w:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right));
+  --safe-h:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  --span:min(calc(var(--safe-w) - 10px),635px);
+  --extra:clamp(0px,var(--safe-h) - var(--span) - 258px,200px);
+  --mast:calc(36px + .065 * var(--extra));
+  --status:calc(70px + .19 * var(--extra));
+  --spells:calc(44px + .1 * var(--extra));
+  --mission:calc(34px + .065 * var(--extra));
+  --foot:calc(48px + .065 * var(--extra));
+  --seam:calc(4px + .032 * var(--extra));
+  --reserved:calc(var(--mast) + var(--status) + var(--spells) + var(--mission) + var(--foot) + var(--seam) * 5 + 7px);
+  --size:min(var(--span),var(--safe-h) - var(--reserved));
+  --rail:min(var(--span),max(390px,var(--size)));
+  --unit:clamp(12px,var(--rail) * .035,16px);
+  --spell:min(var(--rail) * .09, var(--spells) - 13px);
+  width:var(--rail);gap:var(--seam);padding:2px 0 4px;font-size:var(--unit);
+  align-self:center;font-variant-numeric:tabular-nums
+ }
+ #shell header{height:var(--mast);margin:0;gap:3px}
+ #shell header button{height:100%}
+ #shell #tools{gap:2px;height:100%;align-items:center}
+ #shell #tools .tool{
+  width:min(var(--rail) * .12,44px);height:100%;border:none;position:relative;
+  background:none;box-shadow:none
+ }
+ #shell .tool:before{content:"";position:absolute;inset:8%;margin:auto;aspect-ratio:1;border:1px solid #c59f5a55;background:#141e2daa;border-radius:50%;z-index:-1}
+ #shell .tool .ic{width:1.47em;height:1.47em}
+ #shell .location{white-space:nowrap;font-size:clamp(13px,1.15em,19px);letter-spacing:.025em}
+ #shell #floor{gap:.48em}
+ #shell .left{height:var(--status);padding:4px;grid-template-columns:18% minmax(0,1fr)}
+ #shell .portrait{background-position:53% 36%}
+ #shell #heroName{background:linear-gradient(transparent,#08111cdb 61%);bottom:0;padding-top:4px;font:500 max(11px,.92em)/1.42 Georgia,serif}
+ #shell #heroName em{font-size:1em}
+ #shell #stats{
+  min-width:0;padding:0 clamp(5px,.48em,8px);gap:calc(4px + var(--extra) * .019);
+  font-size:min(var(--unit),var(--status) * .182);line-height:1.22
+ }
+ #shell .bars{column-gap:.72em;grid-template-columns:1.38fr 1fr}
+ #shell .bars .pair{height:auto;margin:0 0 3px;gap:3px;font-size:1em}
+ #shell .bars .ic{height:1em;width:1.17em}
+ #shell .bar{height:clamp(6px,.56em,9px)}
+ #shell .figures{gap:calc(2px + .018 * var(--extra)) 3px;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #shell .stat{font-size:max(11.6px,.96em);gap:.28em}
+ #shell .stat strong,#shell .bars strong{font:700 1.08em/1.12 'Segoe UI',Arial,sans-serif;letter-spacing:0}
+ #shell .stat strong{min-width:1.05em}
+ #shell .stat .ic,#shell .stat .pic{width:1.25em;height:1.25em}
+ #shell .bars small{font-size:.89em}
+ #shell #board{padding:2px;margin-bottom:calc(var(--spells) + var(--seam))}
+ #map{-webkit-touch-callout:none}
+ #shell #skills{
+  top:calc(100% + var(--size) + var(--seam) * 2 + 1px);left:-1px;width:calc(100% + 2px);
+  gap:.36em;height:var(--spells);padding:0 3px 0 6px;background:linear-gradient(to right,#111e2e,#0e1726f5);
+  border-color:#86714d96
+ }
+ #shell .skillhead{justify-items:center;gap:4px 0;font-size:.98em}
+ #shell .energy{width:clamp(40px,var(--rail) * .121,59px);justify-content:center;gap:1px}
+ #shell .energy i{height:auto;aspect-ratio:1;width:18%;max-width:.76em;flex-shrink:1}
+ #shell .skillbar{height:100%;gap:0;grid-template-columns:repeat(4,minmax(0,1fr))}
+ #shell #skills button.skill{
+  min-width:0;grid-template-columns:var(--spell) auto;grid-template-rows:1fr 1fr;
+  align-items:center;justify-content:center;gap:0 .35em;line-height:1.3;border:1px solid transparent;border-radius:3px
+ }
+ #shell #skills .skill.active{
+  background:linear-gradient(#8e622727,#b98b5124);border-color:#eac17f7a;box-shadow:inset 0 0 9px #d39d5222
+ }
+ #shell #skills .skill .pic,#shell #skills .skill.active .pic{
+  width:var(--spell);grid-column:1;grid-row:1/3;border:0;outline:0;box-shadow:none;background-color:transparent
+ }
+ #shell #skills .skill span{font-size:max(12px,.97em);white-space:nowrap;align-self:end}
+ #shell #skills .skill sub{font:600 max(11px,.87em)/1.3 'Segoe UI',Arial,sans-serif;align-self:start;padding:0}
+ #shell #mobileActions{
+  height:var(--mission);display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr) minmax(0,.83fr);
+  background:linear-gradient(90deg,#1e3442ea,#101e2ef0 61%,#111e2eef);border-radius:3px
+ }
+ #shell #mobileActions button{height:100%;padding:0 3px;gap:.36em;line-height:1.25;font-size:max(12px,1em);position:relative}
+ #shell #mobileActions button+button:before{content:"";position:absolute;left:0;top:22%;height:56%;border-left:1px solid #b9d7e136}
+ #shell #mobileActions button:first-child{color:#ffdda1;font-weight:600}
+ #shell #mobileActions button:first-child .ic{color:#93ebe0}
+ #shell #mobileActions button:not(:first-child){color:#e4eaf2}
+ #shell #mobileActions button .ic{width:1.28em;height:1.28em}
+ #shell #dock{height:var(--foot);grid-template-columns:repeat(6,minmax(0,1fr)) minmax(0,1.46fr)}
+ #shell #dock button{
+  position:relative;height:100%;gap:.27em;border-right:0;line-height:1.25;
+  font-size:clamp(11.5px,var(--rail) * .033,15px);white-space:nowrap
+ }
+ #shell #dock .ic{width:1.52em;height:1.52em}
+ #shell #dock button[data-go="atlas"]{color:#adedec}
+ #shell #dock [data-go="camp"]{gap:.22em;height:calc(100% - 4px);margin:0 2px;font-size:clamp(11.5px,var(--rail) * .033,15px)}
+ #shell #skills .skill:not(:disabled):active,#shell #mobileActions button:active,#shell #dock button:active{background:#284456;box-shadow:inset 0 0 0 1px #cbe6ee88}
+ body.testing #shell #dock [data-go="trial"] .trialTail{display:none}
+ body.testing #shell #dock [data-go="trial"]{color:#9df3fe;background:#133f50!important;border-block:1px solid #88dceb88}
+ #shell #trial{top:3px}
+ #shell #trial button{
+  display:inline-flex;padding:0 .85em;height:calc((var(--size) - 8px) / 13);
+  max-height:34px;line-height:1;background:#0e3a48f7;font-size:clamp(11px,var(--size) * .038,15px)
+ }
+ #shell #notice{
+  bottom:3px;max-width:98%;font-size:clamp(11.5px,var(--size) * .036,15px);padding:.27em .55em;
+  line-height:1.36;text-wrap:pretty;font-weight:500
+ }
+ #tip{font-size:14px;max-width:min(312px,90vw);padding:10px 14px;line-height:1.57;border-radius:6px;overflow-wrap:anywhere}
+ #tip b{font-size:15px}
+}
+@media(max-width:960px) and (orientation:landscape){
+ #shell{
+  --across:min(var(--safe-w) - 12px,var(--safe-h) + 396px);
+  --extra:clamp(0px,var(--safe-h) - 260px,200px);
+  --rail:min(var(--across) - 130px,max(280px,var(--across) * .413,var(--across) - var(--safe-h) + 3px));
+  --size:min(var(--safe-h) - 9px,var(--across) - var(--rail) - var(--seam));
+  display:grid;grid-template-columns:var(--size) var(--rail);
+  grid-template-rows:var(--mast) var(--status) var(--spells) var(--mission) var(--foot);
+  width:calc(var(--rail) + var(--size) + var(--seam));min-height:calc(var(--size) + 6px);
+  margin-inline:env(safe-area-inset-left) env(safe-area-inset-right);align-content:center;
+  --spell:min(var(--rail) * .089,var(--spells) - 13px)
+ }
+ #shell #board{margin:0;grid-column:1;grid-row:1/6}
+ #shell #skills{top:calc(100% + var(--seam) + 1px)}
+}
+@media(max-width:340px),(max-width:725px) and (orientation:landscape){
+ #shell #stats{padding:0 4px}
+ #shell .bars{gap:0 6px}
+ #shell .bars .pair{gap:1px}
+ #shell .stat .ic,#shell .stat .pic{width:1.13em;height:1.13em}
+ #shell .stat{gap:.18em}
+ #shell #skills{padding-left:4px;gap:1px}
+ #shell #skills button.skill{gap:0 .22em}
+ #shell #mobileActions button{gap:.24em}
+ #shell #mobileActions button:first-child{font-weight:500}
+}

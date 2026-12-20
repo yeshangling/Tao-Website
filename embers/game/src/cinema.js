@@ -38,7 +38,7 @@ globalThis.createCinema=({get,action,resume})=>{
     '<div class="titleMenu">'+item('begin',start?'play':'continue',start?'开始游戏':'继续游戏')+
     item('settings','settings','游戏设置')+item('gallery','gallery','余火画廊')+'</div>'+
     (start?'':'<div class="saveLine">'+ic('feather')+saved+'</div>')+'</div>'+
-    '<div class="frontFoot"><span>VER. 4.0.5　深渊回响</span><i></i><span>'+(conflict?'存档写入已暂停':meta.wins?'结局　'+meta.endings.length+' / 4':'长夜第七年')+'</span></div>'+
+    '<div class="frontFoot"><span>VER. 4.0.6　深渊回响</span><i></i><span>'+(conflict?'存档写入已暂停':meta.wins?'结局　'+meta.endings.length+' / 4':'长夜第七年')+'</span></div>'+
     '<div class="filmTools">'+ctl('mute',ic(opts.mute?'mute':'sound'),opts.mute?'打开声音':'静音')+ctl('full',ic('full'),'切换全屏')+'</div>')
   highlight(n);ambient()
  }

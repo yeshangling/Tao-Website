@@ -107,6 +107,19 @@ globalThis.createMentor=ui=>{
   if(mode!=='note')return
   const box=root.querySelector('section'),ring=root.querySelector('.lessonRing')
   const w=innerWidth,h=innerHeight
+  const mobile=!anchor&&w<=960
+  box.classList.toggle('touchCue',mobile)
+  if(mobile){
+   const mast=document.querySelector('#shell header').getBoundingClientRect()
+   box.style.width=mast.width+'px'
+   box.style.left=mast.left+'px'
+   box.style.top=mast.top+'px'
+   box.style.height=mast.height+'px'
+   const m=$('map').getBoundingClientRect(),s=m.width/13
+   ring.style.cssText='left:'+(m.left+s*target.x)+'px;top:'+(m.top+s*target.y)+'px;width:'+s+'px;height:'+s+'px'
+   return
+  }
+  box.style.height=''
   let r
   if(anchor){
    if(!anchor.isConnected){dismiss();return}
@@ -157,6 +170,23 @@ globalThis.createMentor=ui=>{
   root.innerHTML=(anchor?'':'<i class="lessonRing" aria-hidden="true"></i>')+
    '<section><header>'+icon+'<b id="mentorTitle">'+name+'</b>'+btn('skip','跳过引导','lessonSkip')+'</header>'+
    '<p>'+desc+'</p><div class="lessonButtons">'+(cta?btn('hide','知道了')+btn('go',cta,'lessonGo'):btn('hide','知道了','lessonGo'))+'</div></section>'
+  if(!anchor){
+   const r=get().run
+   const copy={
+    lens:'金圈里是你。捡起镜子看战损。',
+    enemy:'点魔物选招。打赢能拿金币和余烬。',
+    bell:r.p.kills===1?'打赢蝙蝠再敲钟，能得 1 训练点。':'敲响镇魂钟，楼梯就开了。',
+    stairs:desc.includes('暂避')?'打不过就暂避，回营后选「结束远征」。':'金阶能上楼。每五层有首领把守。',
+    memory:'翻开右下角的书，拿 1 训练点。',
+    down:r.memories?'蓝阶下楼，金阶上楼。东西都还在。':'蓝阶回一层。右下的书值 1 训练点。'
+   }
+   const line=document.createElement('span')
+   line.className='touchCopy';line.textContent=copy[key]||desc
+   root.querySelector('section').prepend(line)
+   const hide=root.querySelector('[data-lesson=hide]')
+   hide.setAttribute('aria-label','收起这条提示')
+   if(cta)root.querySelector('[data-lesson=go]').dataset.short=({enemy:'选招',lens:'拾取',bell:'去敲钟',memory:'回想'})[key]||cta
+  }
   if(anchor){
    const compact={
     home:'花 1 点，升到二阶',repair:'修好屋顶，弦月就回来',
