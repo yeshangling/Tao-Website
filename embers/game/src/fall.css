@@ -1,0 +1,83 @@
+/* The last slot is a separate return control, outside the playable cells. */
+#shell #dock{grid-template-columns:repeat(6,minmax(0,1fr)) minmax(0,1.28fr)}
+#shell #dock [data-go="camp"]{
+ position:relative;height:calc(100% - 8px);margin-inline:4px;
+ border:1px solid #bd8252;border-radius:2px;
+ background:linear-gradient(102deg,#49241d,#322027 80%);color:#ffdda2;
+ box-shadow:inset 0 0 0 2px #170d12,inset 0 0 20px #da68251c;
+ font-weight:600;font-family:var(--serif);letter-spacing:.055em;gap:.46em;
+}
+#shell #dock [data-go="camp"]:hover{background:linear-gradient(115deg,#673422,#452428);border-color:#f8bf72}
+#shell #dock [data-go="camp"] .ic{filter:drop-shadow(0 0 4px #ea531e73);opacity:1}
+#shell #dock [data-go="camp"] kbd{font-family:system-ui;color:#ffd9a1;border-color:#bf8b55a6}
+#shell #dock [data-go="camp"].glowDot:after{top:4px;right:5px}
+@media(max-width:960px){
+ #shell #dock{grid-template-columns:repeat(6,minmax(0,1fr)) minmax(0,1.55fr)}
+ #shell #dock [data-go="camp"]{margin:0 2px;height:calc(100% - 4px);font-family:inherit;font-weight:500;letter-spacing:0;gap:.2em}
+ #shell.testing #dock [data-go="trial"] .trialTail{display:none}
+}
+@media(max-width:960px) and (orientation:landscape){
+ #shell{grid-template-columns:var(--size) 294px}
+ #shell .board{grid-column:1}
+ #shell header,#shell aside.left,#shell #mobileActions,#shell #dock{grid-column:2}
+ #shell #dock button{font-size:11px}
+}
+@media(min-width:961px) and (max-width:1160px){#shell #dock [data-go="camp"] kbd{display:none}}
+
+/* The picture ends before the lids uncover the live camp beneath it. */
+#fallScene{position:fixed;inset:0;z-index:1000;isolation:isolate;overflow:hidden;outline:0;touch-action:none;color:#efd3b4;--duration:3060ms}
+#fallScene .lastLight,#fallScene .fallLids,#fallScene .ashes{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#fallScene .lastLight{background:#08070d}
+#fallScene .fallSky{position:absolute;inset:0 0 40%;
+ background:radial-gradient(ellipse 55% 76% at 50% 46%,#ff964a 0,#af3825 32%,#501723 58%,#100a13 88%,#08070d);
+ overflow:hidden}
+#fallScene .fallSky:after{content:"";position:absolute;inset:0;
+ background:var(--zone) center 60%/cover no-repeat;mix-blend-mode:luminosity;
+ opacity:.53;mask-image:linear-gradient(transparent,#0009 24%,#000 70%,transparent)}
+#fallScene .fallenArt{position:absolute;display:block;height:min(59dvh,80vw);width:auto;left:50%;bottom:41%;transform:translateX(-50%);overflow:visible}
+#fallScene .lastLight:after{content:"";position:absolute;inset:0;
+ background:linear-gradient(180deg,#07061055,transparent 17%,transparent 43%,#08070d 58%),
+ radial-gradient(ellipse 64% 62% at 50% 39%,transparent 35%,#08070d9c 87%,#08070d)}
+#fallScene .ashes i{position:absolute;left:var(--x);top:var(--y);width:2px;height:5px;transform:rotate(35deg);
+ background:#ffbf74;box-shadow:0 0 7px 1px #ff4b19;animation:ashDrift 3.1s linear var(--d) infinite}
+#fallScene .fallWords{position:absolute;z-index:1;top:55%;width:100%;text-align:center;font:clamp(14px,min(2.42dvh,4.4vw),25px)/1.55 var(--serif)}
+#fallScene .fallWords h2{display:flex;align-items:center;justify-content:center;gap:.33em;margin:0;font:900 clamp(38px,min(9.6dvh,15vw),112px)/1.2 var(--call);color:#ffa277;
+ text-shadow:0 0 .32em #f9321540;letter-spacing:.34em}
+#fallScene .fallWords h2:before,#fallScene .fallWords h2:after{content:"";width:min(21vw,2em);height:1px;background:linear-gradient(90deg,transparent,#ce7349)}
+#fallScene .fallWords h2:after{transform:rotate(180deg);margin-left:-.34em}
+#fallScene .fallWords p{margin:.6em auto .8em;letter-spacing:.11em;color:#f4e6d5}
+#fallScene .fallWords .fatalLine{display:block;margin:-.53em 0 .74em;color:#d3a79a;font-size:.82em}
+#fallScene.moving .lastLight:before{content:"";position:absolute;inset:0;background:#030205;z-index:2;animation:outOfDark calc(var(--duration)*.066) ease-out both}
+@keyframes outOfDark{to{opacity:0}}
+#fallScene .fallWords span{display:inline-block;padding:0 .96em;font-size:.88em;color:#f2c68b}
+#fallScene .fallWords span+span{border-left:1px solid #76524a;color:#a2ced6}
+#fallScene button{position:absolute;right:max(4vw,env(safe-area-inset-right));bottom:max(4dvh,env(safe-area-inset-bottom));
+ min-height:44px;min-width:78px;color:#f2d8bb;font-size:clamp(13px,1.8dvh,19px);letter-spacing:.18em;gap:.24em;background:#110d1699;border:1px solid #cfb38855;border-radius:3px}
+#fallScene button .ic{width:1em}
+#fallScene button:hover{color:#ffe8bf;border-color:#ffcf95}
+#fallScene .fallLids{--aperture:1;
+ background:radial-gradient(ellipse calc(53vw + 82vw * var(--aperture)) calc(.01px + 110dvh * var(--aperture) * var(--aperture)) at 50% 51%,
+ transparent 60%,#25121228 70%,#07040ac7 85%,#030205 100%);
+ backdrop-filter:blur(calc((1 - var(--aperture))*7px))}
+#fallScene.moving .fallSky{animation:fallGlow var(--duration) ease-out both}
+#fallScene.moving .fallenBody{animation:fallKneel calc(var(--duration)*.21) cubic-bezier(.18,.66,.12,1) both}
+#fallScene.moving .fallHelm{transform-origin:396px 155px;animation:fallBow calc(var(--duration)*.44) ease-out both}
+#fallScene.moving .fallWords{animation:fallEpitaph calc(var(--duration)*.085) ease-out both}
+@keyframes fallGlow{0%{opacity:.22}10%{opacity:1}29%{opacity:.78}38%{opacity:.88}57%,100%{opacity:.3}}
+@keyframes fallKneel{from{transform:translateY(-19px);opacity:.48}to{transform:none;opacity:1}}
+@keyframes fallBow{from{transform:rotate(-14deg)}to{transform:rotate(6deg)}}
+@keyframes fallEpitaph{0%,14%{opacity:0;transform:translateY(.6em)}100%{opacity:1;transform:none}}
+@keyframes ashDrift{0%{opacity:0;transform:translate(-15px,35px) rotate(16deg)}24%,60%{opacity:.88}100%{opacity:0;transform:translate(23px,-48px) rotate(58deg)}}
+@media(orientation:portrait){
+ #fallScene .fallenArt{bottom:44%;height:min(51dvh,103vw)}
+ #fallScene .fallSky{background:radial-gradient(ellipse 89% 70% at 50% 55%,#fc874a,#9c3020 38%,#110b14 91%)}
+ #fallScene .fallWords{top:53%}
+ #fallScene .fallWords p{margin:1em auto}
+ #fallScene button{right:50%;transform:translateX(50%);bottom:max(6dvh,env(safe-area-inset-bottom))}
+}
+@media(max-height:500px){
+ #fallScene .fallWords{font-size:clamp(12px,3.5dvh,15px)}
+ #fallScene .fallWords p{margin:.32em 0 .48em}
+ #fallScene .fallWords .fatalLine{margin:-.32em 0 .34em}
+ #fallScene button{bottom:max(2dvh,env(safe-area-inset-bottom))}
+}

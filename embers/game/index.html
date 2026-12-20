@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b1120">
+<title>烬塔 · 长夜余火</title>
+<link rel="icon" href="assets/icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="src/style.css">
+<link rel="stylesheet" href="src/camp.css">
+<link rel="stylesheet" href="src/rebuild.css">
+<link rel="stylesheet" href="src/ruins.css">
+<link rel="stylesheet" href="src/journey.css">
+<link rel="stylesheet" href="src/armory.css">
+<link rel="stylesheet" href="src/expedition.css">
+<link rel="stylesheet" href="src/debrief.css">
+<link rel="stylesheet" href="src/celebrate.css">
+<link rel="stylesheet" href="src/atlas.css">
+<link rel="stylesheet" href="src/wayfarer.css">
+<link rel="stylesheet" href="src/cinema.css">
+<link rel="stylesheet" href="src/dawn.css">
+<link rel="stylesheet" href="src/duel.css">
+<link rel="stylesheet" href="src/fall.css">
+<link rel="stylesheet" href="src/mentor.css">
+</head>
+<body>
+<div id="night"></div>
+<div id="shell">
+<header>
+  <button class="brand" data-go="home" title="烬塔 · 远征菜单"><b>烬塔</b><span>长夜余火</span></button>
+  <button class="location" data-go="floors" title="查看楼层 [F]"><i class="fil"></i><span id="floor"></span><i class="fil"></i></button>
+  <nav id="tools"></nav>
+</header>
+<main>
+  <aside class="left frame">
+    <div class="portrait"><div id="heroName"></div></div>
+    <div id="stats"></div>
+    <div id="skills"></div>
+  </aside>
+  <section class="board frame" id="board">
+    <canvas id="map" width="832" height="832" aria-label="魔塔地图，点击格子自动行走，方向键或 WASD 移动"></canvas>
+    <div id="notice" role="status"></div>
+    <div id="trial"></div>
+    <div id="float"></div>
+  </section>
+  <aside class="right frame">
+    <button data-go="story" class="chapter" id="chapter"></button>
+    <div id="tasks"></div>
+    <div id="loadout"></div>
+    <button id="diary" data-go="story"></button>
+  </aside>
+</main>
+<div id="mobileActions"></div>
+<footer class="frame" id="dock"></footer>
+<div id="base"></div>
+</div>
+<div id="vfx"></div><div id="tip" hidden></div>
+<div id="cinema" role="region" aria-label="烬塔 · 长夜余火" hidden tabindex="-1"></div>
+<div id="modal" hidden><section role="dialog" aria-modal="true" aria-labelledby="modalTitle" class="frame" id="dialog"></section></div>
+<div id="fallScene" role="dialog" aria-modal="true" aria-labelledby="fallTitle" tabindex="-1" hidden></div>
+<div id="mentor" aria-labelledby="mentorTitle" tabindex="-1" hidden></div>
+<div id="toast" role="status"></div>
+<input id="fileIn" type="file" accept=".json,application/json" hidden>
+<noscript>请在支持 JavaScript 的浏览器中打开烬塔。</noscript>
+<script src="src/depths.js"></script>
+<script src="src/tower.js"></script>
+<script src="src/evolution.js"></script>
+<script src="src/balance.js"></script>
+<script src="src/combat.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/explore.js"></script>
+<script src="src/graphics.js"></script>
+<script src="src/actors.js"></script>
+<script src="src/lore.js"></script>
+<script src="src/pact.js"></script>
+<script src="src/legacy.js"></script>
+<script src="src/rebuild.js"></script>
+<script src="src/imprints.js"></script>
+<script src="src/rites.js"></script>
+<script src="src/guide.js"></script>
+<script src="src/debrief.js"></script>
+<script src="src/save.js"></script>
+<script src="src/effects.js"></script>
+<script src="src/halo.js"></script>
+<script src="src/ruins.js"></script>
+<script src="src/town.js"></script>
+<script src="src/armory.js"></script>
+<script src="src/atlas.js"></script>
+<script src="src/crest.js"></script>
+<script src="src/cinema.js"></script>
+<script src="src/dawn.js"></script>
+<script src="src/lords.js"></script>
+<script src="src/duel.js"></script>
+<script src="src/fall.js"></script>
+<script src="src/mentor.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>

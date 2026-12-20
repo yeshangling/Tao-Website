@@ -1,0 +1,33 @@
+/* 深渊回响 */
+.thread,.dbLast,.dragonPlan{border:1px solid #ba976442;border-left:2px solid #dfb777;background:linear-gradient(100deg,#bc924315,transparent);padding:11px 14px;margin:10px 0;color:#edd6a7;line-height:1.75;font-size:14px}
+.dbLast p{margin:4px 0 0;color:#dddfda}.thread{font-size:13px}
+.dragonPlan h3{margin:0}.dragonPlan .actions{margin:6px 0}.dragonPlan button{min-height:33px;padding:5px 9px}.dragonPlan .hint{margin:0}
+#cycle{background:#171b25;color:#edd6a7;font:inherit;letter-spacing:.06em;border:1px solid #bca36e80;border-radius:5px;padding:10px;max-width:100%;width:100%}
+.bulk{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap;justify-content:end}
+.bulk button{font-size:13px;padding:6px 9px;min-height:35px}
+.bulk .multi{background:#3c3c3155;color:#f1d397;border-color:#c7a36175}
+#dialog .coreChoice{display:flex;align-items:center;gap:14px;padding:13px 18px;height:auto}
+.coreChoice span:not(.tag){flex:1;min-width:0;text-align:left}
+.coreChoice .pic{width:48px;height:48px;flex:none}.coreChoice b{color:#f7d594}
+#dialog .coreChoice small{display:block;line-height:1.6;color:#cac9bf}
+#dialog[data-scene=depth] .vista,#dialog[data-scene=epilogue] .sunVerdict{height:clamp(118px,27vh,238px)}
+.chapter.z3,.dbZone.z3,.enemy.z3,#dialog[data-scene=depth] .vista.z3{--zone:linear-gradient(#11385f68,#13597938),url('../assets/zone0.webp')}
+.chapter.z4,.enemy.z4,#dialog[data-scene=depth] .vista.z4{--zone:linear-gradient(#8119295a,#cc54262b),url('../assets/zone1.webp')}
+.chapter.z5,.enemy.z5,#dialog[data-scene=depth] .vista.z5{--zone:linear-gradient(#141732a0,#28184040),url('../assets/zone2.webp')}
+.chapter.z6,.dbZone.z4,.enemy.z6,#dialog[data-scene=depth] .vista.z6{--zone:linear-gradient(#18122283,#5c3e3314),url('../assets/cover.webp')}
+#dialog[data-scene=depth] .vista{background-size:cover;background-position:50% 46%}
+.abyssTrade{background:linear-gradient(90deg,#2426428c,#3a344345);padding:10px 12px;margin:6px 0 12px;border:1px solid #af9cd13b}
+.abyssTrade h3,.abyssTrade .actions,.abyssTrade .hint{margin:4px 0}
+.abyssTrade .actions button{min-height:34px;font-size:13px}
+#dialog details.compare{scroll-margin-block:10px}
+#dialog .seals{grid-template-columns:repeat(5,minmax(0,1fr))}
+#dialog .challenge small{line-height:1.45}
+#dialog .dbAreas:has(>:nth-child(5)){grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+@media(max-width:650px){
+ .bulk{flex-direction:column;gap:4px;flex:0 0 auto}.bulk button{font-size:12px;min-height:32px;padding:5px 7px}
+ #dialog[data-scene=shop] .row{gap:8px;padding:8px}
+ #dialog[data-scene=shop] .row:not(.visitorHead) .pic{width:32px;height:32px}
+ #dialog .seals{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dragonPlan,.thread{padding:8px;font-size:12px}.dragonPlan .actions{display:grid;grid-template-columns:1fr 1fr 1fr}
+ #dialog .coreChoice{gap:8px;padding:9px}
+}

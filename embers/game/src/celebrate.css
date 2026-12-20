@@ -1,0 +1,185 @@
+/* Screen-space rewards and one-shot panel lighting. All hit testing belongs to
+   the game beneath. The static version is also the reduced-motion version. */
+.flare-level   {--flare-ink:255,194,75; --flare-light:#fff2b8}
+.flare-unlock  {--flare-ink:73,224,183; --flare-light:#d5ffec}
+.flare-forge   {--flare-ink:255,111,47; --flare-light:#ffe3af}
+.flare-synergy {--flare-ink:173,116,255;--flare-light:#eee2ff}
+.flare-boss    {--flare-ink:255,84,78;  --flare-light:#ffdbad}
+.flare-rank    {--flare-ink:80,181,255; --flare-light:#ddf9ff}
+.flare-gift    {--flare-ink:234,128,255;--flare-light:#ffe8cb}
+.flare-prize,.flare-prize *,.flare-aura,.flare-aura *,.flare-canvas,.flare-chip {
+  pointer-events:none!important; user-select:none
+}
+.flare-prize {
+  --badge:78px; --glow:rgb(var(--flare-ink));
+  position:fixed; z-index:28; left:50%; top:calc(10px + env(safe-area-inset-top));
+  transform:translateX(-50%); width:min(394px,calc(100vw - 36px));
+  color:var(--flare-light); font:15px/1.4 'Microsoft YaHei UI','PingFang SC',sans-serif;
+  text-align:left; filter:drop-shadow(0 4px 9px #010511ac)
+}
+.flare-body {
+  position:relative; isolation:isolate; display:flex; align-items:center;
+  gap:13px; height:var(--badge); padding-right:24px
+}
+.flare-band {
+  position:absolute; inset:9% 0 9% 8%; z-index:-1; overflow:hidden;
+  background:linear-gradient(102deg,#936731 4%,var(--flare-light) 28%,var(--glow) 65%,#af8853);
+  clip-path:polygon(0 0,calc(100% - 27px) 0,calc(100% - 20px) 6px,calc(100% - 11px) 6px,100% 50%,calc(100% - 11px) calc(100% - 6px),calc(100% - 20px) calc(100% - 6px),calc(100% - 27px) 100%,0 100%)
+}
+.flare-band:before,.flare-band:after {
+  position:absolute; content:''; clip-path:inherit; inset:1px
+}
+.flare-band:before {
+  background:
+    radial-gradient(ellipse 68% 170% at 0 50%,rgba(var(--flare-ink),.38),transparent),
+    linear-gradient(116deg,#141b2a 30%,#0a1221 72%,#222d40)
+}
+.flare-band:after {
+  inset:4px 8px 4px 0;
+  background:
+    linear-gradient(90deg,rgba(var(--flare-ink),.64),transparent 43%,rgba(var(--flare-ink),.34)) center top/100% 1px no-repeat,
+    linear-gradient(90deg,rgba(var(--flare-ink),.64),transparent 43%,rgba(var(--flare-ink),.34)) center bottom/100% 1px no-repeat
+}
+.flare-copy {display:grid; min-width:0; flex:1; gap:1px}
+.flare-copy b,.flare-copy small {
+  min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis
+}
+.flare-copy b {
+  font:900 1.34em/1.26 var(--serif,serif); letter-spacing:.06em;
+  text-shadow:0 0 12px rgba(var(--flare-ink),.53),0 2px 3px #020815
+}
+.flare-copy small {color:#ebedf8; font-size:.9em; letter-spacing:.02em}
+.flare-seal {
+  position:relative; display:grid; place-items:center; width:var(--badge); height:var(--badge);
+  flex:none; color:var(--glow); border-radius:50%; isolation:isolate;
+  background:radial-gradient(circle,#151c2c 58%,#080e1a 62%,transparent 63%)
+}
+.flare-seal:before,.flare-seal:after {
+  content:''; position:absolute; border-radius:50%; z-index:-1
+}
+.flare-seal:before {
+  inset:10%; box-shadow:0 0 16px rgba(var(--flare-ink),.37),inset 0 0 13px rgba(var(--flare-ink),.4);
+  background:radial-gradient(circle,rgba(var(--flare-ink),.35),transparent 64%)
+}
+.flare-seal:after {
+  inset:16%; border:1px solid var(--flare-light); opacity:.52
+}
+.flare-dial {
+  position:absolute; width:100%; height:100%; inset:0; fill:none; stroke:currentColor;
+  stroke-width:1.25; color:rgb(var(--flare-ink)); filter:drop-shadow(0 0 3px rgba(var(--flare-ink),.48))
+}
+.flare-dial path:nth-child(3n+4) {stroke:var(--flare-light);fill:rgb(var(--flare-ink))}
+.flare-core {width:48%; aspect-ratio:1; display:grid; place-items:center; color:var(--flare-light)}
+.flare-prize .flare-core>* {width:100%; height:100%; filter:drop-shadow(0 1px 3px #02040b)}
+.flare-core svg {stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.7;fill:none}
+.flare-core .skills,.flare-core .gear {border-radius:13%;outline:1px solid rgba(var(--flare-ink),.68)}
+.flare-star {
+  position:relative; width:13px; height:21px; background:var(--flare-light);
+  clip-path:polygon(50% 0,62% 39%,100% 50%,62% 61%,50% 100%,38% 61%,0 50%,38% 39%)
+}
+.flare-star:after {position:absolute; content:''; inset:20% 30%; background:var(--glow); clip-path:inherit}
+.flare-grain {
+  position:absolute; top:50%; left:50%; background:var(--flare-light); width:var(--sz); height:var(--sz);
+  box-shadow:0 0 5px 1px var(--glow); opacity:0
+}
+.flare-glint {
+  position:absolute; inset:-60% 0; width:26%; opacity:0;
+  background:linear-gradient(90deg,transparent 0%,rgba(var(--flare-ink),.35) 30%,#fffbed9c 55%,rgba(var(--flare-ink),.16) 65%,transparent)
+}
+.flare-aura {
+  position:absolute; inset:0; display:grid; place-items:center; overflow:hidden; z-index:1;
+  background:radial-gradient(ellipse at center bottom,rgba(var(--flare-ink),.35),transparent 70%)
+}
+.flare-aura:after {
+  content:''; position:absolute; bottom:1px; left:4%; width:92%; height:2px;
+  background:linear-gradient(90deg,transparent,rgb(var(--flare-ink)),#fffaca,rgb(var(--flare-ink)),transparent);
+  box-shadow:0 0 11px rgba(var(--flare-ink),.53)
+}
+.flare-aura .flare-dial {
+  position:relative; width:auto; height:168%; top:-34%; opacity:.29;
+  grid-area:1/1; min-height:0; max-width:180px
+}
+.flare-aura .flare-glint {opacity:.22}
+.flare-canvas {position:absolute; inset:0; width:100%; height:100%; mix-blend-mode:screen}
+.flare-canvas {
+  -webkit-mask-image:linear-gradient(transparent 0%,#0003 24%,black 38%);
+  mask-image:linear-gradient(transparent 0%,#0003 24%,black 38%)
+}
+/* Keep the original panel fade, without shifting a click target at entry. */
+#dialog {animation-name:flare-panel-open}
+@keyframes flare-panel-open {from{opacity:.86}}
+body:not(.motion) #dialog {animation:none}
+
+@media (prefers-reduced-motion:no-preference) {
+  body.motion .flare-body {animation:flare-unfold .38s cubic-bezier(.15,.87,.28,1) both}
+  body.motion .flare-seal .flare-dial {animation:flare-cycle 1.78s cubic-bezier(.13,.72,.28,1) both}
+  body.motion .flare-core {animation:flare-bloom .48s cubic-bezier(.15,.74,.4,1.2) both}
+  body.motion .flare-seal:after {animation:flare-wave .66s .16s ease-out both}
+  body.motion .flare-grain {animation:flare-spark 1.18s var(--delay) linear both}
+  body.motion .flare-grain:nth-child(odd) {animation-direction:reverse}
+  body.motion .flare-star {animation:flare-sun 1s .26s ease-in-out both}
+  body.motion .flare-glint {animation:flare-glide .86s .08s ease-out both}
+  body.motion .flare-leave {animation:flare-fade .21s ease-in both}
+  body.motion .flare-aura {animation:flare-inscribe 1s ease-out both}
+  body.motion .flare-aura .flare-dial {animation:flare-cycle 1.08s cubic-bezier(.18,.54,.3,1) both}
+  body.motion .flare-aura .flare-glint {animation-duration:.63s}
+}
+@keyframes flare-unfold {
+  0% {opacity:0;transform:translateY(-11px) scale(.92)}
+  64% {opacity:1;transform:translateY(2px) scale(1.01)}
+  100% {opacity:1;transform:none}
+}
+@keyframes flare-cycle {from{transform:rotate(-119deg)} to{transform:rotate(18deg)}}
+@keyframes flare-bloom {
+  0% {opacity:0;transform:scale(.48)}
+  54% {opacity:1;filter:brightness(1.52);transform:scale(1.11)}
+  100% {opacity:1;filter:none;transform:scale(1)}
+}
+@keyframes flare-wave {
+  from {opacity:.8;transform:scale(.7)}
+  to {opacity:0;transform:scale(1.96)}
+}
+@keyframes flare-spark {
+  0% {opacity:0;transform:scale(.2)}
+  26% {opacity:.96}
+  76% {opacity:.58}
+  100% {opacity:0;transform:translate(var(--x),var(--y)) rotate(135deg) scale(.55)}
+}
+@keyframes flare-sun {
+  0% {opacity:0;transform:scale(.2) rotate(-90deg)}
+  58% {opacity:1;transform:scale(1.35) rotate(0)}
+  100% {transform:scale(1)}
+}
+@keyframes flare-glide {
+  0% {opacity:0;transform:translateX(-110%) skewX(-24deg)}
+  34% {opacity:.67}
+  100% {opacity:0;transform:translateX(425%) skewX(-24deg)}
+}
+@keyframes flare-fade {from{opacity:1} to{opacity:0}}
+@keyframes flare-inscribe {
+  0% {opacity:0}
+  22% {opacity:1}
+  100% {opacity:0}
+}
+@media(max-width:570px),(max-height:550px) {
+  .flare-prize {--badge:61px;top:calc(5px + env(safe-area-inset-top));width:min(335px,calc(100vw - 48px));font-size:13px}
+  .flare-body {gap:9px;padding-right:17px}
+  .flare-copy b {font-size:1.22em}
+  .flare-copy small {font-size:.89em}
+  .flare-star {width:8px;height:14px}
+}
+@media(max-height:440px) {
+  .flare-prize {--badge:52px;font-size:12px;width:290px}
+}
+@media(min-width:660px) {
+  .flare-compact {left:max(18px,env(safe-area-inset-left));transform:none;width:min(375px,39vw)}
+}
+@media(max-width:659px) {
+  .flare-compact {width:min(335px,calc(100vw - 104px));--badge:52px;font-size:12px}
+  .flare-compact .flare-body {padding-right:10px;gap:6px}
+  .flare-compact .flare-star {display:none}
+}
+@media(prefers-reduced-motion:reduce) {
+  .motion #vfx,.flare-aura,.flare-canvas,.flare-chip,.flare-grain {display:none!important}
+}
+body:not(.motion) :is(.flare-aura,.flare-canvas,.flare-chip,.flare-grain) {display:none!important}

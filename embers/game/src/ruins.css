@@ -1,0 +1,132 @@
+.ruinLayer,.ruinAir{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.ruinAir{z-index:3}
+#village[data-ruins="true"] .streetSky{filter:brightness(.69) saturate(.71)}
+#village[data-ruins="true"] .streetRoad{filter:brightness(.84) saturate(.6)}
+#village[data-ruins="true"] .ruinGate{position:absolute;left:50%;bottom:29%;transform:translateX(-50%);height:44%;width:50%;pointer-events:auto;padding:0;border:none;background:transparent;min-height:0}
+#village[data-ruins="true"] .ruinGate .sign{bottom:15%;gap:.24em}
+.ruinGate .ic{transform:rotate(-90deg)}
+#village .ruinGate:is(:hover,:focus-visible) .sign{color:#fff0ca;box-shadow:0 0 1em #ffa32567;border-color:#ffda80}
+#village[data-ruins="true"] .streetLinks{display:flex;gap:.75em;align-items:center;justify-content:center;min-height:3.35em;padding:.58em 1.4em;background:linear-gradient(90deg,#101c2c,#192637 50%,#101c2c)}
+#village .streetLinks:has(.skipRoute){justify-content:space-between}
+#village .streetLinks .skipRoute{flex:none;color:#c5cfdd;font-size:.86em;min-height:2.5em;padding:.38em .94em;background:#0e1828;border-color:#445772}
+#village .streetLinks .skipRoute:hover{color:#ffe6bb;border-color:#ccae77}
+.ruinWords{color:#dce4ed;font:1em/1.6 var(--serif);letter-spacing:.05em;text-wrap:balance}
+.ruinWords b{display:inline-block;color:#f6c173;font-weight:600;margin-right:.75em}
+#dialog .restoreCamp{
+ display:flex;align-items:center;justify-content:space-between;gap:.6em;position:relative;isolation:isolate;overflow:hidden;
+ padding:.65em .82em;font-size:1em;border:1px solid #f9d68d;border-radius:.26em;background:linear-gradient(125deg,#622911,#a1451e 60%,#672912);
+ color:#fff5da;box-shadow:inset 0 0 0 3px #ffde962b,0 0 1.1em #ff9a3133
+}
+#dialog .restoreCamp span{flex:1;text-align:left}
+#dialog .restoreCamp b{display:block;letter-spacing:.08em;font-size:1.12em}
+#dialog .restoreCamp small{display:block;font-size:.82em;margin-top:.25em;color:#ffe9bc}
+#dialog .restoreCamp .ic{color:#ffde96;width:1.38em}
+#dialog .restoreCamp .ic:last-child{width:1em}
+#dialog .restoreCamp:is(:hover,:focus-visible){background:linear-gradient(120deg,#823619,#b15127 60%,#823619)}
+.motion #dialog .restoreCamp:after{
+ content:"";position:absolute;top:-14%;height:128%;width:18%;left:-35%;pointer-events:none;
+ background:linear-gradient(90deg,transparent,#ffebaa55,transparent);transform:skewX(-25deg);animation:forgeSheen 3.8s ease-in-out infinite
+}
+@keyframes forgeSheen{0%,25%{left:-35%}65%,100%{left:125%}}
+#dialog .ruinBack{display:flex;justify-content:center}
+#dialog .ruinBack button{min-height:2.8em;flex:0 1 18em;margin:0;flex-direction:row}
+.town .isRuined .townDetails:not(:has(.restoreCamp)) .school0{grid-column:1/-1}
+@media(max-width:790px){
+ #village[data-ruins="true"] .streetLinks{padding:.61em .76em;min-height:3.8em;gap:.55em}
+ #village .streetLinks .skipRoute{font-size:.83em;min-height:3.2em;padding:.45em .72em}
+ .ruinWords{font-size:.92em;line-height:1.55;letter-spacing:0}
+ #dialog .restoreCamp{gap:.35em;padding:.54em}
+ #dialog .restoreCamp small{white-space:normal;line-height:1.32}
+ #dialog .restoreCamp .ic:last-child{display:none}
+}
+@media(max-width:530px){
+ #dialog .restoreCamp .ic{display:none}
+ #dialog .restoreCamp small{font-size:.79em}
+ .town .townDetails .school strong{white-space:nowrap;flex:none;font-variant-numeric:tabular-nums}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #dialog .restoreCamp .ic{display:none}
+ #dialog .restoreCamp small{white-space:normal;font-size:.82em;line-height:1.24}
+ #dialog .restoreCamp{font-size:.92em;padding:.35em .25em}
+ #dialog .restoreCamp span{text-align:center}
+ #village[data-ruins="true"] .streetLinks{padding:.35em .6em;min-height:2.7em}
+ .ruinWords{font-size:.85em}
+}
+/* The settlement has already been shown in full. On very short screens
+   leave its details one tap away under 战报, so the next trip is visible. */
+@media(max-width:790px) and (orientation:portrait) and (max-height:740px){
+ .town .townReturn:has(.reportLink) small{display:none}
+ .town .townReturn{line-height:1.45;padding:.28em .68em}
+ #streetScene{min-height:clamp(165px,min(66vw,calc(50dvh - 109px)),270px)}
+}
+@media(max-width:790px) and (orientation:portrait) and (max-height:610px){
+ #dialog.town .modalHead{padding-block:.52em}
+ .town .heroCamp{min-height:3.52em}
+ .town .heroCamp b{font-size:1.12em}
+ .town .campFoot{padding-block:.25em}
+ #village[data-ruins="true"] .streetLinks{min-height:3.16em;padding-block:.32em}
+}
+@media(max-height:365px) and (orientation:landscape){
+ .town .heroCamp{min-height:3.1em}
+}
+
+/* Warmth first returns behind the windows. The freestanding lamps stay
+   dark until the second construction project restores their power. */
+#village.phase1 .streetSky{filter:saturate(.94) brightness(.97)}
+#village:is(.phase1,.phase2,.phase3) .facade{
+ filter:brightness(.94) saturate(1.04) drop-shadow(0 calc(1.1 * var(--sv)) calc(1 * var(--sv)) #030516d4)
+}
+#village:not(.phase0) .porchLight:after{
+ content:"";position:absolute;left:23%;top:0;width:56%;height:100%;opacity:.55;
+ background:radial-gradient(ellipse 48% 36% at 50% 26%,#ffce7445 17%,#f1863439 54%,transparent 98%),
+ radial-gradient(ellipse 39% 27% at 50% 72%,#fd994228,transparent 96%);
+ mask-image:linear-gradient(transparent,#111 22%,#111 52%,transparent);
+ pointer-events:none
+}
+#village:not(.phase0) .streetLot:before{
+ content:"";position:absolute;width:119%;height:65%;left:-9.5%;bottom:8%;
+ background:radial-gradient(ellipse 51% 42% at 50% 73%,#ff953836,#f7602211 63%,transparent);
+ pointer-events:none
+}
+@media(prefers-reduced-motion:no-preference){
+ #village[data-repair="building"] .streetSky{animation:skyClears var(--buildTime) ease-out both}
+ #village[data-repair="building"] .streetRoad{animation:streetDries var(--buildTime) ease-out both}
+ #village[data-repair="building"] .ruinLayer{animation:ashesSettle var(--buildTime) linear both}
+ #village[data-repair="building"] .facade{animation:raiseStreet var(--buildTime) linear both}
+ #village[data-repair="building"] .porchLight,
+ #village[data-repair="building"] .streetLot:before,
+ #village[data-repair="building"] .streetFront{animation:lightsReturn var(--buildTime) ease both}
+ #village[data-repair="building"] .streetLot:not(.lot0) .streetHost{animation:neighborsReturn var(--buildTime) ease both}
+ #village[data-repair="building"] .localNeighbor{animation:residentsReturn var(--buildTime) ease both}
+ #village[data-repair="building"] .streetMenus{animation:shopsOpen var(--buildTime) ease both}
+}
+@keyframes skyClears{
+ 0%,18%{filter:brightness(.69) saturate(.71)}
+ 74%{filter:brightness(1.1) saturate(1.02)}
+ 100%{filter:saturate(.94) brightness(.97)}
+}
+@keyframes streetDries{0%,20%{filter:brightness(.84) saturate(.6)}80%,100%{filter:none}}
+@keyframes ashesSettle{
+ 0%,16%{opacity:1;transform:translateY(0)}
+ 34%{opacity:.36;transform:translateY(3%)}
+ 46%,100%{opacity:0;transform:translateY(4%)}
+}
+@keyframes raiseStreet{
+ 0%,25%{clip-path:inset(100% 0 0);filter:brightness(.32) saturate(.65)}
+ 33%{clip-path:inset(90% 0 0)}
+ 45%{clip-path:inset(47% 0 0);filter:brightness(.65) saturate(.8)}
+ 56%{clip-path:inset(8% 0 0)}
+ 63%{clip-path:inset(0);filter:brightness(1.16) saturate(1.15)}
+ 85%,100%{clip-path:inset(0);filter:brightness(.94) saturate(1.04) drop-shadow(0 calc(1.1 * var(--sv)) calc(1 * var(--sv)) #030516d4)}
+}
+@keyframes neighborsReturn{
+ 0%,56%{opacity:0;transform:translate(-50%,-8%) scale(.8);visibility:hidden}
+ 57%{visibility:visible}
+ 81%,100%{opacity:1;transform:translate(-50%,0) scale(1)}
+}
+@keyframes shopsOpen{0%,61%{opacity:0;transform:translateY(-20%)}85%,100%{opacity:1;transform:none}}
+@keyframes residentsReturn{0%,56%{opacity:0;visibility:hidden}57%{visibility:visible}81%,100%{opacity:1}}
+@keyframes lightsReturn{0%,43%{opacity:0}74%,100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ .motion #dialog .restoreCamp:after{display:none}
+}

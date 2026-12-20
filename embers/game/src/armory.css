@@ -1,0 +1,124 @@
+/* 四部位共用的品阶配色。小图标跟随右侧面板的高度。 */
+.kitArt,.kitCard,.kitPath,.kitSlot{--metal:#bdcadb;--glow:154,180,214}
+.kitArt.rank1,.kitCard.rank1,.kitPath.rank1,.kitSlot.rank1{--metal:#86e5da;--glow:80,207,199}
+.kitArt.rank2,.kitCard.rank2,.kitPath.rank2,.kitSlot.rank2{--metal:#ffdc8d;--glow:238,165,66}
+.kitArt.rank3,.kitCard.rank3,.kitSlot.rank3,.content .kitPower.rank3{--metal:#91edbf;--glow:82,214,157}
+.kitArt{display:inline-grid;place-items:center;position:relative;isolation:isolate;flex:none;vertical-align:middle;line-height:1}
+.kitArt .plainKit{filter:saturate(.35)}
+.kitArt .emptyKit{filter:grayscale(1);opacity:.45}
+.kitArt .pic{position:relative;display:block;border-radius:3px;background-color:#172337;border:1px solid rgba(var(--glow),.42)}
+.kitArt.rank1 .pic,.kitArt.rank2 .pic{box-shadow:inset 0 1px 5px rgba(var(--glow),.28),0 0 .65em rgba(var(--glow),.24)}
+.kitArt.rank2 .pic{border-color:#ffd77d}
+.kitArt.rank3 .pic{border-color:#9ceec8;box-shadow:inset 0 0 .6em #5be39a42}
+.kitArt.rank3::before{content:"";position:absolute;z-index:1;right:0;bottom:.03em;width:.42em;height:.42em;transform:rotate(45deg);background:#ffe19a;border:1px solid #514226;box-shadow:0 0 .36em #67efb0;pointer-events:none}
+.kitArt.rank1::after,.kitArt.rank2::after{content:"";position:absolute;inset:0;border-radius:3px;pointer-events:none}
+.motion .kitArt.rank1::after{animation:kitGlow 3.6s ease-in-out infinite}
+.motion .kitArt.rank2::after{animation:kitGlow 2.5s ease-in-out infinite}
+@keyframes kitGlow{50%{box-shadow:0 0 .7em rgba(var(--glow),.36),inset 0 0 .4em rgba(var(--glow),.24)}}
+.kitSlot{gap:.6em;min-width:0}
+.kitSlot span,.kitSlot small{white-space:nowrap}
+.kitSlot.rank-1{color:var(--grey)}
+.kitSlot.rank1,.kitSlot.rank2{background:linear-gradient(90deg,rgba(var(--glow),.10),#1f2a3a21)}
+.kitSlot.rank1 small,.kitSlot.rank2 small,.kitCard strong,.kitPath strong{color:var(--metal)}
+#shell .kitSlot.rank3{background:linear-gradient(90deg,#3ac18f29,transparent);box-shadow:inset 2px 0 #d7bc79}
+.kitSlot.rank3>span:last-of-type{overflow:hidden;text-overflow:ellipsis;min-width:0;color:var(--metal)}
+.kitSlot.rank3 small{font-size:.8em;color:#ffe1a1;flex:none}
+.kitSet{display:flex;align-items:center;gap:.4em 1.1em;margin:.7em 0;padding:.6em .88em;background:linear-gradient(112deg,#163836,#112236);border:1px solid #80d79e43;border-left:2px solid #dcbb78;line-height:1.55;min-width:0}
+.kitSet strong{font:bold 1.05em/1.45 var(--serif);color:#ffe2a3;white-space:nowrap}
+.kitSet em{display:block;font-size:.88em;font-style:normal;font-weight:normal;color:#ade6c7;font-variant-numeric:tabular-nums}
+.kitSet>div{min-width:0;display:grid;gap:.16em;font-size:.9em;overflow-wrap:anywhere}
+.kitSet span{color:#aebdca}
+.kitSet b{display:inline-block;min-width:6.3em;margin-right:.7em;font-weight:500}
+.kitSet .earned{color:#e5f4eb}
+.kitSet .earned b{color:#93f0c2}
+.kitSet .upcoming,.kitPower.rank3 strong{color:#ffe1a1}
+.kitPower .kitDivine{display:inline-block;font-size:.91em;font-style:normal;color:var(--metal);padding-right:.5em}
+
+.kitGrid,.kitPaths,.kitPowers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.72em;margin:.85em 0}
+.kitPaths{grid-template-columns:repeat(3,minmax(0,1fr))}
+.content .kitCard,.content .kitPath,.content .kitPower{
+  white-space:normal;min-width:0;padding:.95em;border:1px solid rgba(var(--glow),.32);
+  background:radial-gradient(ellipse at 0 0,rgba(var(--glow),.12),transparent 78%),#111a2a;
+  border-radius:4px;text-align:left;line-height:1.48
+}
+.kitCard,.kitPath{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:.38em}
+.content .kitCard.focusKit{border-color:var(--metal);box-shadow:inset 0 0 1em rgba(var(--glow),.12)}
+.content button.kitCard:disabled{opacity:.64}
+.kitFace{display:flex;align-items:center;gap:.8em}
+.kitFace>:last-child,.kitPower>span:last-child{min-width:0;overflow-wrap:anywhere}
+.kitFace .kitArt .pic{width:3.6em}
+.kitFace strong,.kitPath strong{font:bold 1.16em/1.45 var(--serif);letter-spacing:.06em}
+.kitTrack{display:flex;align-items:center;gap:.24em;height:.64em}
+.kitTrack i{height:3px;flex:1;background:#405067;transform:skewX(-20deg)}
+.kitTrack i:nth-child(4),.kitTrack i:nth-child(7){margin-left:.42em}
+.kitTrack i.built{background:var(--metal);box-shadow:0 0 5px rgba(var(--glow),.42)}
+#dialog .kitTrack i:last-child{margin-left:.2em;box-shadow:inset 0 0 0 1px #80dba279}
+#dialog .kitTrack i.nextStep{background:#2d755c;box-shadow:inset 0 0 0 1px #9ef9c7}
+#dialog .kitTrack i:last-child.built{background:linear-gradient(90deg,#93f1ba,#ffe095)}
+#dialog .kitCard.rank3 .kitAction{color:var(--metal)}
+.kitPass,.kitGrid .kitGoal{color:#8eddd6}
+.kitUlt{color:var(--bright)}
+.kitStats{font-size:.91em}
+.kitAction{display:block;margin-top:auto;padding-top:.55em;color:var(--metal);font-weight:600;text-align:right}
+.kitAction:after{content:' ›';font-family:serif}
+:disabled>.kitAction{color:var(--grey)}
+:disabled>.kitAction:after{content:none}
+.content .kitPath{gap:.6em;text-align:center;padding:1.25em .88em}
+.kitPath .kitArt .pic{width:5.4em}
+.kitPath .kitStats{padding-bottom:.62em;border-bottom:1px solid rgba(var(--glow),.24)}
+.kitPath .kitAction{text-align:center}
+.kitPowerTitle{font-weight:bold;color:var(--gold);margin-top:.72em}
+.kitPowerTitle small{display:inline;font-weight:normal}
+.kitPowers{gap:.48em;margin:.42em 0 .72em}
+.content .kitPower{--glow:227,164,76;padding:.54em;justify-content:flex-start;align-items:center;gap:.6em}
+.kitPowers .kitPower:only-child{grid-column:1/-1}
+.kitPower .kitArt .pic{width:2.55em}
+.kitPower strong{font-size:.94em}
+.kitPower small{font-size:.82em}
+@media(max-width:650px){
+  .kitSet{flex-direction:column;align-items:flex-start;padding:.46em .68em;gap:.25em}
+  .kitSet em{display:inline;margin-left:.44em}
+  .kitSet b{min-width:0;margin-right:.55em}
+  .kitGrid{gap:.5em}
+  .content .kitCard{padding:.64em}
+  .kitFace{gap:.46em;flex-wrap:wrap}
+  .kitFace .kitArt .pic{width:2.65em}
+  .kitFace strong{font-size:1.06em;letter-spacing:0}
+  .kitTrack i:nth-child(4),.kitTrack i:nth-child(7){margin-left:.26em}
+  .kitPaths,.kitPowers{grid-template-columns:1fr;gap:.5em}
+  .content .kitPath{display:grid;grid-template-columns:3.6em 1fr auto;align-items:center;text-align:left;padding:.72em;gap:.25em .6em}
+  .kitPath .kitArt{grid-area:1/1/5/2}
+  .kitPath .kitArt .pic{width:3.5em}
+  .kitPath .kitStats{padding:0;border:0}
+  .kitPath .kitStats,.kitPath small,.kitPath b{grid-column:2/-1}
+  .kitPath .kitAction{grid-area:1/3;padding-top:0;font-size:.9em}
+  .kitPath strong{font-size:1.08em;letter-spacing:0}
+  .content .kitPower{padding:.46em}
+}
+@media(max-width:370px){
+  .kitPath .kitAction{grid-area:auto;grid-column:2/-1;text-align:left}
+  .kitPath strong{grid-column:2/-1}
+  .content .kitCard{padding:.54em}
+}
+@media(prefers-reduced-motion:reduce){.motion .kitArt::after{animation:none!important}}
+.kitSet[style]{border-left-color:var(--sigil);background:linear-gradient(110deg,color-mix(in srgb,var(--sigil) 11%,#091929),#102137)}
+.kitSet[style] em,.kitSet[style] .earned b,.kitSuits .kitFace strong{color:var(--sigil)}
+.kitArt.rank3[style]{filter:hue-rotate(var(--hue)) saturate(1.32)}
+.kitEffects{display:flex;gap:.2em 1.15em;margin:.5em 0;flex-wrap:wrap;color:#ffdb95;line-height:1.5;font-size:.92em}
+.kitSuits .suitChoice{min-width:0;line-height:1.45}
+.kitSuits .kitFace{border-bottom:1px solid #aac5d422;padding-bottom:.42em}
+.kitSuits .suitChoice>small{color:#d2dfeb}
+.kitSuits .suitChoice>small b{display:block;font-weight:500;color:#adc7da}
+.kitSuits .suitChoice>.earned b{color:#95f5d5}
+.kitSuits .suitChoice>.lit b{color:#ffda8d}
+.kitSuits .kitAction{margin-top:auto}
+.kitPower.bloodPact strong{color:#ffc2c6}
+.kitPower.bloodPact .pic{width:3.3em}
+@media(max-width:650px){
+ .kitSuits .suitChoice{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.23em .55em;padding:.53em .72em}
+ .kitSuits .suitChoice>small{grid-column:1/-1}
+ .kitSuits .suitChoice>small b{display:inline-block;margin-right:.7em}
+ .kitSuits .kitAction{grid-area:1/2;margin:auto;font-size:.93em}
+ .kitSuits .kitFace{padding:0;border:0;gap:.5em}
+ .kitSuits .kitFace .pic{width:2.6em}
+}

@@ -1,0 +1,111 @@
+/* 小雀的路书 */
+#mentor{position:fixed;inset:0;z-index:72;outline:0;color:#fbebce;touch-action:manipulation;font-size:clamp(14px,1.62dvh,18px)}
+#mentor header{display:flex;align-items:center;height:auto;gap:9px;margin:0;color:#e8bd7b;font:600 .95em/1.35 var(--serif);letter-spacing:.08em}
+#mentor p{margin:0}
+#mentor .tutorFace{flex:none;display:block;aspect-ratio:1;background-image:url('../assets/faces.webp');background-size:300% 200%;border:1px solid #b68a51;border-radius:50%}
+#mentor.lessonBook{display:grid;place-items:center;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at center,#060a12b5,#030609bf);backdrop-filter:blur(3px)}
+#mentor>section{color:#f5e6d0;border:1px solid #c29c60;border-radius:4px;background:linear-gradient(130deg,#1b293b,#0a1220 75%);
+ box-shadow:inset 0 0 0 3px #0a101b,inset 0 0 0 4px #c4a36435,0 15px 45px #03070ebd}
+#mentor .routeBook{width:min(95vw,35em);max-height:calc(100dvh - 26px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#a48654 transparent;padding:1.5em 1.75em;
+ background:linear-gradient(0deg,#0a1220 64%,#0d17289e),url('../assets/zone3.webp') 54% 0/100% auto no-repeat,#0b1220}
+#mentor .routeBook header:after{content:'';order:1;height:1px;background:linear-gradient(90deg,#bf925a99,transparent);flex:1}
+#mentor .routeBook header small{order:2;color:#eac592;font-family:Georgia,serif;letter-spacing:.06em}
+#mentor .routeBook h2{display:block;font:600 1.9em/1.25 var(--call);margin:.47em 0 .24em;color:#ffe5b2;letter-spacing:.1em;text-shadow:0 2px 10px #030610}
+#mentor .routeBook>p{line-height:1.75;color:#f1e7dc;font-family:var(--serif)}
+#mentor .lessonRows{margin:.88em 0 .35em;border-bottom:1px solid #dcb47438}
+#mentor .lessonRows>div{display:grid;grid-template-columns:4.45em 1fr;align-items:center;column-gap:1.04em;padding:.84em 0;border-top:1px solid #dcb47438}
+#mentor .lessonRows .tutorFace{width:100%;box-shadow:0 0 0 3px #0b0d12,0 0 0 4px #95774f69}
+#mentor .lessonRows :is(.pic,.ic){width:3em;height:3em;justify-self:center}
+#mentor .lessonRows b{font:600 1.06em/1.44 var(--serif);color:#ffda95}
+#mentor .lessonRows p{margin-top:.2em;color:#cbd5df;font-size:.91em;line-height:1.65}
+#mentor .lessonButtons{display:flex;align-items:center;justify-content:flex-end;gap:.65em;margin-top:1.12em}
+#mentor button{pointer-events:auto;min-height:2.6em;padding:0 1em;border:1px solid #657187;color:#edf1f7;background:#192738;border-radius:2px;white-space:nowrap}
+#mentor .lessonGo{background:linear-gradient(#ffe2a3,#dc9d50);border-color:#ffd185;box-shadow:inset 0 0 0 2px #6139173d;color:#301c0f;font-weight:600}
+#mentor .lessonSkip{margin-right:auto;background:none;border:none;color:#b5c2cf;padding:0 .24em;font-size:.92em}
+#mentor.lessonNote{pointer-events:none;font-size:clamp(13px,1.6dvh,16px)}
+#mentor.lessonNote section{position:absolute;pointer-events:auto;width:min(92vw,23em);padding:.7em 1.05em .95em}
+#mentor.lessonNote section:after{content:"";position:absolute;left:var(--pointer);top:100%;width:12px;height:12px;transform:translate(-50%,-50%) rotate(45deg);border-right:1px solid #c29c60;border-bottom:1px solid #c29c60;background:#0b1321}
+#mentor.lessonNote section.below:after{top:0;transform:translate(-50%,-50%) rotate(225deg);background:#152132}
+#mentor.lessonNote header{gap:.46em;letter-spacing:0}
+#mentor.lessonNote header b{color:#ffdb98;font-size:1.08em}
+#mentor.lessonNote header :is(.tutorFace,.pic,.ic){height:2.05em;width:2.05em}
+#mentor.lessonNote header button{font-family:system-ui,sans-serif;font-size:.87em;margin:0 0 0 auto;font-weight:400}
+#mentor.lessonNote p{font-size:.95em;line-height:1.63;margin-top:.28em;color:#d7e1eb}
+#mentor.lessonNote .lessonButtons{margin-top:.58em;gap:.5em}
+#mentor.lessonNote .lessonButtons button{font-size:.92em;min-height:2.35em}
+#mentor .lessonRing,.lessonTarget{outline:2px solid #ffdc88!important;outline-offset:2px;box-shadow:0 0 15px #eebb65ab,inset 0 0 12px #fbaf3444!important}
+#mentor .lessonRing{position:absolute;pointer-events:none;border-radius:22%}
+body.motion #mentor .lessonRing{animation:lessonRing 1.6s ease-in-out infinite}
+@keyframes lessonRing{50%{outline-offset:5px;outline-color:#ffd07bb5}}
+#dialog .lessonCombat{display:flex;align-items:center;gap:.72em;margin:.65em 0 .18em;padding:.5em .55em .5em .8em;
+ color:#dce7f0;background:#19283b;border-left:2px solid #cc9a56;font-size:.88em;line-height:1.56}
+#dialog .lessonCombat b{flex:none;color:#ffd796;font-family:var(--serif);font-size:1.08em}
+#dialog .lessonCombat button{margin-left:auto;min-width:2.3em;padding:0;background:none;border:none;min-height:2.4em}
+@media(max-width:560px){
+ #mentor .routeBook{padding:1.2em}
+ #mentor .lessonRows>div{grid-template-columns:3.45em 1fr;column-gap:.88em;padding:.72em 0}
+ #mentor .lessonButtons{gap:.48em}
+ #mentor .lessonButtons button{padding:0 .77em}
+ #mentor .lessonSkip{padding:0!important}
+ #mentor.lessonNote section{width:min(93vw,25em)}
+}
+.battlePanel .costNote>span{display:inline-block;white-space:nowrap}
+@media(max-width:360px){
+ #dialog.battlePanel .combatFoot{gap:.36em}
+ #dialog.battlePanel .costNote{font-size:.85em}
+ #dialog.battlePanel .combatFoot .actions{gap:.38em}
+}
+@media(max-height:530px) and (orientation:landscape){
+ #mentor .routeBook{width:min(96vw,60em);padding:1em 1.25em}
+ #mentor .routeBook h2{font-size:1.44em;margin:.24em 0}
+ #mentor .lessonRows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75em;margin:.52em 0;border-top:1px solid #dcb47438}
+ #mentor .lessonRows>div{display:block;border:0;padding:.6em 0}
+ #mentor .lessonRows .tutorFace,#mentor .lessonRows :is(.pic,.ic){float:left;width:2.4em;height:2.4em;margin:.16em .6em .28em 0}
+ #mentor .lessonRows b{font-size:.96em}
+ #mentor .lessonRows p{font-size:.86em;line-height:1.5}
+ #mentor .lessonButtons{margin-top:.4em}
+}
+
+/* 非模态路标与战技操作说明 */
+#mentor.lessonNote section:after{display:none}
+#mentor.lessonNote section{padding:.64em .86em .74em}
+#mentor.lessonNote .lessonButtons{margin-top:.39em}
+#mentor.lessonNote .lessonButtons button{padding-inline:.84em}
+#mentor.lessonNote .lessonSkip{letter-spacing:0}
+#mentor.lessonNote p{font-size:1em}
+#mentor.lessonNote header b{letter-spacing:.015em}
+#mentor.lessonNote .lessonButtons button{min-height:2.42em}
+#dialog #howFight{font-size:.84em;border-radius:2px;min-width:0;min-height:2em;padding:.15em .66em;background:#101f31;color:#c4d6e7;border:1px solid #6a819855;letter-spacing:.05em}
+#dialog #howFight:is(:hover,[aria-expanded=true]){border-color:#e0ac65;color:#ffdc96}
+#dialog #battleGuide{border:1px solid #b8985c56;padding:.7em .88em;background:#172537;color:#d7e1ed;font-size:.9em;line-height:1.6;margin-bottom:.68em}
+#dialog #battleGuide b{color:#ffda94}
+#dialog #battleGuide p{margin:0}
+#dialog #battleGuide p+p{margin-top:.44em}
+#dialog.firstBout:has(#battleGuide:not([hidden])) .lessonCombat{display:none}
+#dialog.firstBout .casts .suggestCast{border-color:#79cebb;box-shadow:inset 0 -3px #87ddca78;background:linear-gradient(#111f31,#183235)}
+#dialog.firstBout .casts .suggestCast::before{content:'试试';position:absolute;right:.12em;top:.12em;color:#a2ebd9;background:#0c2628;padding:.12em .28em;font-size:.8em}
+#dialog.firstBout .casts button{position:relative}
+#dialog.firstBout .casts button small{color:#fed188}
+#dialog.firstBout .lessonCombat{margin-top:.36em}
+@media(max-height:620px),(max-width:460px){
+ #mentor.lessonNote section{width:min(89vw,24em);padding:.54em .86em .68em}
+ #mentor.lessonNote header :is(.tutorFace,.pic,.ic){height:1.72em;width:1.72em}
+ #mentor.lessonNote p{line-height:1.48}
+ #dialog.firstBout .casts .suggestCast::before{font-size:.72em;top:0;right:0}
+}
+@media(max-height:630px) and (orientation:portrait){
+ #dialog.firstBout .encounter{min-height:0;padding:.4em .65em}
+ #dialog.firstBout .encounter .pic{width:4.4em}
+ #dialog.firstBout .moveDesc{margin:.36em 0}
+ #dialog.firstBout .foeMove{margin:.35em 0}
+ #dialog.firstBout .chooseMove{padding-block:.32em}
+ #dialog.firstBout .casts button{padding-block:.32em}
+ #dialog.firstBout .casts .pic{width:2.32em}
+}
+#mentor .cueCopy,#mentor .bandClose{display:none}
+#mentor.lessonNote .cueBand{display:flex;align-items:center;gap:.3em;padding:.34em .48em;background:linear-gradient(100deg,#18283bf7,#0a1424f7)}
+#mentor.lessonNote .cueBand header,#mentor.lessonNote .cueBand p,#mentor.lessonNote .cueBand .lessonButtons button[data-lesson=hide]{display:none}
+#mentor.lessonNote .cueBand .cueCopy{display:block;order:1;font-size:.95em;flex:1;color:#ffe4ae;letter-spacing:.02em;text-align:center}
+#mentor.lessonNote .cueBand .lessonButtons{order:2;margin:0}
+#mentor.lessonNote .cueBand .lessonButtons button{min-height:2.2em;padding:0 .74em}
+#mentor.lessonNote .cueBand .bandClose{display:block;order:3;border:0;min-height:1.9em;min-width:1.95em;padding:0;font:1.24em/1 system-ui;background:transparent}

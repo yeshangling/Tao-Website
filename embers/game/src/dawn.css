@@ -1,0 +1,299 @@
+/* The tower uses the same ink, copper and vermilion as the opening. Keep
+   borders subordinate to the tile map. Only the chosen action gets full gold. */
+:root{
+ --ink:#080f1c;--paper:#eae9e3;--bright:#ffe4ac;--grey:#a6b4c7;--gold:#eac085;--rule:#bf9a5f41;
+ --dusk:linear-gradient(134deg,#142135f7 0%,#0c1626fa 48%,#0a1220fc 80%,#131e30f9);
+ --dial:linear-gradient(90deg,#e7b56c,transparent 95%);
+ --rise:url('../assets/rising.webp');--forge:url('../assets/foundry.webp');--vow:url('../assets/covenant.webp')
+}
+#shell .frame:not(.board){background:var(--dusk)}
+#shell .frame:not(.board):after,#shell .frame:not(.board):before{opacity:.42}
+#shell .board{border-color:#c3a16d;background:#07101e;box-shadow:0 6px 26px #01040aba,inset 0 0 0 3px #181e29,inset 0 0 0 4px #ac895e82}
+#shell .board:before,#shell .board:after{opacity:.94}
+#shell .brand b{filter:saturate(.83)}
+#shell .brand span{font-size:1em;font-weight:500;color:#f0d7aa}
+#shell .location{color:#ffedcd}
+#shell .location .fil{opacity:.65}
+#shell #floor em{color:var(--bright)}
+#shell #tools .tool{border-radius:50%;border-color:#d3b3784d;color:#efd7a6}
+#shell #tools .tool:hover{border-color:#edb968;background:#3f2a1c}
+#shell .portrait,#shell .chapter{overflow:hidden}
+#shell .chapter:before{background:linear-gradient(8deg,#091224 2%,#0c142ad6 28%,#0f152533 80%)}
+#shell .portrait:before{background:linear-gradient(8deg,#101a2b 1%,#09112090 18%,transparent 42%)}
+#shell .portrait:after,#shell .chapter:after{content:"";pointer-events:none;position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,#d6b28773,transparent)}
+#heroName b,#shell .chapter b{letter-spacing:.09em}
+#heroName em{font-size:1em;font-weight:500;letter-spacing:.08em}
+#shell .bar{border:0;box-shadow:0 1px #7690b437,inset 0 0 0 1px #192131;background:#040a13;border-radius:1px;padding:1px;overflow:hidden}
+#shell .bar i{height:100%;border-top:1px solid #ffffff54;box-shadow:none}
+#shell .bar.hp i{background:linear-gradient(to right,#992136,#d6463e 67%,#fb895c)}
+#shell .bar.xp i{background:linear-gradient(to right,#285180,#549fc7 56%,#9ae3ff)}
+#shell .pair strong,#shell .stat strong{font-variant-numeric:tabular-nums;color:#fff0d0;font-weight:600}
+#shell .stat span,.skillhead,#shell .bars .pair{color:#d1d9e6}
+#shell .stat .ic{filter:saturate(.78)}
+#shell #skills .skill .pic{border-radius:2px;filter:drop-shadow(0 1px 2px #040813)}
+#shell #skills .skill.active .pic{box-shadow:0 0 11px #f0ad4c24;background-color:#cc88351a;outline:1px solid #f0bb6d;outline-offset:2px}
+#shell #skills .skill.active span{color:#ffe0a7}
+#shell #skills .skill sub{color:#bfcddd}
+#shell #skills .skill:first-child sub{color:#8cd7b8}
+#shell .energy .on{background:#efb453;border-color:#ffdf99;box-shadow:none}
+#shell .chapter .sceneBadge{font-size:.76em;letter-spacing:0;border-radius:1px}
+#shell .kitSlot{border-color:transparent;background:linear-gradient(90deg,#9caeca11,transparent);border-radius:0}
+#shell .slot .kitArt .pic{background-color:transparent;box-shadow:none;border-color:transparent}
+#shell .slot .kitArt:after{display:none}
+#shell .kitSlot.rank-1 small{font-size:.82em;color:#8695ac}
+#shell .kitSlot:is(.rank1,.rank2){background:linear-gradient(90deg,rgba(var(--glow),.1),transparent)}
+#shell .kitSlot:hover,#shell .goal:not(:disabled):hover{background-color:#d4a05b10}
+#shell .goal .ic:last-child{opacity:.6}
+#shell .goal:first-of-type:not(.done) span{color:#fff2d6}
+#shell #dock{border-color:#a6875652;border-radius:1px;background:linear-gradient(0deg,#0c1524,#101b2c);box-shadow:0 3px 9px #01051077}
+#shell #dock button{color:#e3e3e1;border-color:#9da9bd2b}
+#shell #dock button:hover{background:linear-gradient(90deg,transparent,#f2a55319,transparent);color:#ffe2a5}
+#shell #dock button:first-child,#shell #dock button:nth-child(2){color:#f2dcb3}
+#shell #dock kbd{opacity:.82;background:none;color:#ced7e1}
+#shell #dock button:last-child{color:#f3c18b}
+#shell #base{color:#93a4bc}
+#shell #diary span{font-family:var(--serif);color:#dfd5c5;font-size:1.01em}
+#dialog.frame:not(.town):not(.duelWindow){background:var(--dusk);border-color:#af8a57;box-shadow:0 18px 70px #000a,0 0 0 3px #050b12a6,inset 0 0 0 3px #0e1829,inset 0 0 0 4px #b9996245}
+#dialog .modalHead{border-bottom-color:#c19a5e38}
+#dialog .dismiss{border-radius:50%}
+#dialog .dismiss:hover{background:#593a2452}
+#dialog:not(.town,.npcWindow,.duelWindow,.battlePanel) .modalHead h2{color:#ffe2ac;letter-spacing:.14em}
+#dialog:not(.town,.npcWindow,.battlePanel) .content .actions .primary{background:linear-gradient(#ffe2a3,#dfaa62);border-color:#f2c87c;color:#2b1a10;letter-spacing:.06em}
+#dialog .content .actions button:not(.primary,.danger,.lit){background:linear-gradient(#222f43,#112034);border-color:#526378;color:#dae2ee}
+#dialog .content .tabs button:not(.active){border-color:#41536d;color:#c2cfe0;background:#112034}
+#dialog .content .actions button,#dialog .content .tabs button{border-radius:2px}
+#dialog .content :is(.hint,.pane,.prose,.row small){text-wrap:pretty}
+#dialog .content .prose{font-size:1.18em;line-height:1.93;padding:.2em .4em}
+#dialog .content h3{color:#eed09b;letter-spacing:.08em}
+#dialog .content .tag{border-color:#c49c663f;color:#e8c58e}
+#dialog .content .compare{margin-top:.9em}
+#dialog .content .compare summary{color:#c6cbdc;cursor:pointer}
+#dialog .content .compare summary:hover{color:#ffdc8f}
+#dialog .content .compare table{font-variant-numeric:tabular-nums}
+@media(min-width:961px){
+ #shell .portrait{height:31.2%;background-position:50% 25%}
+ #shell #stats{justify-content:space-evenly}
+ #shell .bars .pair{margin:.52em 0 .42em}
+ #shell .bar.hp{height:.69em}#shell .bar.xp{height:.4em}
+ #shell #tasks h3,#shell #loadout h3,#shell #diary h3{letter-spacing:.08em}
+ #shell #skills .skillbar{gap:.38em}
+ #shell #skills .skill{justify-content:stretch;gap:.24em .16em}
+ #shell #skills .skill .pic{width:78%}
+ #shell #skills .skill span{text-align:right;line-height:1.5}
+ #shell #skills .skill sub{text-align:left;font-size:.73em}
+ #shell #diary span{line-height:1.55;min-height:3.15em}
+ #shell .chapter small{font-weight:400;color:#f4d4a4}
+ #shell .goal{white-space:nowrap;font-size:.99em}
+}
+@media(max-width:960px){
+ #mobileActions button{font-size:.98em}
+ #shell #skills .skill:not(.active) .pic{background-color:transparent;border-color:transparent;box-shadow:none}
+ #shell .brand b{width:2.18em}
+ #shell #dock .ic{height:1.35em}
+ #shell .bar i{border-top:0}
+}
+@media(max-width:360px){
+ #shell #skills .skill sub{font-size:.72em}
+ #shell #skills .skill span{font-size:.86em}
+ #shell #skills .skill .pic{width:min(8vw,29px)}
+}
+body:not(.motion) #dialog,body.haste #dialog,.haste .kitArt:after,.haste .flare-grain{animation:none}
+body.showingFilm .flare-prize,.haste .flare-aura,.haste .flare-grain{display:none}
+.flare-prize .flare-copy b{letter-spacing:.035em}
+.flare-prize .flare-star{opacity:.4}
+.flare-prize .flare-dial{opacity:.65}
+.flare-prize .flare-band{background:linear-gradient(115deg,#d2b08177,var(--flare-light),#d4ad7288)}
+.flare-prize .flare-band:after{opacity:.25}
+.flare-prize .flare-band:before{background:linear-gradient(106deg,#17293f 3%,#0b1423fa 36%,#101825ed)}
+.flare-prize .flare-core .pic{outline:none}
+.flare-prize:is(.flare-unlock,.flare-gift){--flare-ink:234,181,102;--flare-light:#ffdfa6}
+/* The level and bell have full-bleed headers; text remains HTML at every scale. */
+#dialog:is(.awakening,.covenant){width:min(900px,100%);font-size:clamp(14px,min(1.36vw,2dvh),18px)}
+#dialog:is(.awakening,.covenant) .modalHead{padding:0;margin:5px 5px 0;border:0}
+#dialog .dawnBanner{isolation:isolate;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;overflow:hidden;min-height:clamp(96px,19dvh,172px);padding:.6em 1.34em;gap:.42em;text-align:left;color:#fff1d2;line-height:1.32;letter-spacing:.13em;box-shadow:inset 0 -1px #c9955347;text-shadow:0 2px 6px #080811}
+.dawnBanner.rise{background:linear-gradient(90deg,#080e19ed,transparent 85%),var(--rise) 50% 34%/cover}
+.dawnBanner.vow{background:linear-gradient(90deg,#080e19f7,transparent 80%),var(--vow) center 42%/cover}
+.dawnBanner em{font:normal 1.11em/1 Georgia;color:#ffcd80;letter-spacing:.055em}
+.dawnBanner small{color:#ffdc98;font:500 .66em/1.55 'Microsoft YaHei',sans-serif;letter-spacing:.02em}
+.dawnBanner:after{content:"";position:absolute;inset:0;background:linear-gradient(117deg,transparent 40%,#ffd47d40 54%,transparent 64%);opacity:0;pointer-events:none}
+.dawnBanner.newLight:after{animation:bronzePass .72s both ease-out}
+.sunPulse{position:absolute;pointer-events:none;color:var(--accent);top:-16%;right:14%;height:136%;aspect-ratio:1}
+.sunPulse svg{width:100%}
+@keyframes bronzePass{0%{transform:translateX(-70%);opacity:0}30%{opacity:1}100%{transform:translateX(45%);opacity:0}}
+#dialog.awakening .content>h3:first-child{margin:.1em auto 1em;justify-content:center;font-weight:500;font-size:1.08em;color:#f7deaf}
+#dialog.awakening .content>h3:before,#dialog.awakening .content>h3:after{content:"";height:1px;width:4em;background:var(--dial)}
+#dialog.awakening .content>h3:before{transform:rotate(180deg)}
+.giftChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.95em}
+#dialog .content button.giftPick,#dialog .content .kitPath,#dialog .content .imprint{
+ background:radial-gradient(ellipse 82% 55% at 50% 24%,color-mix(in srgb,var(--gem) 14%,transparent),transparent),linear-gradient(155deg,#182438,#0c1524 76%);
+ border:1px solid color-mix(in srgb,var(--gem) 41%,#152338);border-radius:2px;position:relative;isolation:isolate
+}
+#dialog .content button.giftPick{flex-direction:column;justify-content:flex-start;white-space:normal;padding:.72em 1.02em .95em;gap:.64em;min-width:0}
+#dialog .content .imprint{--gem:var(--tint)}
+#dialog .content .kitPath{--gem:var(--metal)}
+#dialog .content .imprint .pic,.motion .kitArt:is(.rank1,.rank2):after{animation:none;box-shadow:none}
+#dialog .content button:is(.giftPick,.kitPath,.imprint):not(:disabled):is(:hover,:focus-visible){
+ background:radial-gradient(ellipse 90% 63% at 50% 24%,color-mix(in srgb,var(--gem) 23%,transparent),transparent),linear-gradient(160deg,#1b273c,#101a2a 78%)!important;
+ border-color:var(--gem)!important;color:#fff4dd!important
+}
+.giftTop{display:flex;align-items:center;justify-content:space-between;width:100%;font-size:.9em;letter-spacing:.1em;color:var(--gem)}
+.giftTop kbd{padding:.23em .5em;color:var(--gem);font-size:.95em}
+.giftSigil,.branches .kitPath .kitArt{width:clamp(80px,13dvh,127px);aspect-ratio:1;position:relative;isolation:isolate;display:grid;place-items:center}
+.giftSigil svg{position:absolute;inset:0;width:100%;height:100%;color:var(--gem);opacity:.44;z-index:-1}
+.giftSigil .pic{width:67%;filter:drop-shadow(0 3px 4px #0009)}
+.giftPick b,.branches .kitPath strong{font:700 1.31em/1.4 var(--serif);color:var(--gem);letter-spacing:.06em}
+.giftEffect{font-size:.96em;line-height:1.62;text-wrap:pretty;color:#edf1fa}
+#dialog .giftPick .linkOn{padding:.46em 0 0;font-size:.87em;color:#b0e7d2}
+.giftLearn,.branches .kitAction{width:100%;padding:.65em 0 .17em;margin-top:auto;border-top:1px solid color-mix(in srgb,var(--gem) 21%,transparent);color:#f6d5a1;font-size:.93em}
+.giftLearn:before{content:"";display:inline-block;width:.35em;height:.35em;background:var(--gem);transform:rotate(45deg);margin:0 .73em .2em 0}
+.giftPick.harmonize .giftLearn{color:#aff4c3}
+#dialog.covenant .content>.hint:first-child{color:#e2d9c7;margin:.05em 0 1em;text-align:center}
+#dialog.covenant .imprint strong{background:transparent;border:0;border-top:1px solid color-mix(in srgb,var(--tint) 31%,transparent);font-weight:500;padding:.66em 0 0}
+#dialog.covenant .imprint .pic{width:min(6em,12dvh)}
+#dialog.covenant .imprint b{font:700 1.3em/1.35 var(--serif)}
+#dialog .kitCard:not(.active){background:radial-gradient(ellipse at 10% 0,rgba(var(--glow),.11),transparent 57%),linear-gradient(120deg,#17243a,#0c1523);border-radius:2px}
+#dialog .kitFace .kitArt .pic,#dialog .kitPath .pic{border:0;box-shadow:none;background-color:transparent;filter:drop-shadow(0 2px 5px #030609)}
+#dialog .kitCard .kitAction{color:#f4cf96;font-weight:500}
+#dialog .kitTrack i{height:4px;box-shadow:none}
+#dialog .kitTrack i.built{background:linear-gradient(90deg,var(--metal),color-mix(in srgb,var(--metal) 66%,#fff))}
+#dialog.branches .kitPath{overflow:hidden}
+#dialog.branches .kitPath .kitArt .pic{width:81%;outline:none}
+#dialog.branches .kitPath .kitArt:before{content:"";position:absolute;inset:4%;border:1px solid rgba(var(--glow),.42);border-radius:50%;background:radial-gradient(ellipse at center,rgba(var(--glow),.22),transparent 69%)}
+#dialog.branches .kitUlt,#dialog.branches .kitPass{font-size:.95em}
+#dialog.branches .kitStats{color:#d5dfe8;line-height:1.6}
+#dialog.branches .kitPath small{color:#c9d3e2}
+@media(max-width:680px),(max-height:480px){
+ #dialog:is(.awakening,.covenant){font-size:clamp(12px,3.48vw,15px)}
+ #dialog .dawnBanner{padding:.55em .8em;font-size:.91em;letter-spacing:.06em;min-height:clamp(68px,13dvh,108px)}
+ #dialog .dawnBanner small{font-size:.69em}
+ #dialog .dawnBanner:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#060e1b7d,transparent);z-index:-1}
+ .giftChoices{grid-template-columns:1fr;gap:.65em}
+ #dialog .content button.giftPick{display:grid;grid-template-columns:4.15em 1fr auto;grid-template-rows:auto auto;align-items:center;text-align:left;gap:.34em .7em;padding:.92em .72em}
+ .giftPick b{grid-area:1/2;font-size:1.15em}
+ .giftTop{grid-area:1/3;justify-content:end}
+ .giftTop kbd{display:none}
+ .giftSigil{grid-area:1/1/4/2;width:4.2em}
+ .giftLearn{grid-area:3/2/4/-1;border:0;margin:0;padding:0;font-size:.84em}
+ .giftEffect,.giftPick .linkOn{grid-column:2/-1}
+ #dialog .giftPick .linkOn{grid-row:4;margin-top:0}
+ #dialog .kitPath .kitArt{width:3.8em}
+ #dialog .kitPath strong{font-size:1.09em;overflow-wrap:anywhere}
+ #dialog.branches .kitPath .kitAction{border:0;padding:0;white-space:nowrap;width:auto;font-weight:400}
+ #dialog.covenant .imprint .pic{width:3.5em}
+ #dialog.covenant .imprint b{font-size:1.08em}
+ #dialog.covenant .imprint strong{padding:.25em 0;border:0}
+ #dialog .content .prose{font-size:1.12em;line-height:1.82}
+}
+@media(max-height:490px) and (orientation:landscape){
+ #dialog:is(.awakening,.covenant) .modalHead{min-height:56px}
+ #dialog .dawnBanner{min-height:56px;padding:.28em .75em;gap:.1em}
+ #dialog:is(.awakening,.covenant) .content{padding-top:.54em}
+}
+
+/* Timed to Sound.play('temper'|'ascend'). Only the seal and the anvil flare;
+   the camera, background and input hitboxes stay fixed. */
+.smithLight{--strike:260ms;--hang:1480ms;--iron:#9bdfef;position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:27;background:#02081494;animation:veilIn .13s ease-out both,veilOut .29s var(--hang) ease-out forwards;font-size:clamp(14px,2.1dvh,21px)}
+.smithLight.finalSteel{--strike:360ms;--hang:1900ms;--iron:#ffcf74}
+.forgeSilk{width:min(100vw,920px);height:min(86dvh,570px);position:relative;isolation:isolate;text-align:center}
+.forgeSilk:before{content:"";position:absolute;inset:-5%;background:linear-gradient(0deg,#020919 5%,#090d1dc9 24%,#090d1d14 60%),var(--forge) center center/cover;mask-image:radial-gradient(ellipse closest-side at center,#000 55%,transparent 104%);z-index:-2}
+.ironSeal{width:min(43vw,36dvh,232px);aspect-ratio:1;position:absolute;left:50%;bottom:41%;transform:translateX(-50%);isolation:isolate}
+.ironSeal:before{content:"";position:absolute;inset:-2%;border-radius:50%;background:radial-gradient(ellipse,#fffce5 1%,#fbb44488 22%,transparent 66%);animation:smithFlare .56s var(--strike) both}
+.ironSeal:after{content:"";position:absolute;left:-45%;right:-45%;height:2px;top:76%;background:linear-gradient(90deg,transparent,#ffb63e,#fff9de,#ffb63e,transparent);animation:smithFlash .39s var(--strike) both}
+.ironSeal svg{position:absolute;inset:0;z-index:0;filter:drop-shadow(0 0 4px #211108ad);color:var(--iron);animation:sunWake .72s var(--strike) both cubic-bezier(.15,.75,.25,1)}
+.ironSeal span{display:grid;place-items:center;position:absolute;inset:18%;filter:drop-shadow(0 5px 7px #010512de)}
+.ironSeal .pic{width:100%;height:auto}
+.oldIron{animation:heatIron var(--strike) both cubic-bezier(.46,0,.84,.41)}
+.newIron{animation:coolIron .57s var(--strike) both}
+.smithSparks{position:absolute;top:76%;left:50%}
+.smithSparks i{position:absolute;display:block;background:#fff3ae;width:9px;height:2px;box-shadow:0 0 6px #fd9630;animation:flyOff .42s var(--strike) both cubic-bezier(.17,.71,.26,.96)}
+.ironWords{position:absolute;top:60%;left:0;width:100%;color:#ffe7b1;display:grid;gap:.32em;text-shadow:0 2px 8px #01030a,0 1px 2px #000;animation:ironName .32s calc(var(--strike) + 38ms) both}
+.ironWords span{font:600 .95em var(--serif);letter-spacing:.43em;color:var(--iron);text-indent:.43em}
+.ironWords b{font:700 clamp(26px,4.4dvh,52px) var(--serif);color:#fff3d4;letter-spacing:.18em;text-indent:.18em}
+.ironWords em{font-variant-numeric:tabular-nums;color:#ffcc7d}
+.ironWords small{color:#eef2f8;text-wrap:balance;max-width:84vw;justify-self:center}
+@keyframes veilIn{from{opacity:0}to{opacity:1}}
+@keyframes veilOut{from{opacity:1}to{opacity:0}}
+@keyframes heatIron{0%{transform:translateY(-7%) scale(.66)}65%{transform:translateY(-18%) scale(.85);filter:brightness(1.2)}100%{transform:translateY(39%) scale(.44);opacity:0;filter:brightness(2)}}
+@keyframes coolIron{0%{transform:translateY(33%) scale(.46);opacity:0}14%{filter:brightness(1.8);opacity:1}48%{transform:translateY(-7%) scale(1.15);filter:brightness(1.13)}70%{transform:translateY(2%) scale(.96)}100%{transform:none;opacity:1}}
+@keyframes smithFlash{0%{opacity:0;transform:scaleX(.09)}24%{opacity:1}100%{opacity:0;transform:scaleX(1.24)}}
+@keyframes smithFlare{0%{opacity:0;transform:translateY(27%) scale(.16)}25%{opacity:.87;transform:scale(1.25)}100%{opacity:0;transform:scale(1.36)}}
+@keyframes sunWake{from{opacity:0;transform:scale(.4) rotate(-72deg)}50%{opacity:.93}to{transform:none;opacity:.58}}
+@keyframes flyOff{0%{transform:rotate(var(--spin)) scale(.28);opacity:0}18%{opacity:1}to{transform:translate(var(--dx),var(--dy)) rotate(var(--spin)) scale(.3);opacity:0}}
+@keyframes ironName{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(max-height:480px){
+ .forgeSilk{height:100dvh}
+ .ironSeal{bottom:45%}
+ .ironWords{top:56%;gap:2px}
+}
+
+/* The four lights follow the pieces actually equipped. No waits or input
+   blockers are attached to the seal, including the compact announcement. */
+.smithLight.divineSteel{--strike:360ms;--hang:2700ms;--iron:#a4ffdc;background:#020e15b8}
+.smithLight.divineSteel.attuned .ironSeal,.smithLight.divineSteel.attuned .divineNotice>.pic{filter:hue-rotate(var(--steelHue))}
+.smithLight.divineSteel.attuned .divineCount,.smithLight.divineSteel.attuned .divineBonus.active strong{color:var(--iron)}
+.smithLight.divineSteel.attuned .divineCount .lit{background:var(--iron);box-shadow:0 0 .56em var(--iron)}
+.divineSteel .forgeSilk:after{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:radial-gradient(ellipse 40% 43% at 50% 39%,#4ad99d47,#09403640 44%,transparent),
+ radial-gradient(ellipse 46% 30% at 50% 75%,#061a1cdf,transparent);
+}
+.divineSteel .ironSeal:before{background:radial-gradient(ellipse,#fff6bb 2%,#94ffca91 23%,transparent 66%)}
+.divineSteel .ironSeal:after{background:linear-gradient(90deg,transparent,#72e7b2,#fff5bc,#72e7b2,transparent)}
+.divineSteel .ironSeal svg{filter:drop-shadow(0 0 5px #52ffcfa6);color:#ffe297}
+.divineSteel .smithSparks i:nth-child(odd){background:#d1ffdf;box-shadow:0 0 7px #53ffb1}
+.divineSteel .ironWords{top:59%;justify-items:center;gap:.26em}
+.divineSteel .ironWords b{font-size:clamp(24px,4.25dvh,45px);letter-spacing:.11em;text-indent:.11em}
+.divineCount{
+ display:flex;align-items:center;gap:.78em;font-size:.94em;font-weight:600;color:#c5ffdf;
+ font-variant-numeric:tabular-nums;letter-spacing:.06em;margin-top:.23em
+}
+.divineCount>div{display:flex;gap:.37em}
+.divineCount i{display:block;width:.62em;height:.62em;transform:rotate(45deg);border:1px solid #97b9ae;background:#122c2c}
+.divineCount i.lit{background:#94ffcb;border-color:#ecffe7;box-shadow:0 0 6px #44f49880}
+.divineCount i.lit:nth-child(even){background:#ffdd87;border-color:#fff4c6;box-shadow:0 0 7px #ffbd5677}
+.divineSteel .divineBonus{
+ line-height:1.54;max-width:min(90vw,36em);color:#dceee5;letter-spacing:.01em;font-size:.94em;
+ padding:.3em 1em;background:linear-gradient(90deg,transparent,#071e1fe6 12% 88%,transparent)
+}
+.divineBonus strong{display:inline-block;white-space:nowrap;color:#c5ffdf;font-weight:600}
+.divineBonus.active strong{color:#ffdf91;text-shadow:0 0 9px #fba94562}
+.divineSteel:not(.divineStill) .divineCount i.lit{animation:lightPiece .42s .62s ease-out both}
+.divineSteel:not(.divineStill) .divineBonus.active{animation:ironName .29s .77s ease-out both}
+@keyframes lightPiece{from{opacity:.23;transform:rotate(45deg) scale(.55)}60%{transform:rotate(45deg) scale(1.34)}to{opacity:1;transform:rotate(45deg)}}
+.smithLight.divineStill{
+ display:flex;justify-content:center;align-items:flex-start;background:none;animation:none;
+ padding:calc(env(safe-area-inset-top,0px) + 10px) .65em 0;font-size:clamp(13px,1.85dvh,16px)
+}
+.divineNotice{
+ width:min(100%,32em);display:grid;grid-template-columns:3.7em minmax(0,1fr);gap:.9em;
+ align-items:center;padding:.72em 1em;color:#ffefc7;background:linear-gradient(125deg,#123632,#091622 78%);
+ border:1px solid #cfb67c;box-shadow:0 7px 22px #01061496,inset 0 0 0 3px #081c20;border-radius:5px
+}
+.divineNotice>.pic{width:100%;height:auto;filter:drop-shadow(0 2px 6px #02150e)}
+.divineStill .ironWords{position:static;display:flex;align-items:baseline;justify-content:flex-start;flex-wrap:wrap;gap:.2em .6em;animation:none}
+.divineStill .ironWords span,.divineStill .ironWords b{letter-spacing:.05em;text-indent:0}
+.divineStill .ironWords b{font-size:1.2em}
+.divineStill .ironWords em{font-size:.96em}
+.divineStill .divineCount{width:100%;margin-top:.08em}
+.divineStill .divineBonus{padding:0;background:none;max-width:100%;text-wrap:pretty}
+@media(max-height:490px){
+ .divineSteel:not(.divineStill) .ironWords{top:53%;gap:1px;font-size:13px}
+ .divineSteel .ironSeal{bottom:48%}
+ .divineSteel .divineCount{margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .smithLight.divineSteel,.smithLight.divineSteel *,.smithLight.divineSteel :before,.smithLight.divineSteel :after{animation:none!important}
+ .divineSteel .oldIron,.divineSteel .smithSparks,.divineSteel .ironSeal:before,.divineSteel .ironSeal:after{display:none}
+}
+
+/* Tone the surrounding air and metal in the reflected colour of the floor. */
+body[data-realm="0"]{--local:#9adecf;--air:#12444b;--mote:#84ebee}
+body[data-realm="1"]{--local:#ffc692;--air:#612816;--mote:#ff9046}
+body[data-realm="2"]{--local:#dfd2ff;--air:#443574;--mote:#dbb5ff}
+body[data-realm] #night:after{background:radial-gradient(ellipse at center,#040918bd 22%,#080f20a6 68%,color-mix(in srgb,var(--air) 29%,#030614) 127%)}
+body[data-realm] #shell .board{border-color:color-mix(in srgb,var(--local) 50%,#a18153);box-shadow:0 0 24px color-mix(in srgb,var(--air) 38%,transparent),0 5px 21px #01040aa8,inset 0 0 0 3px #151c2b,inset 0 0 0 4px #99825e6b}
+body[data-realm] #shell #floor b{color:var(--local)}
+body[data-realm] #shell .chapter small{color:var(--local)}
+body[data-realm] #vfx i{background:var(--mote);box-shadow:0 0 6px 1px color-mix(in srgb,var(--mote) 43%,transparent)}
+@media(prefers-reduced-motion:reduce){body.motion #vfx{display:none}}
+

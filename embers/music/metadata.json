@@ -1,0 +1,38 @@
+[
+  {
+    "src": "music/01-window.mp3",
+    "name": "窗上的暗号",
+    "place": "标题画面",
+    "seconds": 42.28
+  },
+  {
+    "src": "music/02-well.mp3",
+    "name": "井底回声",
+    "place": "雾根地窖",
+    "seconds": 29.85
+  },
+  {
+    "src": "music/03-furnace.mp3",
+    "name": "十二号锅炉",
+    "place": "赤铜熔城",
+    "seconds": 38.2
+  },
+  {
+    "src": "music/04-feather.mp3",
+    "name": "羽毛的重量",
+    "place": "天穹王庭",
+    "seconds": 46.73
+  },
+  {
+    "src": "music/05-bell.mp3",
+    "name": "第三十响",
+    "place": "首领战",
+    "seconds": 36.64
+  },
+  {
+    "src": "music/06-firelight.mp3",
+    "name": "留一碗热汤",
+    "place": "余火营地",
+    "seconds": 45.46
+  }
+]

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>烬塔 · 长夜余火 | EMBERS</title>
+<meta name="description" content="长夜第七年，门外躺着一封妹妹的来信。披上红斗篷，敲响第一口镇魂钟。在线游玩《烬塔 · 长夜余火》，翻阅登塔手记，听游戏原声。">
+<meta name="theme-color" content="#0b1420">
+<meta property="og:type" content="website"><meta property="og:title" content="烬塔 · 长夜余火 | EMBERS"><meta property="og:description" content="哥哥，我在塔顶。上楼前记得敲钟。"><meta property="og:url" content="https://yeshangling.github.io/Tao-Website/embers/"><meta property="og:image" content="https://yeshangling.github.io/Tao-Website/embers/assets/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="icon" href="signet.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="game/assets/cover.webp" fetchpriority="high">
+<link rel="stylesheet" href="font.css">
+<link rel="stylesheet" href="main.css">
+<link rel="stylesheet" href="embers.css">
+<script src="core.js" defer></script><script src="archive.js" defer></script><script src="app.js" defer></script><script src="lib/qrcode.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#play">直接开始游戏</a>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden"><defs>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" stroke-width="4"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M9 18h12"/></symbol>
+<symbol id="i-slides" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="1.5"/><path d="M2 9h20M2 15h20M7 4v5m5-5v5m5-5v5M7 15v5m5-5v5m5-5v5"/></symbol>
+<symbol id="i-all" viewBox="0 0 24 24"><path d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6h1M4 12h1M4 18h1M9 6h12M9 12h12M9 18h12"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M5 5v14M19 5 9 12l10 7Z" fill="currentColor"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7Z" fill="currentColor"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17V5l12-2v13M9 8l12-2"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/><ellipse cx="18" cy="16" rx="3" ry="2.5"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+<symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+<symbol id="i-mouse" viewBox="0 0 24 32"><rect x="4" y="1" width="16" height="27" rx="8"/><path d="M12 7v5" stroke-width="2"/></symbol>
+<symbol id="i-page" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zm9 0v5h5M8 11h7m-7 4h7"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H3V8h18v9h-4m-10-4h10v8H7zM17 11h1"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 13l5 5 11-12"/></symbol>
+</defs></svg>
+
+<header id="topbar">
+ <div class="navwrap">
+  <a href="#home" class="brand" aria-label="烬塔首页"><img src="signet.svg" width="39" height="39" alt=""><span>烬塔</span></a>
+  <nav id="nav" aria-label="主导航">
+   <a class="current" href="#home">首页</a><a href="#boards">登塔手记</a><a href="guide.html" id="navscript">旅人指南</a><a href="#art">美术设定</a><a href="#sound">游戏原声</a><a href="#album">旧时回想</a>
+  </nav>
+  <div class="tools">
+   <button class="sound-switch" id="bg" aria-label="播放原声" aria-pressed="false" title="播放原声"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="bgtext">音乐</span></button>
+   <span class="rule"></span>
+   <button id="share" class="bare" aria-label="分享游戏" title="分享游戏"><svg class="icon"><use href="#i-share"/></svg></button>
+   <button id="menu" class="bare" aria-label="打开目录" aria-controls="nav" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
+  </div>
+ </div>
+</header>
+<main>
+ <section id="home" class="hero" aria-label="烬塔 · 长夜余火">
+  <div class="stage" aria-hidden="true">
+   <div class="backdrop active" data-scene="0"><img class="scape" src="game/assets/cover.webp" alt="" fetchpriority="high"></div>
+   <div class="backdrop" data-scene="1"></div><div class="backdrop" data-scene="2"></div><div class="backdrop" data-scene="3"></div>
+  </div>
+  <div class="wash"></div><canvas id="air" aria-hidden="true"></canvas>
+  <div class="intro">
+   <div class="kicker"><i></i>魔塔策略 RPG</div>
+   <h1 class="brush"><img src="game/assets/logo.webp" alt="烬塔" width="1040" height="520" fetchpriority="high"><span class="seal">长夜余火</span></h1>
+   <p class="english" lang="en">EMBERS OF THE LONG NIGHT</p>
+   <p class="logline">长夜第七年，门外躺着一封信。<br>“哥哥，我在塔顶。上楼前记得敲钟。<span class="end-quote">”</span></p>
+   <div class="cta">
+    <a id="play" href="game/index.html" class="watch"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><b>开始游戏</b><small>网页版</small></a>
+    <a href="film/play.mp4" id="film" class="storylink"><svg class="icon" aria-hidden="true"><use href="#i-slides"/></svg>实机演示</a>
+   </div>
+  </div>
+  <div class="hero-bottom">
+   <a href="#boards" class="scrollhint"><svg class="icon"><use href="#i-mouse"/></svg>向下探索</a>
+   <div class="switches">
+    <span id="where"><svg class="icon"><use href="#i-pin"/></svg><span>长夜余火</span></span>
+    <div id="scenes" aria-label="切换封面画面"></div>
+   </div>
+  </div>
+ </section>
+ <section id="boards" class="section boards">
+  <div class="wrapper">
+   <div class="heading"><div><div class="eyebrow" lang="en">FIELD NOTES</div><h2>登塔手记</h2></div>
+    <div class="heading-tools"><p>实机记录<span class="dot"></span>7 章<span class="dot"></span>14 篇</p><a href="guide.html" class="outline page-link"><svg class="icon"><use href="#i-page"/></svg>旅人指南</a><button class="outline" id="allshots"><svg class="icon"><use href="#i-all"/></svg>全部手记</button></div>
+   </div>
+   <div id="chapters" class="tabs" aria-label="章节"></div>
+   <div id="board">
+    <div class="still">
+     <button class="stillpic" id="stillpic" aria-label="放大实机画面"><img id="shot-img" loading="lazy" src="guide/01.webp" alt="余火营地"><span><svg class="icon"><use href="#i-expand"/></svg></span></button>
+     
+    </div>
+    <div class="script">
+     <div id="shotmeta" class="numbers"></div>
+     <h3 id="shotname" aria-live="polite"></h3>
+     <div id="shotcam"></div>
+     <p id="shotnote"></p>
+     <blockquote id="quote"></blockquote>
+     <a class="note-link" id="promptlink" href="guide.html#entry-01"><svg class="icon"><use href="#i-page"/></svg>读这一章</a>
+     <div class="shotactions"><a href="game/index.html" class="mini-play"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>进入游戏</a>
+      <div class="go"><button class="bare circ" id="sprev" aria-label="上一篇" title="上一篇"><svg class="icon"><use href="#i-prev"/></svg></button><button class="bare circ" id="snext" aria-label="下一篇" title="下一篇"><svg class="icon"><use href="#i-next"/></svg></button></div>
+     </div>
+    </div>
+   </div>
+   <div id="strip" aria-label="手记列表" tabindex="0"></div>
+  </div>
+ </section>
+ <section id="art" class="section art light">
+  <div class="wrapper">
+   <div class="heading"><div><div class="eyebrow" lang="en">ART COLLECTION</div><h2>美术设定</h2></div><p><span id="artcount"></span> 幅原画与图鉴，点开查看细节。</p></div>
+   <div class="tabs" id="categories" aria-label="美术分类"></div>
+   <div id="gallery"></div>
+  </div>
+ </section>
+ <section id="sound" class="section sound">
+  <div class="wrapper score in-range">
+   <div class="musicart" aria-hidden="true"><div class="disc"><div class="ring"></div><div class="vinyl"><span></span></div></div><div class="sleeve"><img src="signet.svg" alt=""><span>长夜余火</span><small>ORIGINAL SOUNDTRACK</small></div></div>
+   <div class="playlist">
+    <div class="eyebrow" lang="en">ORIGINAL SOUNDTRACK</div><h2>游戏原声</h2>
+    <div id="tracks" aria-label="原声曲目"></div>
+    <div class="audioctrl">
+      <button class="bare audioplay" aria-label="播放" id="audio-toggle"><svg class="icon"><use href="#i-play"/></svg></button>
+      <div class="bararea">
+       <div class="wave"><div id="bars"></div><input type="range" min="0" max="1000" step="1" id="scrub" value="0" aria-label="调整原声进度"></div>
+       <div class="numbers"><span id="heard">00:00</span><span id="trackname">窗上的暗号</span><span id="tracklen">00:31</span></div>
+      </div>
+    </div>
+    <audio id="music"  preload="none"></audio>
+   </div>
+  </div>
+ </section>
+ <section id="album" class="section album light">
+  <div class="wrapper">
+   <div class="album-head"><div class="eyebrow" lang="en">MEMORIES</div><h2>旧时回想</h2></div>
+   <div class="book">
+    <div class="folio">
+     <div class="folio-note"><img src="signet.svg" width="36" height="36" loading="lazy" alt=""><div class="leafno" id="pageno"></div>
+      <h3 id="pagename" aria-live="polite"></h3><p id="pagenote"></p>
+      <div id="choices"></div>
+     </div>
+     <div class="leaf">
+      <button class="photomat" id="leaf" aria-label="翻到下一张"><img id="snapshot" loading="lazy" src="game/assets/letter.webp" alt="阿翎的信"><i></i><i></i><i></i><i></i></button>
+      <div class="piclabel" id="pictag"></div>
+     </div>
+    </div>
+   </div>
+   <div id="albumtabs" aria-label="翻动回想录"></div><p class="trial">选一句试试。书里发生的事，不会记进你的存档。</p>
+  </div>
+ </section>
+</main>
+<footer><div class="wrapper"><a class="brand" href="#home"><img loading="lazy" src="signet.svg" width="36" height="36" alt="">烬塔</a>
+ <a href="game/index.html" class="mini-play"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>开始游戏</a><button id="footer-share">分享游戏</button><a href="#home">回到顶部</a>
+</div></footer>
+<dialog id="cinema" aria-label="观看游戏实机">
+ <div class="cinema-wrap">
+  <div class="topline"><div class="cinema-title"><img src="signet.svg" alt="">烬塔</div>
+  <div class="cinema-tools"><a href="game/index.html" class="mini-play"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>开始游戏</a><button class="bare circ close" aria-label="关闭视频"><svg class="icon"><use href="#i-close"/></svg></button></div></div>
+  <div class="screen">
+    <video id="movie" controls playsinline webkit-playsinline x5-playsinline preload="none" poster="film/poster.webp" src="film/play.mp4" aria-label="烬塔实机演示"></video>
+    <div id="buffer" hidden role="status"><i></i><span>正在载入视频</span></div>
+    <button id="touchplay" hidden><svg class="icon"><use href="#i-play"/></svg>轻触播放</button>
+    <div id="error" hidden role="alert"><p>视频暂时未能载入</p><button id="retry">重新播放</button><a id="direct" href="film/play.mp4">直接打开视频</a></div>
+  </div>
+  <div class="cinema-info"><span id="nowplaying"></span><small id="filmver"></small></div>
+  <div class="ctabs" id="chapternav"></div>
+ </div>
+</dialog>
+<dialog class="lightbox" id="lightbox" aria-label="画面详情">
+ <div class="topline"><span id="lbnum"></span><div class="cinema-tools"><button class="bare" id="zoom" aria-label="放大画面" title="放大画面"><svg class="icon"><use href="#i-zoom"/></svg></button><button class="bare circ close" aria-label="关闭画面"><svg class="icon"><use href="#i-close"/></svg></button></div></div>
+ <div id="viewer"><img id="fullimg" alt=""></div>
+ <div class="imgfoot">
+  <div class="imgtext"><h3 id="arttitle"></h3><p id="artnote"></p></div>
+  <div class="viewcontrols">
+   <a id="saveart" class="mini-play" download>保存原图</a>
+   <div class="go"><button class="bare circ" id="aprev" aria-label="上一张"><svg class="icon"><use href="#i-prev"/></svg></button><button class="bare circ" id="anext" aria-label="下一张"><svg class="icon"><use href="#i-next"/></svg></button></div>
+  </div>
+ </div>
+</dialog>
+<dialog id="indexdlg" aria-label="全部手记">
+ <div class="topline"><h3>全部手记</h3><button class="bare circ close" aria-label="关闭目录"><svg class="icon"><use href="#i-close"/></svg></button></div>
+ <input type="search" id="search" placeholder="输入关键词，如「飞羽」或「锻造」" aria-label="搜索手记">
+ <div id="matches"></div>
+</dialog>
+<dialog id="sharing" aria-label="分享《烬塔》">
+ <div class="topline"><h3>分享游戏</h3><button class="bare circ close" aria-label="关闭分享"><svg class="icon"><use href="#i-close"/></svg></button></div>
+ <div id="poster-actions">
+ <img id="shareimg" loading="lazy" src="assets/share.jpg" alt="日蚀下的阿翎和红披风骑士">
+ <div id="shareqr"></div><p id="sharelabel"></p><p id="wxtip" hidden></p>
+ <div class="shareline"><input type="text" readonly aria-label="游戏链接" id="shareurl"><button id="copy"><svg class="icon"><use href="#i-copy"/></svg><span>复制链接</span></button></div><button id="native" hidden>系统分享</button>
+ <button id="saveposter">查看海报</button><p role="status" id="copymsg"></p></div>
+ <div id="posterbox" hidden><img id="bigposter" loading="lazy" src="assets/poster.jpg" alt="烬塔游戏海报"><small>长按图片可保存海报</small>
+ <button id="poster-back">返回</button><a id="poster-download" href="assets/poster.jpg" download="烬塔_长夜余火.jpg">保存海报</a></div>
+</dialog>
+<div id="notice" role="status"></div>
+<noscript>可点击「开始游戏」进入游戏页面。游玩和浏览手记需启用 JavaScript。</noscript>
+</body></html>

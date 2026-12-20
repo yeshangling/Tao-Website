@@ -1,0 +1,166 @@
+/* 长街灯火。天空、屋檐和街边的修缮物与原本三个视差层一起移动。 */
+#village .streetMenus{position:absolute;inset:.62em .64em auto;display:flex;gap:.48em;z-index:5;pointer-events:none}
+#village .villageLink{position:relative;pointer-events:auto;background:#0a1525ed;color:#f6dfac;border:1px solid #ae9369b3;min-height:2.62em;font-size:.92em;gap:.46em;padding:.24em .83em;box-shadow:0 2px 9px #0309189c}
+#village .mailbox{margin-left:auto}
+#village .mailbox.hasLetter{background:linear-gradient(120deg,#793623,#432223);border-color:#f29f66;color:#ffeac4}
+#village .villageLink.doable{border-color:#ffcb76;color:#ffe9ae;background:#433222f0}
+#village .villageLink .ic{width:1.16em}
+#village .villageLink .sunDot{right:-.12em;top:-.19em}
+#village:is(.phase0,.phase1) .streetSky{filter:saturate(.68) brightness(.85)}
+#village.phase0 .facade{filter:brightness(.59) saturate(.58) drop-shadow(0 3px 6px #05091c)}
+#village.phase0 .streetRoad{filter:saturate(.62) brightness(.89)}
+#village.phase0 .porchLight,#village:is(.phase0,.phase1) .streetLamp:after,#village.phase0 .midge{display:none}
+#village:is(.phase0,.phase1) .streetLamp{filter:brightness(.33) saturate(.5)}
+#village:is(.phase4,.phase5,.phase6) .facade{filter:brightness(.99) saturate(1.07) drop-shadow(0 3px 5px #060817)}
+#village.phase6 .streetSky{filter:brightness(1.15) saturate(1.19)}
+#village.phase6 .streetRoad{filter:brightness(1.18)}
+.patchBoards,.patchBoards:after,.streetTable,.streetTable:before,.streetTable:after,.lampRow,.eaveBell,.festival,.festival:after{position:absolute;display:block;pointer-events:none}
+.patchBoards,.patchBoards:after{background:linear-gradient(#866245 9%,#684a36 10% 40%,#453225 41% 50%,#543b32 51%);height:calc(2.3 * var(--sv));box-shadow:0 1px 0 #261d1c,0 3px 6px #080c16}
+.patchBoards{width:24%;bottom:43%;left:14%;transform:rotate(23deg)}
+.patchBoards:after{content:'';inset:0;transform:rotate(-44deg) translateY(65%)}
+.lot1 .patchBoards,.lot3 .patchBoards,.lot5 .patchBoards{transform:rotate(-15deg);left:62%;bottom:42%}
+.streetTable{height:8%;width:24%;left:8%;bottom:24%;background:linear-gradient(#946142 18%,#44271e 20% 30%,transparent 31%),linear-gradient(90deg,transparent 10%,#5e3628 10% 21%,transparent 21% 80%,#4a2c23 81% 92%,transparent 93%);filter:drop-shadow(0 2px 1px #140e1c)}
+.streetTable:before{content:'';bottom:100%;width:47%;height:46%;left:27%;border-radius:6% 6% 47% 47%;background:linear-gradient(#ffdc83 8%,#ff9343 11%,#e7b783 24%,#856555 45%,#5f4237 84%,#efbf80 88%)}
+.streetTable:after{content:'';bottom:113%;height:100%;width:37%;left:32%;background:linear-gradient(95deg,transparent 30%,#fff7d6a1 31%,transparent 46% 58%,#fee8b7a1 60%,transparent 72%);mask:linear-gradient(transparent,#000)}
+.lampRow{bottom:24%;width:86%;height:45%;left:7%;background:radial-gradient(ellipse at 27% 63%,#ff9e3699,transparent 38%),radial-gradient(ellipse at 78% 54%,#ffe2898a,transparent 32%);mix-blend-mode:screen}
+.eaveBell{left:19%;top:36%;width:4.6%;height:8.4%;transform-origin:top center;clip-path:polygon(44% 0,57% 0,57% 38%,85% 47%,92% 65%,100% 74%,56% 74%,64% 100%,37% 100%,44% 76%,0 75%,9% 63%,16% 45%,44% 38%);background:linear-gradient(90deg,#754232,#ffed9c 40%,#cb882c 63%,#ff9d4d 80%)}
+.motion .eaveBell{animation:eave 5.4s var(--delay) infinite ease-in-out alternate}
+@keyframes eave{0%,48%,100%{transform:rotate(-5deg)}35%,88%{transform:rotate(13deg)}}
+.festival{left:-4%;width:106%;top:4%;height:18%;border-bottom:calc(.43 * var(--sv)) solid #ae7545;border-radius:50%;filter:drop-shadow(0 0 calc(1.1 * var(--sv)) #ff743987)}
+.festival:after{content:'';width:100%;height:81%;left:0;bottom:-41%;background:radial-gradient(ellipse at center,#fff7a7 7%,#ffc253 18%,#f9753b 26%,#ad3e23 34%,transparent 37%) 0 0/20% 95% repeat-x;clip-path:polygon(0 0,100% 0,100% 90%,50% 100%,0 90%)}
+#village button.localNeighbor{position:absolute;right:12%;width:24%;height:18%;bottom:28%;display:block;min-height:0;padding:0;background:transparent!important;border:0!important;pointer-events:auto;touch-action:none}
+.returner{display:block;width:100%;height:100%;filter:drop-shadow(0 3px 3px #040a17a1)}
+.localNeighbor .returner{transform:scaleX(-1);transform-origin:center bottom}
+.localNeighbor span{opacity:0;position:absolute;bottom:97%;left:50%;transform:translateX(-50%);background:#0c172bea;border:1px solid #947950;padding:.12em .52em;font-size:.85em;color:#ffe3a3}
+.localNeighbor:is(:hover,:focus-visible) span{opacity:1}
+.localNeighbor:is(:hover,:focus-visible) .returner{filter:drop-shadow(0 0 3px #f8b86c)}
+.motion .localNeighbor .returner{animation:visitor 3.6s var(--delay) infinite ease-in-out}
+@keyframes visitor{50%{transform:scale(-1,.965)}}
+/* 长街纪事 */
+.buildBio{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.buildBio .returner,.streetDiorama{width:100%;height:49%;max-height:18em;mask-image:linear-gradient(#000 86%,transparent)}
+.streetDiorama{position:relative;background:linear-gradient(#1119281a,transparent),url('../assets/streetSky.webp') 48% 53%/cover}
+.streetDiorama:before,.streetDiorama:after{content:'';position:absolute;bottom:22%;height:60%;width:100%}
+.streetDiorama:before{background:url('../assets/streetBuildings.webp') 100% 0/300% 200% no-repeat}
+.streetDiorama:after{bottom:4%;left:-39%;background:url('../assets/streetLamp.webp') center/contain no-repeat}
+.buildBio>div{padding:1.15em}
+.buildBio b{display:block;font:700 1.7em var(--call);letter-spacing:.11em;color:#ffe1a3;margin:.34em 0}
+.buildBio p,.errand p,.stampCopy p,.postLetter p{font:1.09em/1.82 var(--serif);color:#e9dcca;white-space:pre-line}
+.projectCard{padding:1.26em 1.45em;background:linear-gradient(126deg,#64442e45,#301f171f),#131c2b;border:1px solid #b78a52b3;box-shadow:inset 0 0 0 4px #100b1144}
+.projectCard h3{margin:.12em 0 .52em;color:#ffe2a1;font-size:1.4em}
+.projectCard>button.primary{width:100%}
+.projectCard>button.primary:disabled{background:#101929;color:#c7d3e2;border:1px solid #746347;opacity:.83}
+.materialGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.82em;margin:1em 0}
+.materialGrid>div{color:#bac9d8;font-size:.94em;--mat:#fdb276}
+.materialGrid .stock1{--mat:#98dcfa}
+.materialGrid .stock2{--mat:#deb0fd}
+.materialGrid .ic{margin-right:.37em;color:var(--mat);width:1.15em}
+.materialGrid strong{font:700 1.58em Georgia;color:var(--mat)}
+.materialGrid .bar{height:4px;background:#060d18}
+#campList .materialGrid .bar i{background:var(--mat)}
+.projectTrail>div{position:relative;padding:.5em 0 .6em 1.34em;margin-left:.47em;border-left:1px solid #4e5264;color:#b7c3d4}
+.projectTrail>div:before{content:'';position:absolute;left:-.34em;top:1.04em;rotate:45deg;width:.52em;height:.52em;background:#152038;border:1px solid #788ca4}
+.projectTrail>div.done{color:#ffe0a3;border-color:#ab8453}
+.projectTrail>div.done:before{background:#ffce7a;border-color:#ffe7a4;box-shadow:0 0 8px #ff9b45}
+.localBio,.errand,.suitBook{border:1px solid #3c4b62;background:#142035;padding:.85em 1.06em;margin:.62em 0}
+.localBio{display:flex;align-items:center;gap:1.2em}
+.localBio.home{background:linear-gradient(115deg,#82512131,#162137);border-color:#886b47}
+.localBio.home b{color:#ffe1ad}
+.localBio .returner{width:4.2em;height:4.5em;flex:none}
+.localBio:not(.home) .returner{filter:saturate(.14) brightness(.51)}
+.bioActions{display:flex;justify-content:center;gap:.5em}
+.bioActions button{flex:1;min-width:0}
+.errand.ready{border-color:#e8be7b;background:linear-gradient(110deg,#59402b91,#31281e46)}
+.jobTitle,.postOffice,.stampArt{display:flex;gap:.84em;align-items:center;justify-content:space-between}
+.jobTitle>span{flex:1}
+.jobTitle b{font:700 1.25em/1.8 var(--serif);color:#ffe0aa}
+.jobTitle i.campFace{width:3.58em;mask-image:none;border-radius:2px}
+.errand p{margin:.56em 0}
+.errand .jobGift{color:#f1c88f}
+.postOffice>span{color:#f0d296}
+.postOffice .ic{margin-right:.44em}
+.content .postLetter{padding:0;border-color:#47546c;border-left-color:#8094a7;background:#131f32}
+.content .postLetter.unopened{border-color:#947548a6;border-left-color:#ffbd69;background:linear-gradient(108deg,#77512d33,#57372718)}
+.content button.openMail{display:flex;align-items:center;justify-content:space-between;gap:.46em;width:100%;background:none;border:1px solid transparent;text-align:left;white-space:normal;padding:.62em 1em}
+.openMail span:last-child{flex:none;color:#b7c4d4}
+.postLetter.unopened .openMail span:last-child{color:#ffc775}
+.openMail small{float:none}
+.openMail b{font-size:1.14em}
+.postLetter p,.writeBack,.postLetter>.hint{padding:0 1em 1em;margin:.14em 0}
+.writeBack{font-size:.94em;color:#f2d7ab}
+.writeBack>div,.stampCopy>div{display:flex;margin-top:.52em;gap:.46em}
+.writeBack button,.stampCopy button{flex:1}
+.stampGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.84em}
+.stampCard{display:flex;flex-direction:column;background:#1a2335;border:1px solid #554c40}
+.stampCard.marked{border-color:#ffca72;box-shadow:0 0 .75em #ffc16924}
+.stampArt{position:relative;isolation:isolate;min-height:7em;padding:.76em 1em;align-items:end;background:#1b2331}
+.stampArt:before{content:'';position:absolute;inset:0;background:linear-gradient(transparent,#0a1225cf 88%),var(--stamp) 50% 50%/cover;z-index:-1}
+.stamp0{--stamp:url('../assets/end0.webp')}
+.stamp1{--stamp:url('../assets/end1.webp')}
+.stamp2{--stamp:url('../assets/end2.webp')}
+.stamp3{--stamp:url('../assets/end3.webp')}
+.stampCard:not(.signed) .stampArt:before{filter:grayscale(.93);opacity:.46}
+.stampArt b{color:#ffe6ad;font:700 1.12em var(--serif)}
+.stampArt .tag{background:#09182e96}
+.stampCopy{display:flex;flex-direction:column;flex:1;padding:.74em .98em 1em}
+.stampCopy p{margin:.2em 0 .4em}
+.stampCopy small{margin-bottom:.57em}
+.stampCopy strong{font-size:.89em;font-weight:400;color:#f4ce8e;margin-bottom:.62em}
+.stampCopy>div{margin-top:auto}
+.content .campRetire{display:flex;flex-direction:column;gap:0;padding:.37em .22em}
+.campRetire small{line-height:1.46;color:#95deef}
+.cashTraining{display:flex;align-items:center;justify-content:space-between;gap:.75em;color:#9ae4ff;padding:.7em .86em;background:#22547551;border:1px solid #72caee7a;margin-bottom:.8em}
+.cashTraining b{color:#ffe2a3}
+.divineEntry{padding:.74em .95em;background:#11282e}
+.divineEntry button{float:right}
+.suitBook{background:linear-gradient(116deg,color-mix(in srgb,var(--dye) 12%,#0c1321),#101929);border-color:color-mix(in srgb,var(--dye) 36%,transparent)}
+.suitBook>b{font-size:1.12em;color:var(--dye)}
+.suitBook .on{color:var(--dye)}
+.suitSlots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:.7em 0;font-size:.92em;gap:.38em}
+.suitSlots .pic{display:block;width:3em;margin:auto;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--dye) 45%,transparent))}
+.suitSlots span{text-align:center}
+@media(max-width:790px){
+ .buildBio{display:flex;flex-direction:row;min-height:8.3em;text-align:left}
+ .streetDiorama,.buildBio .returner{width:31%;height:8.7em;flex:none;mask-image:linear-gradient(90deg,black 82%,transparent)}
+ .buildBio>div{padding:.58em .78em}
+ .buildBio b{font-size:1.28em;letter-spacing:.08em;margin:.17em 0}
+ .buildBio p{font-size:1em;line-height:1.57;margin:.28em 0}
+ .content .bioActions{justify-content:flex-start}
+ .content .bioActions button{flex:none}
+ .content .civicNav{display:flex;padding:.48em}
+ .civicNav button{width:auto;height:auto}
+ .content .civicNav button:first-child{flex:1;flex-direction:row}
+ #village .villageLink{min-height:2.75em;font-size:.94em;gap:.32em;padding:.21em .67em}
+ #village .streetMenus{gap:.33em}
+ .content .campRetire{padding:.38em .16em!important}
+}
+@media(max-width:570px){
+ .cashTraining,.writeBack>div{align-items:stretch;flex-direction:column}
+ .stampGrid{grid-template-columns:minmax(0,1fr)}
+ .stampArt{min-height:8.7em}
+ .projectCard{padding:.91em .98em}
+ .materialGrid{gap:.72em}
+ .jobTitle i.campFace{width:3.26em}
+ .errand,.suitBook{padding:.72em .89em}
+ .jobTitle{gap:.62em}
+ .suitSlots{font-size:.86em}
+ .cashTraining small{line-height:1.5}
+ .content .openMail,.content .openMail span:last-child{font-size:.96em}
+ .town .campRetire small{font-size:.86em}
+}
+@media(max-width:360px){
+ #village .streetMenus{inset:.48em .43em auto}
+ #village .villageLink{font-size:.88em}
+ .town .campRetire small{white-space:normal}
+ .suitSlots{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-height:520px) and (orientation:landscape),(max-width:790px) and (max-height:740px) and (orientation:landscape){
+ .buildBio{display:block;text-align:center}
+ .streetDiorama,.buildBio .returner{width:100%;height:8em}
+ .bioActions{flex-wrap:wrap;justify-content:center}
+ #village .villageLink{min-height:2.55em;font-size:.9em}
+ .town .townReturn small{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .motion .localNeighbor .returner,.motion .eaveBell{animation:none}
+}

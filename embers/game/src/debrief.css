@@ -1,0 +1,85 @@
+/* 远征战报。访客、印记与装备弹窗不共享此处的行列布局。 */
+.debrief,.dbEmpty{font-variant-numeric:tabular-nums;line-height:1.45;color:#e2e8f3}
+.debrief h3{display:flex;align-items:center;gap:.62em;margin:1em 0 .55em;font-size:1.03em}
+.debrief h3::before{content:"";width:.36em;height:.36em;transform:rotate(45deg);background:var(--gold);box-shadow:0 0 .5em #f2b65160}
+.debrief h3::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--rule),transparent)}
+.debrief h3 span{font:normal .82em/1.1 sans-serif;color:#b4bfd2}
+.debrief small{display:block;font-size:.86em;line-height:1.52;margin:0;color:#b6c3d6}
+.dbEmpty{display:grid;justify-items:center;text-align:center;padding:2.2em .9em;gap:.75em}
+.dbEmpty .pic{width:4.6em;filter:drop-shadow(0 .35em .5em #070b14)}
+.dbEmpty strong{font:bold 1.25em/1.4 var(--serif);color:var(--gold)}
+.dbNote,.dbOffset,.dbNone{font-size:.86em;line-height:1.6;color:#aebcd0}
+.dbNote{margin-top:1em}
+.dbOffset{border-left:2px solid #b99257;padding-left:.67em;margin-bottom:.85em;color:#dcc08c}
+.dbTotal,.dbSkills,.dbValues{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.dbTotal{padding:.8em .35em;background:linear-gradient(100deg,#25344a94,#18233666);border:1px solid #a4b1ce38;border-radius:3px;text-align:center}
+.dbTotal>span+span{border-left:1px solid #9aaec331}
+.dbTotal b{display:block;font-size:1.45em;line-height:1.28;color:var(--bright)}
+.dbGood,.dbTotal .dbGood b{color:#81dbc9}
+.dbLoss,.dbTotal .dbLoss b{color:#ffae92}
+.dbHeal,.dbTotal .dbHeal b{color:#a3dba0}
+.dbAreas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.66em}
+.dbZone{display:flex;flex-direction:column;min-width:0;border:1px solid #899ab447;background:#0b14228c;border-radius:3px;overflow:hidden}
+.dbVista{display:flex;align-items:end;justify-content:space-between;gap:.24em;padding:.6em .72em;min-height:4.4em;background:linear-gradient(0deg,#060d1bf5,#0b102363 75%),var(--zone) center 55%/cover;text-shadow:0 1px 4px #010514}
+.dbVista strong{font:bold 1.09em/1.4 var(--serif);letter-spacing:.06em;color:#fae4bf}
+.dbVista small{color:#d1dae4}
+.dbValues{align-items:center;flex:1;padding:.6em .35em;text-align:center}
+.dbValues b{display:block;margin-top:.15em;font-size:.99em;font-weight:500}
+.dbValues .dbNone{grid-column:1/-1;padding:.54em 0}
+.dbQuiet .dbVista{filter:saturate(.38);opacity:.7}
+.dbAverage{display:flex;justify-content:space-between;color:#b8c6dc;font-size:.8em;padding:.46em .76em .6em;border-top:1px solid #8e9db026}
+.dbTrack{display:block;background:#384359;height:3px;overflow:hidden}
+.dbTrack i{display:block;height:100%;background:var(--tint,#77c9be)}
+.dbSkills{gap:.92em}
+.dbSkill{display:flex;gap:.6em;align-items:center}
+.dbSkill .pic{width:2.45em;border:1px solid #8392ab72;border-radius:3px}
+.dbSkill>div{flex:1}
+.dbSkill>div>span:first-child{display:flex;justify-content:space-between;font-size:.95em}
+.dbSkill b{color:var(--tint);font-weight:600}
+.dbSkill .dbTrack{margin-top:.38em;height:4px;border-radius:1px}
+.dbMove0{--tint:#f1d79f}
+.dbMove1{--tint:#ff9d7c}
+.dbMove2{--tint:#85d9fe}
+.dbMove3{--tint:#c8a1ff}
+.dbBosses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.44em .65em}
+.dbBoss{display:flex;align-items:center;gap:.58em;min-width:0;padding:.55em .58em;border:1px solid #9fabbb2e;border-radius:3px;background:linear-gradient(110deg,#2434488c,#111929)}
+.dbBoss .pic{width:2.82em;filter:drop-shadow(0 2px 3px #060917)}
+.dbBossName{display:flex;align-items:baseline;gap:.46em}
+.dbBossName span{font-size:.82em;color:#afbfd6;white-space:nowrap}
+.dbBossName strong{font:bold 1em/1.55 var(--serif);color:#f4dfba}
+.dbEclipse{font-size:.76em;color:#ffa1a0}
+.dbBoss small{font-size:.78em}
+.dbDuel{text-align:right;margin-left:auto;white-space:nowrap}
+.dbDuel b{font-size:.93em;font-weight:500}
+@media(max-width:760px){
+  .dbAreas,.dbBosses{grid-template-columns:1fr;gap:.43em}
+  .dbZone{display:grid;grid-template-columns:31% minmax(0,1fr);grid-template-rows:1fr auto auto}
+  .dbVista{grid-area:1/1/4/2;flex-direction:column;align-items:flex-start;justify-content:center;gap:.13em;padding:.62em}
+  .dbValues{padding:.33em .14em}
+  .dbValues b{margin-top:0}
+  .dbAverage{padding:.24em .72em}
+  .dbQuiet .dbVista{min-height:3.6em}
+  .dbSkills{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7em 1.36em}
+  .dbBoss{padding:.42em .6em;gap:.7em}
+  .dbBoss .pic{width:2.54em}
+  .dbBoss small{font-size:.85em}
+  .dbDuel b{font-size:1em}
+}
+@media(max-width:570px){
+  .debrief h3{margin:.76em 0 .4em}
+  .dbTotal{padding:.5em .1em}
+  .dbTotal b{font-size:1.23em}
+  .dbAverage{padding:.11em .72em}
+  .dbSkill .pic{width:2.08em}
+  .dbSkills{gap:.55em 1em}
+  .dbBoss{padding:.28em .6em}
+  .dbBosses{gap:.3em}
+  .dbBossInfo small{word-spacing:-.1em}
+}
+@media(max-width:355px){
+  .dbBoss{gap:.38em}
+  .dbBoss .pic{width:2em}
+  .dbVista{padding:.4em}
+  .dbTotal b{font-size:1.08em}
+  .dbBoss small{font-size:.78em}
+}
