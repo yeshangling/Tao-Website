@@ -44,6 +44,7 @@
   }
   #village .streetEdge{width:44px;bottom:3%;background:#081225d1}
   #village .sign{font-size:var(--camp-small);line-height:1.55;letter-spacing:.035em}
+  #village .sign b{right:-1em;top:-.92em;letter-spacing:0}
   #village button.villager{
     min-height:var(--camp-touch);font-size:var(--camp-small);letter-spacing:0;padding:.44em 0 .23em;
   }
