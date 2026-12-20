@@ -293,11 +293,22 @@ $$('#albumtabs button').forEach((el,i)=>el.onclick=()=>printPhoto(i));$('#leaf')
 swipe($('.book'),d=>printPhoto(page+d));printPhoto(0,false);
 const cinema=$('#cinema'),movie=$('#movie'),quality=$('#quality'),err=$('#error');
 const sources=[
+ {title:'弱网',file:'film/low.mp4'},
  {title:'省流',file:'film/lite.mp4'},
  {title:'标清',file:'film/mobile.mp4'}
 ];
 const slowNet=navigator.connection && (navigator.connection.saveData||/2g/.test(navigator.connection.effectiveType||''));
-let level=slowNet?0:1,lastChapter=-1,wanted=0,serial=0,loading=false,autoFallback=true,activeSrc=false;
+function initialQuality(){
+ if(slowNet)return 0;
+ // Timing is local to this page. Estimate the connection to the actual media host.
+ const metrics=performance.getEntriesByType?performance.getEntriesByType('resource'):[];
+ const hero=metrics.find(m=>m.name.endsWith('/cover/scene0.webp')&&m.transferSize>0);
+ const loadMs=hero?hero.duration:(!$('.scape').naturalWidth?performance.now():0);
+ if(loadMs>4600)return 0;
+ if(loadMs>1750||wxBrowser)return 1;
+ return 2;
+}
+let level=initialQuality(),lastChapter=-1,wanted=0,serial=0,loading=false,autoFallback=true,activeSrc=false;
 let bufferTimer,slowTimer;
 const buffer=$('#buffer'),touchPlay=$('#touchplay');
 function loadState(active){
@@ -323,12 +334,12 @@ function recover(){
  if(!cinema.open||!activeSrc)return;
  const pos=atTime();
  if(level>0&&autoFallback){
-  level=0;autoFallback=false;
+  level--;autoFallback=level>0;
   initFilm(pos,true);
   return;
  }
  loadState(false);touchPlay.hidden=true;err.hidden=false;
- $('#direct').href='film/mobile.mp4'+(pos>0?'#t='+pos.toFixed(3):'');
+ $('#direct').href=sources[level].file+(pos>0?'#t='+pos.toFixed(3):'');
 }
 function askPlay(){
  const mine=serial;touchPlay.hidden=true;
@@ -410,7 +421,15 @@ movie.addEventListener('emptied',stopLabels);
 cinema.addEventListener('close',stopLabels);
 movie.addEventListener('timeupdate',()=>{if(cinema.open&&!loading&&!movie.seeking&&movie.readyState>=1)playInfo(movie.currentTime)});
 movie.addEventListener('playing',()=>{err.hidden=true;touchPlay.hidden=true;loadState(false)});
-movie.addEventListener('waiting',()=>loadState(true));
+movie.addEventListener('waiting',()=>{
+ loadState(true);
+ if(level<=0||!autoFallback||movie.currentTime<.6||movie.seeking||movie.paused)return;
+ const mine=serial;
+ clearTimeout(slowTimer);
+ slowTimer=setTimeout(()=>{
+  if(mine===serial&&cinema.open&&movie.readyState<3&&!movie.paused&&!movie.seeking&&touchPlay.hidden)recover();
+ },5500);
+});
 movie.addEventListener('canplay',()=>loadState(false));
 movie.addEventListener('error',()=>{if(movie.error)recover()});
 movie.addEventListener('ended',()=>{playInfo(195.6)});

@@ -16,13 +16,13 @@
 <link rel="icon" href="plum.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="cover/small0.webp" fetchpriority="high">
 <link rel="preload" as="image" href="cover/scene0.webp" fetchpriority="high">
-<link rel="preload" as="font" href="lib/serif.woff2" type="font/woff2" crossorigin>
+<link rel="preload" fetchpriority="low" as="font" href="lib/serif.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="main.css">
 <script src="core.js" defer></script>
 <script src="archive.js" defer></script>
 <script src="music.js" defer></script>
-<script src="app.js" defer></script>
-<script src="lib/qrcode.js" defer></script>
+<script src="app.js?v=2" defer></script>
+<script src="lib/qrcode.js" defer fetchpriority="low"></script>
 </head>
 <body>
 <a class="skip" href="#film">直接播放影片</a>
@@ -169,7 +169,7 @@
     <button id="touchplay" hidden><svg class="icon"><use href="#i-play"/></svg>轻触播放</button>
     <div id="error" hidden role="alert"><p>影片暂时未能载入</p><button id="retry">重新播放</button><a id="direct" href="film/mobile.mp4">直接打开影片</a></div>
   </div>
-  <div class="cinema-info"><span id="nowplaying"></span><div class="cinema-tools"><button id="readshot"><svg class="icon"><use href="#i-slides"/></svg>查看此镜</button><label class="quality-pick"><span id="quality-name" aria-hidden="true">标清</span><select id="quality" aria-label="选择清晰度"><option value="0">省流 · 约 10 MB</option><option selected value="1">标清 · 约 24 MB</option></select></label></div></div>
+  <div class="cinema-info"><span id="nowplaying"></span><div class="cinema-tools"><button id="readshot"><svg class="icon"><use href="#i-slides"/></svg>查看此镜</button><label class="quality-pick"><span id="quality-name" aria-hidden="true">标清</span><select id="quality" aria-label="选择清晰度"><option value="0">弱网 · 约 3 MB</option><option value="1">省流 · 约 10 MB</option><option selected value="2">标清 · 约 23 MB</option></select></label></div></div>
   <div class="ctabs" id="chapternav"></div>
  </div>
 </dialog>
